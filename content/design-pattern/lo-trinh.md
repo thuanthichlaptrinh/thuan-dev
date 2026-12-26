@@ -1,6 +1,6 @@
 ---
 title: "Lộ trình"
-seoTitle: "Lộ trình học 23 design pattern với Java"
+seoTitle: "Lộ trình học 23 design pattern cho người mới"
 description: "Thứ tự nên học 23 pattern, chia theo giai đoạn, kèm mốc để biết khi nào nên đi tiếp."
 hint: "thứ tự học và mốc từng giai đoạn"
 order: 26
@@ -10,6 +10,10 @@ group: "guide"
 
 ## Cần biết trước
 
+Mỗi ví dụ có bản Java, TypeScript, Python và PHP. Chọn ngôn ngữ bạn quen nhất, vì bài học nói về cách tổ chức code chứ không dạy cú pháp.
+
+:::java
+
 - Cú pháp Java cơ bản: class, constructor, collection, exception.
 - Lambda và functional interface ở mức đọc hiểu được.
 - `record`: cách viết ngắn gọn một class chỉ chứa dữ liệu không đổi.
@@ -17,6 +21,43 @@ group: "guide"
 - Đa luồng cơ bản: `Thread`, `synchronized`. Chỉ cần khi học tới Singleton.
 
 Chưa cần biết Spring. Các ghi chú về Spring chỉ để bạn nhận ra pattern khi gặp.
+
+:::
+
+:::typescript
+
+- Cú pháp JavaScript cơ bản: class, module, `Map`, `Set`, bắt lỗi bằng `try/catch`.
+- Kiểu cơ bản của TypeScript: `interface`, `type`, `readonly`, union.
+- Hàm là giá trị: truyền hàm vào hàm khác, trả hàm về.
+- Generic ở mức đọc hiểu được, như `Map<string, number>`.
+- Trường `#name`: trường riêng của class, bên ngoài không đọc được.
+
+Chưa cần biết React hay NestJS. Các ghi chú về framework chỉ để bạn nhận ra pattern khi gặp.
+
+:::
+
+:::python
+
+- Cú pháp Python cơ bản: class, module, `list`, `dict`, bắt lỗi bằng `try/except`.
+- Type hint ở mức đọc hiểu được, như `list[str]`.
+- `dataclass`: cách viết ngắn gọn một class chủ yếu chứa dữ liệu.
+- `Protocol` và `ABC`: hai cách khai báo interface, có giải thích ở bài [Nền tảng](/design-pattern/nen-tang).
+- Hàm là object: truyền hàm vào hàm khác, trả hàm về.
+
+Chưa cần biết Django hay FastAPI. Các ghi chú về framework chỉ để bạn nhận ra pattern khi gặp.
+
+:::
+
+:::php
+
+- Cú pháp PHP hiện đại: khai báo kiểu, class, interface, namespace, exception.
+- Khai báo trường ngay trong constructor: `public function __construct(private string $name) {}`.
+- `readonly`: trường hoặc class không sửa được sau khi tạo.
+- Closure và arrow function `fn () => ...`.
+
+Chưa cần biết Laravel hay Symfony. Các ghi chú về framework chỉ để bạn nhận ra pattern khi gặp.
+
+:::
 
 ## Các giai đoạn
 
@@ -83,7 +124,7 @@ Xem [câu hỏi ôn tập](/design-pattern/on-tap#giai-đoạn-3).
 Xem [tài liệu](/design-pattern/tong-hop).
 
 - [ ] Chọn pattern theo vấn đề và phân biệt các cặp dễ nhầm
-- [ ] Lạm dụng pattern và ảnh hưởng của Java hiện đại
+- [ ] Lạm dụng pattern và cách viết gọn của ngôn ngữ hiện đại
 - [ ] Bài tập cuối khóa: hệ thống đặt hàng
 - [ ] Câu hỏi phỏng vấn
 
@@ -97,13 +138,47 @@ Xem [tài liệu](/design-pattern/tong-hop).
 
 ## Chạy ví dụ
 
-Mỗi ví dụ có hàm `main` nằm gọn trong một file, tên file ghi ở đầu khối code. Chép vào file đó rồi chạy, không cần Maven:
+Mỗi ví dụ nằm gọn trong một file, tên file ghi ở đầu khối code. Chép vào file đó rồi chạy, không cần cài thêm thư viện:
+
+:::java
 
 ```bash
 java StrategyDemo.java
 ```
 
-Nếu tiếng Việt bị lỗi font trong terminal, thêm `-Dfile.encoding=UTF-8` ngay sau `java`.
+Cần Java 17 trở lên. Nếu tiếng Việt bị lỗi font trong terminal, thêm `-Dfile.encoding=UTF-8` ngay sau `java`.
+
+:::
+
+:::typescript
+
+```bash
+node strategy-demo.ts
+```
+
+Cần Node.js 22.18 trở lên. Node chạy thẳng file `.ts` bằng cách bỏ phần kiểu đi, nên không báo lỗi kiểu. Muốn kiểm tra kiểu thì dùng trình soạn thảo như VS Code, hoặc chạy `tsc --noEmit`.
+
+:::
+
+:::python
+
+```bash
+python3 strategy_demo.py
+```
+
+Cần Python 3.9 trở lên. Trên Windows, lệnh thường là `python` hoặc `py`. Nếu tiếng Việt bị lỗi font trong terminal, thêm `-X utf8` ngay sau tên lệnh.
+
+:::
+
+:::php
+
+```bash
+php strategy-demo.php
+```
+
+Cần PHP 8.2 trở lên. Vài ví dụ xử lý tiếng Việt cần extension `mbstring`, thường có sẵn.
+
+:::
 
 Khi làm bài tập, bạn có thể để code theo từng pattern, chẳng hạn `exercises/01-strategy/`.
 
@@ -111,5 +186,30 @@ Khi làm bài tập, bạn có thể để code theo từng pattern, chẳng h�
 
 - *Head First Design Patterns* (Freeman, Robson): dễ đọc nhất cho người mới, viết bằng Java.
 - [Refactoring.Guru](https://refactoring.guru/design-patterns): tra cứu nhanh, có hình minh họa.
-- *Effective Java* (Joshua Bloch): đọc các mục về static factory, builder, singleton và composition.
 - *Design Patterns* (GoF): sách gốc, nên đọc sau khi đã nắm phần lớn pattern.
+
+:::java
+
+- *Effective Java* (Joshua Bloch): đọc các mục về static factory, builder, singleton và composition.
+
+:::
+
+:::typescript
+
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/): đọc phần Narrowing và Classes.
+- [Patterns.dev](https://www.patterns.dev/): pattern trong JavaScript và React.
+
+:::
+
+:::python
+
+- *Fluent Python* (Luciano Ramalho): có chương viết lại Strategy và Command bằng hàm.
+- [python-patterns.guide](https://python-patterns.guide/) (Brandon Rhodes): pattern nào của GoF còn cần trong Python, pattern nào không.
+
+:::
+
+:::php
+
+- [PHP: The Right Way](https://phptherightway.com/): cách viết PHP hiện đại, có phần về dependency injection.
+
+:::
