@@ -74,15 +74,15 @@ Thường: 221000
 ## Những chỗ dễ làm hỏng
 
 - **Bảng "Chọn pattern theo vấn đề"** trong `tong-hop.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
-- **Đổi tên file** là đổi đường dẫn của bài. Phải sửa mọi link trỏ tới nó, cùng khóa tương ứng trong `src/lib/diagrams.ts` và `src/components/tiles/motifs.tsx`.
+- **Đổi tên file** là đổi đường dẫn của bài. Phải sửa mọi link trỏ tới nó, cùng khóa tương ứng trong `src/lib/diagrams.ts`, `src/components/tiles/motifs.tsx` và `src/components/home/city/models.ts`.
 - **Đổi tên class hoặc method trong ví dụ** thì sửa cả sơ đồ của bài trong `src/lib/diagrams.ts`.
 
 ## Thêm một pattern ngoài 23 pattern GoF
 
 1. Tạo file trong `content/design-pattern/` theo khung ở trên.
-2. Thêm sơ đồ và hoa văn, xem [Giao diện](giao-dien.md). Bỏ qua bước này thì bài không có sơ đồ và dùng hoa văn mặc định.
+2. Thêm sơ đồ, hoa văn và mô hình khối, xem [Giao diện](giao-dien.md). Bỏ qua bước này thì bài không có sơ đồ, dùng hoa văn mặc định và không hiện trong mô hình ở trang chủ.
 3. Thêm một dòng vào bảng trong `tong-hop.md` để tìm được từ trang chủ, và một dòng vào `lo-trinh.md`.
-4. Con số 23 và 24 đang được ghi thẳng trong code. Nếu `order` của bài mới lớn hơn 23, sửa điều kiện `lesson.order <= 23` ở `src/app/page.tsx` và `LAST_IN_SEQUENCE` ở `src/lib/content.ts`.
+4. Con số 24 đang được ghi thẳng trong code. Nếu `order` của bài mới lớn hơn 24, sửa điều kiện `lesson.order <= 24` ở `src/app/page.tsx` và `LAST_IN_SEQUENCE` ở `src/lib/content.ts`.
 
 ## Kiểm tra trước khi commit
 

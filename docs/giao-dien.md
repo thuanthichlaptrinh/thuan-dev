@@ -46,18 +46,32 @@ Code đã tắt tính năng nối ký tự của font, để người học th�
 
 ## Tailwind và CSS thường
 
-Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `globals.css`, không có `tailwind.config.js`. Chỉ hai phần viết CSS thường:
+Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `globals.css`, không có `tailwind.config.js`. Chỉ ba phần viết CSS thường:
 
 - `src/styles/prose.css`: nội dung bài viết, vì HTML sinh ra từ Markdown.
 - `src/styles/diagram.css`: sơ đồ class.
+- `src/styles/city.css`: mô hình khối ở trang chủ.
+
+## Mô hình khối ở trang chủ
+
+Mỗi bài là một công trình nhỏ ghép từ các khối hộp. Khối trung tính, chỉ phần quan trọng nhất của pattern có màu nhóm. Code nằm ở `src/components/home/city/`:
+
+- `models.ts`: hình của từng bài, khóa là slug. Mỗi khối ghi `[x, y, z, rộng, sâu, cao]` trên đế 10 × 10, thêm số `1` ở cuối nếu là phần có màu. Trục x đi xuống bên phải, trục y đi xuống bên trái. Các khối không được giao nhau.
+- `Scenery.tsx`: ba khu Web và App, System Design, AI Engineer phía sau.
+- `iso.ts`: phép chiếu 3D và thứ tự vẽ.
+
+Lưới có 25 ô (5 × 5) và đang dùng hết. Thêm bài thứ 26 thì tăng `GRID` trong `PatternCity.tsx`, rồi chỉnh kích thước nền và `viewBox`.
+
+## Ảnh người viết
+
+Ảnh ở `src/assets/author.webp`, tên và link GitHub ở `AUTHOR` trong `src/lib/site.ts`. Phần hiển thị ở `src/components/home/Author.tsx`.
 
 ## Gạch bông
 
-Mỗi pattern có một viên gạch với hoa văn mô phỏng cấu trúc của nó, ví dụ Decorator là các lớp đồng tâm. Hình vẽ nằm ở `src/components/tiles/motifs.tsx`, khóa là slug của bài.
+Dùng ở trang danh mục và đầu mỗi bài. Mỗi pattern có một viên gạch với hoa văn mô phỏng cấu trúc của nó, ví dụ Decorator là các lớp đồng tâm. Hình vẽ nằm ở `src/components/tiles/motifs.tsx`, khóa là slug của bài.
 
 - Khung vẽ 96 × 96.
 - Chỉ dùng bốn màu có sẵn: `G` (màu chính), `D` (đậm), `S` (nhạt), `W` (nền thẻ). Nhờ vậy viên gạch tự đổi theo nhóm và theo bản sáng, tối.
-- Giữ `Corners` ở bốn góc để các viên ghép liền nhau ở trang chủ.
 - Bài chưa có hoa văn dùng mẫu `FALLBACK`.
 
 ## Sơ đồ class

@@ -12,13 +12,13 @@ src/
 ├── app/                   các trang và route
 ├── components/
 │   ├── layout/            header, menu chủ đề, danh sách bài, chân trang
-│   ├── home/              ô tìm pattern theo vấn đề
+│   ├── home/              ô tìm theo vấn đề, mô hình khối, phần người viết
 │   ├── lesson/            khối code, mục lục, checkbox
 │   ├── search/            hộp tìm kiếm
 │   ├── tiles/             hoa văn gạch bông
 │   └── diagram/           vẽ sơ đồ class
 ├── lib/                   đọc bài, xử lý Markdown, tìm kiếm, dữ liệu dùng chung
-└── styles/                CSS cho bài viết và sơ đồ
+└── styles/                CSS cho bài viết, sơ đồ và mô hình khối
 scripts/                   chuyển bài từ repo design-pattern, chỉ dùng một lần
 ```
 
