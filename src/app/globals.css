@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import '../styles/prose.css';
+@import '../styles/diagram.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --sunken: #e9edf0;
+  --ink: #16202a;
+  --muted: #55626e;
+  --line: #d6dde2;
+  --accent: #1d4f9c;
+  --code-bg: #ffffff;
+
+  --creational: #cf8a17;
+  --creational-deep: #7d4e05;
+  --creational-soft: #f6e3bd;
+  --structural: #2f6fbe;
+  --structural-deep: #1a4480;
+  --structural-soft: #cfe0f4;
+  --behavioral: #c2485a;
+  --behavioral-deep: #872a39;
+  --behavioral-soft: #f5d3d6;
+  --guide: #2f7d70;
+  --guide-deep: #1b5249;
+  --guide-soft: #cbe5df;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #10171d;
+  --surface: #18222a;
+  --sunken: #0b1116;
+  --ink: #e5ebef;
+  --muted: #9aa8b4;
+  --line: #2a3742;
+  --accent: #86b4f0;
+  --code-bg: #141c23;
+
+  --creational: #d99a30;
+  --creational-deep: #f0c474;
+  --creational-soft: #4a3512;
+  --structural: #4d8bd8;
+  --structural-deep: #9cc3f3;
+  --structural-soft: #1c3656;
+  --behavioral: #d2606f;
+  --behavioral-deep: #f1a5ae;
+  --behavioral-soft: #4d1f28;
+  --guide: #46988a;
+  --guide-deep: #8fd3c6;
+  --guide-soft: #17403a;
+}
+
+/* Đặt data-group lên một phần tử: --g là màu chính, --g-deep dùng cho chữ và nét đậm, --g-soft dùng làm nền. */
+[data-group='creational'] { --g: var(--creational); --g-deep: var(--creational-deep); --g-soft: var(--creational-soft); }
+[data-group='structural'] { --g: var(--structural); --g-deep: var(--structural-deep); --g-soft: var(--structural-soft); }
+[data-group='behavioral'] { --g: var(--behavioral); --g-deep: var(--behavioral-deep); --g-soft: var(--behavioral-soft); }
+[data-group='guide'] { --g: var(--guide); --g-deep: var(--guide-deep); --g-soft: var(--guide-soft); }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-g: var(--g);
+  --color-g-deep: var(--g-deep);
+  --color-g-soft: var(--g-soft);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-code);
+}
+
+@layer base {
+  html { scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-body), system-ui, sans-serif; line-height: 1.65; }
+  h1, h2, h3 { font-family: var(--font-heading), var(--font-body), sans-serif; line-height: 1.2; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  button { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}
