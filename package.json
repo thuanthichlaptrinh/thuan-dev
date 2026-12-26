@@ -11,7 +11,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "next typegen && tsc"
+    "typecheck": "next typegen && tsc",
+    "check:examples": "node --no-warnings scripts/check-examples.ts"
   },
   "dependencies": {
     "github-slugger": "^2.0.0",

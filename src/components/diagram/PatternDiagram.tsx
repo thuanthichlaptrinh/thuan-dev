@@ -1,5 +1,6 @@
-import { DIAGRAMS } from '@/lib/diagrams';
 import type { DiagramEdge, EdgeKind } from '@/lib/diagrams';
+import type { Language } from '@/lib/languages';
+import { type LocalizedDiagram, localizeDiagram } from '@/lib/localize-diagram';
 import { DiagramView } from './DiagramView';
 import { layoutDiagram } from './layout';
 
@@ -15,16 +16,21 @@ function describe(edge: DiagramEdge): string {
   return `${edge.from} ${RELATION[edge.kind]} ${target}${edge.label ? ` (${edge.label})` : ''}`;
 }
 
-export function PatternDiagram({ slug, title }: { slug: string; title: string }) {
-  const diagram = DIAGRAMS[slug];
-  if (!diagram) return null;
+/** Sơ đồ của một bài, mỗi bản hiện với những ngôn ngữ dùng nó. */
+export function PatternDiagram({ slug, title, languages }: { slug: string; title: string; languages: Language[] }) {
+  return localizeDiagram(slug, languages).map((version, _, all) => (
+    <Figure key={version.languages.join()} title={title} version={version} shownFor={all.length > 1 ? version.languages : undefined} />
+  ));
+}
 
+function Figure({ title, version, shownFor }: { title: string; version: LocalizedDiagram; shownFor?: Language[] }) {
+  const { diagram, stereotypes } = version;
   const kinds = new Set(diagram.edges.map((e) => e.kind));
   const inherits = [kinds.has('extends') && 'kế thừa', kinds.has('implements') && 'hiện thực'].filter(Boolean);
 
   return (
-    <figure className="diagram">
-      <DiagramView layout={layoutDiagram(diagram)} label={`Sơ đồ class của ${title}`} />
+    <figure className="diagram" data-show={shownFor?.join(' ')}>
+      <DiagramView layout={layoutDiagram(diagram)} label={`Sơ đồ class của ${title}`} stereotypes={stereotypes} />
       <ul className="diagram-sr">
         {diagram.edges.map((e, i) => (
           <li key={i}>{describe(e)}</li>

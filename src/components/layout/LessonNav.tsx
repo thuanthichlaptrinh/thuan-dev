@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 import { lessonHref, STAGES } from '@/lib/site';
 import type { LessonMeta } from '@/lib/types';
 
@@ -12,17 +13,26 @@ const PAGES = [
 
 export function LessonNav({ lessons, onNavigate }: { lessons: LessonMeta[]; onNavigate?: () => void }) {
   const pathname = usePathname();
+  // Mục vừa bấm sáng lên ngay, không đợi bài mới tải xong. Trang đổi rồi thì bỏ, để nút Back vẫn đúng
+  const [clicked, setClicked] = useState<string | null>(null);
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setClicked(null);
+  }
+  const activePath = clicked ?? pathname;
 
   return (
     <nav aria-label="Các bài học" className="space-y-6 text-[15px]">
       <ul className="border-b border-line pb-4">
         {PAGES.map(({ href, label }) => {
-          const active = pathname === href;
+          const active = activePath === href;
           return (
             <li key={href}>
               <Link
                 href={href}
                 onClick={onNavigate}
+                onNavigate={() => setClicked(href)}
                 aria-current={active ? 'page' : undefined}
                 className={`flex min-h-9 items-center rounded-md px-3 py-1.5 font-medium max-lg:min-h-11 ${
                   active ? 'bg-sunken' : 'hover:bg-sunken'
@@ -41,12 +51,13 @@ export function LessonNav({ lessons, onNavigate }: { lessons: LessonMeta[]; onNa
             {lessons
               .filter((lesson) => lesson.stage === index && lesson.slug !== 'lo-trinh')
               .map((lesson) => {
-                const active = pathname === lessonHref(lesson.slug);
+                const active = activePath === lessonHref(lesson.slug);
                 return (
                   <li key={lesson.slug} data-group={lesson.group}>
                     <Link
                       href={lessonHref(lesson.slug)}
                       onClick={onNavigate}
+                      onNavigate={() => setClicked(lessonHref(lesson.slug))}
                       aria-current={active ? 'page' : undefined}
                       className={`flex min-h-9 items-center gap-2.5 rounded-md px-3 py-1.5 leading-snug max-lg:min-h-11 ${
                         active ? 'bg-g-soft font-semibold text-g-deep' : 'text-muted hover:bg-sunken hover:text-ink'

@@ -7,8 +7,8 @@ import { catalogJsonLd, pageMetadata } from '@/lib/seo';
 import { lessonHref } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: '23 design pattern kèm ví dụ Java',
-  description: 'Danh mục 23 design pattern của GoF bằng tiếng Việt, chia theo nhóm khởi tạo, cấu trúc và hành vi. Mỗi bài có ví dụ Java, sơ đồ class và bài tập.',
+  title: '23 design pattern, ví dụ Java, TypeScript, Python, PHP',
+  description: 'Danh mục 23 design pattern của GoF bằng tiếng Việt, chia theo nhóm khởi tạo, cấu trúc và hành vi. Ví dụ bằng Java, TypeScript, Python, PHP.',
   path: '/design-pattern',
 });
 

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { DEFAULT_LANGUAGE, languagesIn, toLanguage } from './languages';
 import type { Lesson, LessonMeta, Problem } from './types';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content/design-pattern');
@@ -9,6 +10,18 @@ const WORDS_PER_MINUTE = 220;
 const LAST_IN_SEQUENCE = 24;
 
 let cache: Lesson[] | undefined;
+
+/** Nội dung mà một người đọc nhìn thấy: bỏ code và phần viết riêng của các ngôn ngữ khác. */
+export function inOneLanguage(markdown: string): string {
+  return markdown
+    .replace(/^```(\w+)\n[\s\S]*?^```$(?:\n+```text\n[\s\S]*?^```$)?/gm, (block: string, fence: string) => {
+      const language = toLanguage(fence);
+      return language && language !== DEFAULT_LANGUAGE ? '' : block;
+    })
+    .replace(/^:::([a-z ]+)\n([\s\S]*?)^:::$/gm, (_, names: string, inner: string) =>
+      names.split(' ').includes(DEFAULT_LANGUAGE) ? inner : '',
+    );
+}
 
 function loadLessons(): Lesson[] {
   // Khi dev thì đọc lại mỗi lần để thấy ngay nội dung vừa sửa
@@ -20,9 +33,10 @@ function loadLessons(): Lesson[] {
     .map((file) => {
       const { data, content } = matter(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8'));
       return {
-        ...(data as Omit<LessonMeta, 'slug' | 'readingMinutes'>),
+        ...(data as Omit<LessonMeta, 'slug' | 'readingMinutes' | 'languages'>),
         slug: path.basename(file, '.md'),
-        readingMinutes: Math.max(1, Math.ceil(content.split(/\s+/).length / WORDS_PER_MINUTE)),
+        readingMinutes: Math.max(1, Math.ceil(inOneLanguage(content).split(/\s+/).length / WORDS_PER_MINUTE)),
+        languages: languagesIn(content),
         body: content.trim(),
       };
     })

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PatternDiagram } from '@/components/diagram/PatternDiagram';
 import { JsonLd } from '@/components/JsonLd';
-import { LessonNav } from '@/components/layout/LessonNav';
+import { LanguagePicker } from '@/components/lesson/LanguagePicker';
 import { TableOfContents } from '@/components/lesson/TableOfContents';
 import { Tile } from '@/components/tiles/Tile';
 import { getAdjacent, getLesson, getLessons } from '@/lib/content';
@@ -39,24 +39,19 @@ export default async function LessonPage({ params }: Props) {
   // Sơ đồ đặt ngay sau phần "Các vai", trước khi đọc code
   const split = lesson.group === 'guide' ? -1 : lesson.body.indexOf('\n## Ví dụ');
   const [intro, rest] = await Promise.all([
-    renderMarkdown(split < 0 ? lesson.body : lesson.body.slice(0, split)),
-    split < 0 ? null : renderMarkdown(lesson.body.slice(split)),
+    renderMarkdown(split < 0 ? lesson.body : lesson.body.slice(0, split), lesson.body),
+    split < 0 ? null : renderMarkdown(lesson.body.slice(split), lesson.body),
   ]);
   const headings = [...intro.headings, ...(rest?.headings ?? [])];
   const { prev, next } = getAdjacent(lesson.slug);
+  const hasCode = lesson.languages.some((id) => lesson.body.includes(`\n\`\`\`${id}\n`));
 
   return (
     <div
       data-group={lesson.group}
-      className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:grid lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[236px_minmax(0,46rem)_minmax(0,1fr)]"
+      className="min-w-0 xl:grid xl:grid-cols-[minmax(0,46rem)_minmax(0,1fr)] xl:gap-12"
     >
       <JsonLd data={lessonJsonLd(lesson)} />
-      <aside className="hidden border-r border-line lg:block">
-        <div className="sticky top-16 -ml-3 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain py-8 pr-4">
-          <LessonNav lessons={getLessons()} />
-        </div>
-      </aside>
-
       <article className="min-w-0 max-w-[46rem] pb-20 pt-8 lg:pt-12">
         <header className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
           <Tile slug={lesson.slug} group={lesson.group} size={128} className="size-24 shrink-0 rounded-md sm:size-32" />
@@ -71,6 +66,12 @@ export default async function LessonPage({ params }: Props) {
             </p>
             <h1 className="mt-1.5 text-4xl font-bold tracking-[-0.02em] sm:text-5xl">{lesson.title}</h1>
             <p className="mt-3 text-lg leading-relaxed">{lesson.description}</p>
+            {/* Trang không có khối code nào thì đặt ô chọn ngôn ngữ ở đây */}
+            {lesson.languages.length > 1 && !hasCode && (
+              <div className="mt-4">
+                <LanguagePicker languages={lesson.languages} />
+              </div>
+            )}
           </div>
         </header>
 
@@ -80,7 +81,7 @@ export default async function LessonPage({ params }: Props) {
         {rest && (
           <>
             <div className="mb-14 mt-8">
-              <PatternDiagram slug={lesson.slug} title={lesson.title} />
+              <PatternDiagram slug={lesson.slug} title={lesson.title} languages={lesson.languages} />
             </div>
             <div className="prose">{rest.content}</div>
           </>

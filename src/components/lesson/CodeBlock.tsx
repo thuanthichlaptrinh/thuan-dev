@@ -1,36 +1,62 @@
-import type { ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
+import { type Language, LANGUAGES, toLanguage } from '@/lib/languages';
 import { CopyButton } from './CopyButton';
+import { LanguagePicker } from './LanguagePicker';
 
-const LANGUAGES: Record<string, string> = { java: 'Java', bash: 'Terminal', text: 'Văn bản' };
+const LABELS: Record<string, string> = { bash: 'Terminal', text: 'Văn bản' };
 
-interface CodeBlockProps {
+export interface CodeVariant {
+  /** Tên ghi sau dấu ``` trong Markdown. */
   lang: string;
   /** Mã nguồn đầy đủ để sao chép, kể cả dòng ghi tên file. */
   code: string;
   filename?: string;
   /** Kết quả in ra khi chạy, hiển thị ngay dưới code. */
   output?: string;
-  /** Khối `pre` đã tô màu. */
+  /** Bản này hiện khi người đọc chọn một trong các ngôn ngữ đây. Bỏ trống thì luôn hiện. */
+  shownFor?: Language[];
+}
+
+interface CodeBlockProps {
+  variants: CodeVariant[];
+  /** Các khối `pre` đã tô màu, cùng thứ tự với `variants`. */
   children: ReactNode;
 }
 
-export function CodeBlock({ lang, code, filename, output, children }: CodeBlockProps) {
-  const language = LANGUAGES[lang] ?? lang;
+function label(lang: string) {
+  const language = toLanguage(lang);
+  return language ? LANGUAGES[language].label : (LABELS[lang] ?? lang);
+}
+
+export function CodeBlock({ variants, children }: CodeBlockProps) {
+  const blocks = Children.toArray(children);
+  const languages = variants.map(({ lang }) => toLanguage(lang)).filter((language) => language !== undefined);
+  const switchable = variants.length > 1;
+
   return (
     <figure className="code-block">
       <figcaption>
-        {filename ? <span className="code-filename">{filename}</span> : <span>{language}</span>}
-        <CopyButton text={code} />
+        {switchable && <LanguagePicker languages={languages} />}
+        {variants.map(({ lang, code, filename, shownFor }) => (
+          <div key={lang} className="code-actions" data-show={shownFor?.join(' ')} data-switchable={switchable || undefined}>
+            {filename ? <span className="code-filename">{filename}</span> : <span>{switchable ? '' : label(lang)}</span>}
+            <CopyButton text={code} />
+          </div>
+        ))}
       </figcaption>
-      {children}
-      {output !== undefined && (
-        <div className="code-output">
-          <p>Kết quả</p>
-          <pre tabIndex={0}>
-            <samp>{output}</samp>
-          </pre>
+      {variants.map(({ lang, output, shownFor }, index) => (
+        <div key={lang} data-show={shownFor?.join(' ')}>
+          {blocks[index]}
+          {output !== undefined && (
+            <div className="code-output">
+              <p>Kết quả</p>
+              <pre tabIndex={0}>
+                <samp>{output}</samp>
+              </pre>
+            </div>
+          )}
         </div>
-      )}
+      ))}
     </figure>
   );
 }

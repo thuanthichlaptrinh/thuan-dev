@@ -46,7 +46,7 @@ Code đã tắt tính năng nối ký tự của font, để người học th�
 
 ## Tailwind và CSS thường
 
-Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `globals.css`, không có `tailwind.config.js`. Chỉ ba phần viết CSS thường:
+Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `globals.css`, không có `tailwind.config.js`. Chỉ các phần sau viết CSS thường:
 
 - `src/styles/prose.css`: nội dung bài viết, vì HTML sinh ra từ Markdown.
 - `src/styles/diagram.css`: sơ đồ class.
@@ -93,6 +93,8 @@ strategy: {
 - `node(loại, tên, vai, cột, hàng)`: loại là `interface`, `abstract`, `class` hoặc `record`. Cột và hàng có thể là số lẻ như `1.5`.
 - `edge(quan hệ, từ, tới)`: quan hệ là `implements`, `extends`, `uses` hoặc `creates`.
 - Dùng đúng tên class và method trong phần "Ví dụ" của bài.
+
+Sơ đồ dùng chung cho mọi ngôn ngữ. Với Python, tên method tự đổi sang dạng `place_order`. Ngôn ngữ nào có cấu trúc khác hẳn thì khai báo sơ đồ riêng trong `src/lib/diagram-variants/`, rồi thêm vào `index.ts` ở đó.
 
 Vài sơ đồ cố ý bỏ bớt quan hệ phụ cho dễ đọc, ví dụ Observer, State, Iterator, Abstract Factory, Mediator và Visitor.
 

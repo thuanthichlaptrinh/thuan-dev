@@ -16,7 +16,7 @@ export const AREAS: Area[] = [
   {
     title: 'Thiết kế phần mềm',
     topics: [
-      { title: 'Design Pattern', summary: '23 pattern của GoF, ví dụ Java', href: '/design-pattern' },
+      { title: 'Design Pattern', summary: '23 pattern, ví dụ Java, TypeScript, Python, PHP', href: '/design-pattern' },
       { title: 'System Design' },
     ],
   },

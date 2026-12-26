@@ -11,9 +11,10 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { codeToHast } from 'shiki';
 import { unified } from 'unified';
-import { visit } from 'unist-util-visit';
-import { CodeBlock } from '@/components/lesson/CodeBlock';
+import { SKIP, visit } from 'unist-util-visit';
+import { CodeBlock, type CodeVariant } from '@/components/lesson/CodeBlock';
 import { TaskCheckbox } from '@/components/lesson/TaskCheckbox';
+import { type Language, languagesIn, splitFilename, toLanguage } from './languages';
 import type { Heading } from './types';
 
 /**
@@ -71,48 +72,77 @@ function rehypeTasks() {
   };
 }
 
-/** Tô màu khối code, và gộp khối `text` đứng ngay sau thành phần kết quả. */
-function rehypeCodeBlocks() {
+/** Các khối `pre` đứng liền nhau từ vị trí `start`, bỏ qua khoảng trắng ở giữa. */
+function adjacentBlocks(children: ElementContent[], start: number) {
+  const blocks: { lang: string; code: string }[] = [];
+  let end = start;
+  for (let i = start; i < children.length; i++) {
+    const child = children[i];
+    if (child?.type === 'text' && child.value.trim() === '') continue;
+    const block = isElement(child, 'pre') ? readCode(child) : undefined;
+    if (!block) break;
+    blocks.push(block);
+    end = i + 1;
+  }
+  return { blocks, end };
+}
+
+/**
+ * Tô màu khối code. Khối `text` đứng ngay sau một khối code thành phần kết quả của nó.
+ * Các khối đứng liền nhau, mỗi khối một ngôn ngữ, gộp thành một khối có nút chọn ngôn ngữ.
+ */
+function rehypeCodeBlocks({ languages }: { languages: Language[] }) {
   return async (tree: HastRoot) => {
     const jobs: Promise<void>[] = [];
+
+    const createFigure = (variants: CodeVariant[]): Element => {
+      const figure: Element = { type: 'element', tagName: 'figure', properties: { dataVariants: JSON.stringify(variants) }, children: [] };
+      jobs.push(
+        Promise.all(
+          variants.map(({ lang, code }) =>
+            codeToHast(splitFilename(code).shown, {
+              lang,
+              themes: { light: 'github-light-default', dark: 'github-dark-default' },
+              defaultColor: false,
+            }),
+          ),
+        ).then((highlighted) => {
+          figure.children = highlighted.flatMap((root) => root.children as ElementContent[]);
+        }),
+      );
+      return figure;
+    };
 
     visit(tree, (node) => {
       if (!('children' in node)) return;
       const children = node.children as ElementContent[];
 
       for (let i = 0; i < children.length; i++) {
-        const pre = children[i];
-        if (!isElement(pre, 'pre')) continue;
-        const block = readCode(pre);
-        if (!block) continue;
+        if (!isElement(children[i], 'pre')) continue;
+        const { blocks, end } = adjacentBlocks(children, i);
+        if (blocks.length === 0) continue;
 
-        const figure: Element = { type: 'element', tagName: 'figure', properties: { dataLang: block.lang, dataCode: block.code }, children: [] };
-        children[i] = figure;
-
-        if (block.lang !== 'text') {
-          let next = i + 1;
-          while (children[next]?.type === 'text') next++;
-          const following = children[next];
-          const output = isElement(following, 'pre') ? readCode(following) : undefined;
-          if (output?.lang === 'text') {
-            figure.properties.dataOutput = output.code;
-            children.splice(i + 1, next - i);
-          }
+        const variants: CodeVariant[] = [];
+        for (const { lang, code } of blocks) {
+          const previous = variants.at(-1);
+          if (lang === 'text' && previous && previous.lang !== 'text' && previous.output === undefined) previous.output = code;
+          else variants.push({ lang, code, filename: splitFilename(code).filename });
         }
 
-        const filename = block.code.match(/^\/\/ (\S+\.\w+)\n/);
-        if (filename) figure.properties.dataFilename = filename[1];
-        const shown = filename ? block.code.slice(filename[0].length) : block.code;
+        const available = variants.map(({ lang }) => toLanguage(lang));
+        const switchable = variants.length > 1 && available.every(Boolean) && new Set(available).size === variants.length;
+        if (switchable) {
+          variants.forEach((variant, index) => {
+            const language = available[index] as Language;
+            // Thiếu bản của một ngôn ngữ thì người chọn ngôn ngữ đó thấy bản đầu tiên
+            const missing = index === 0 ? languages.filter((id) => !available.includes(id)) : [];
+            variant.shownFor = [language, ...missing];
+          });
+        }
 
-        jobs.push(
-          codeToHast(shown, {
-            lang: block.lang,
-            themes: { light: 'github-light-default', dark: 'github-dark-default' },
-            defaultColor: false,
-          }).then((highlighted) => {
-            figure.children = highlighted.children as ElementContent[];
-          }),
-        );
+        const figures = switchable ? [createFigure(variants)] : variants.map((variant) => createFigure([variant]));
+        children.splice(i, end - i, ...figures);
+        i += figures.length - 1;
       }
     });
 
@@ -120,14 +150,73 @@ function rehypeCodeBlocks() {
   };
 }
 
-const processor = unified()
-  .use(remarkParse)
-  .use(remarkGfm)
-  .use(remarkDetails)
-  .use(remarkRehype)
-  .use(rehypeSlug)
-  .use(rehypeTasks)
-  .use(rehypeCodeBlocks);
+const LANGUAGE_BLOCK = /^:::((?: ?[a-z]+)+)$/;
+
+function markerText(node: RootContent | undefined): string | undefined {
+  if (node?.type !== 'paragraph' || node.children.length !== 1) return undefined;
+  const [child] = node.children;
+  return child?.type === 'text' ? child.value.trim() : undefined;
+}
+
+/** Phần nằm giữa `:::java` và `:::` chỉ hiện với người chọn ngôn ngữ đó. Ghi được nhiều ngôn ngữ: `:::java php`. */
+function remarkLanguageBlocks() {
+  return (tree: MdastRoot) => {
+    const { children } = tree;
+    for (let start = 0; start < children.length; start++) {
+      const names = markerText(children[start])?.match(LANGUAGE_BLOCK)?.[1]?.trim().split(' ');
+      if (!names) continue;
+      const languages = names.map(toLanguage);
+      if (languages.includes(undefined)) throw new Error(`Không có ngôn ngữ trong ":::${names.join(' ')}"`);
+      const end = children.findIndex((child, i) => i > start && markerText(child) === ':::');
+      if (end < 0) throw new Error(`Thiếu ::: đóng cho ":::${names.join(' ')}"`);
+
+      const block = {
+        type: 'languageBlock',
+        data: { hName: 'div', hProperties: { dataShow: languages.join(' ') } },
+        children: children.slice(start + 1, end),
+      };
+      children.splice(start, end - start + 1, block as unknown as RootContent);
+    }
+  };
+}
+
+const toSnakeCase = (name: string) => name.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+
+/** Trong phần viết chung, tên như `placeOrder` hiện thành `place_order` với người chọn Python, nếu code Python của bài có tên đó. */
+function rehypePythonNames({ languages, source }: { languages: Language[]; source: string }) {
+  const python = [...source.matchAll(/^```(?:python|py)\n([\s\S]*?)^```/gm)].map(([, code]) => code).join('\n');
+  const pythonNames = new Set(python.match(/\b[a-z]+(?:_[a-z0-9]+)+\b/g));
+  const others = languages.filter((id) => id !== 'python').join(' ');
+
+  return (tree: HastRoot) => {
+    if (pythonNames.size === 0) return;
+    visit(tree, 'element', (node, index, parent) => {
+      if (node.tagName === 'pre' || (node.tagName === 'div' && node.properties.dataShow)) return SKIP;
+      if (node.tagName !== 'code' || !parent || index === undefined) return;
+      const [, name, rest = ''] = toString(node).match(/^([a-z]+(?:[A-Z][a-z0-9]*)+)(\(\))?$/) ?? [];
+      if (!name || !pythonNames.has(toSnakeCase(name))) return;
+
+      node.properties.dataShow = others;
+      const snake: Element = { type: 'element', tagName: 'code', properties: { dataShow: 'python' }, children: [{ type: 'text', value: toSnakeCase(name) + rest }] };
+      parent.children.splice(index + 1, 0, snake);
+      return index + 2;
+    });
+  };
+}
+
+function createProcessor(source: string) {
+  const languages = languagesIn(source);
+  return unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkLanguageBlocks)
+    .use(remarkDetails)
+    .use(remarkRehype)
+    .use(rehypeSlug)
+    .use(rehypeTasks)
+    .use(rehypePythonNames, { languages, source })
+    .use(rehypeCodeBlocks, { languages });
+}
 
 function MarkdownLink({ href = '', children, ...props }: ComponentProps<'a'>) {
   if (href.startsWith('/')) return <Link href={href}>{children}</Link>;
@@ -160,16 +249,14 @@ const components: Partial<Components> = {
   ),
   input: (props) => <TaskCheckbox task={(props as Record<string, unknown>)['data-task'] as string} />,
   figure: (props) => {
-    const data = props as unknown as Record<`data-${string}`, string | undefined>;
-    return (
-      <CodeBlock lang={data['data-lang'] ?? 'text'} code={data['data-code'] ?? ''} filename={data['data-filename']} output={data['data-output']}>
-        {props.children}
-      </CodeBlock>
-    );
+    const { 'data-variants': variants = '[]' } = props as { 'data-variants'?: string };
+    return <CodeBlock variants={JSON.parse(variants) as CodeVariant[]}>{props.children}</CodeBlock>;
   },
 };
 
-export async function renderMarkdown(body: string): Promise<{ content: ReactNode; headings: Heading[] }> {
+/** `source` là toàn bộ bài, để biết bài có những ngôn ngữ nào khi chỉ dựng một phần. */
+export async function renderMarkdown(body: string, source = body): Promise<{ content: ReactNode; headings: Heading[] }> {
+  const processor = createProcessor(source);
   const tree = await processor.run(processor.parse(body));
 
   const headings: Heading[] = [];

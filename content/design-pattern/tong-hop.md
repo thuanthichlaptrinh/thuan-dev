@@ -61,7 +61,7 @@ Với Decorator, phía gọi thường tự chọn và xếp các lớp bọc. V
 ### Strategy và Template Method
 
 - **Strategy** dùng composition, thay cả thuật toán, đổi được lúc chạy.
-- **Template Method** dùng kế thừa, chỉ thay vài bước, cố định lúc biên dịch.
+- **Template Method** dùng kế thừa, chỉ thay vài bước, cố định từ lúc viết class.
 
 ### Factory Method và Abstract Factory
 
@@ -88,7 +88,9 @@ Với Decorator, phía gọi thường tự chọn và xếp các lớp bọc. V
 - **Bridge** được thiết kế từ đầu để hai phần phát triển độc lập.
 - **Adapter** được thêm vào sau để nối những thứ đã có sẵn.
 
-## 3. Java hiện đại làm pattern gọn hơn
+## 3. Ngôn ngữ hiện đại làm pattern gọn hơn
+
+:::java
 
 | Pattern | Cách viết gọn hơn | Khi nào vẫn nên viết đủ class |
 |---|---|---|
@@ -100,7 +102,53 @@ Với Decorator, phía gọi thường tự chọn và xếp các lớp bọc. V
 | Visitor | `sealed` interface và `switch` theo kiểu (từ Java 21) | Phải hỗ trợ phiên bản Java cũ |
 | Builder | `record` nếu ít trường | Nhiều trường tùy chọn, cần kiểm tra khi tạo |
 
-Strategy viết bằng lambda:
+:::
+
+:::typescript
+
+| Pattern | Cách viết gọn hơn | Khi nào vẫn nên viết đủ class |
+|---|---|---|
+| Strategy | Truyền hàm | Thuật toán dài hoặc có dữ liệu riêng |
+| Command | Hàm `() => void` | Cần undo hoặc cần lưu thông tin lệnh |
+| Observer | `EventTarget`, `EventEmitter` của Node | Cần kiểm soát thứ tự, lỗi, kiểu của sự kiện |
+| Template Method | Truyền các bước dưới dạng hàm | Các bước dùng chung nhiều dữ liệu |
+| Singleton | Biến `export` từ một module | |
+| Visitor | Discriminated union và `switch` | Loại node do thư viện ngoài định nghĩa |
+| Builder | Một object tùy chọn làm tham số | Dựng qua nhiều bước, cần kiểm tra khi tạo |
+
+:::
+
+:::python
+
+| Pattern | Cách viết gọn hơn | Khi nào vẫn nên viết đủ class |
+|---|---|---|
+| Strategy | Truyền hàm | Thuật toán dài hoặc có dữ liệu riêng |
+| Command | Hàm, hoặc `functools.partial` | Cần undo hoặc cần lưu thông tin lệnh |
+| Observer | Danh sách các hàm | Cần kiểm soát thứ tự, lỗi, hủy đăng ký |
+| Template Method | Truyền các bước dưới dạng hàm | Các bước dùng chung nhiều dữ liệu |
+| Singleton | Biến ở cấp module | |
+| Visitor | `functools.singledispatch`, hoặc `match` (từ Python 3.10) | Một thao tác cần giữ trạng thái khi duyệt |
+| Builder | Tham số theo tên có giá trị mặc định, `dataclass` | Dựng qua nhiều bước, cần kiểm tra khi tạo |
+| Iterator | Generator với `yield` | |
+
+:::
+
+:::php
+
+| Pattern | Cách viết gọn hơn | Khi nào vẫn nên viết đủ class |
+|---|---|---|
+| Strategy | Closure, hoặc callable như `strlen(...)` | Thuật toán dài hoặc có dữ liệu riêng |
+| Command | Closure | Cần undo, hoặc cần đưa vào hàng đợi |
+| Observer | Danh sách closure, event của framework | Cần kiểm soát thứ tự, lỗi, hủy đăng ký |
+| Template Method | Truyền các bước dưới dạng closure | Các bước dùng chung nhiều dữ liệu |
+| Singleton | Để container của framework giữ một instance | |
+| Visitor | `match (true)` với `instanceof` | Muốn PHP báo ngay khi quên một loại node |
+| Builder | Tham số theo tên (named arguments) có giá trị mặc định | Dựng qua nhiều bước, cần kiểm tra khi tạo |
+| Iterator | Generator với `yield` | |
+
+:::
+
+Strategy viết bằng hàm:
 
 ```java
 // LambdaStrategyDemo.java
@@ -125,12 +173,79 @@ class LambdaStrategyDemo {
 0
 ```
 
+```typescript
+// lambda-strategy-demo.ts
+type Discount = (amount: number) => number;
+
+const discounts = new Map<string, Discount>([
+  ['VIP', (amount) => amount * 0.2],
+  ['MEMBER', (amount) => amount * 0.05],
+]);
+
+const none: Discount = () => 0;
+const discountFor = (customerType: string) => discounts.get(customerType) ?? none;
+
+console.log(discountFor('VIP')(500_000));
+console.log(discountFor('GUEST')(500_000));
+```
+
+```text
+100000
+0
+```
+
+```python
+# lambda_strategy_demo.py
+from typing import Callable
+
+Discount = Callable[[int], int]
+
+discounts: dict[str, Discount] = {
+    "VIP": lambda amount: amount * 20 // 100,
+    "MEMBER": lambda amount: amount * 5 // 100,
+}
+
+
+def no_discount(amount: int) -> int:
+    return 0
+
+
+print(discounts.get("VIP", no_discount)(500_000))
+print(discounts.get("GUEST", no_discount)(500_000))
+```
+
+```text
+100000
+0
+```
+
+```php
+<?php
+// lambda-strategy-demo.php
+declare(strict_types=1);
+
+$discounts = [
+    'VIP' => fn (int $amount): int => intdiv($amount * 20, 100),
+    'MEMBER' => fn (int $amount): int => intdiv($amount * 5, 100),
+];
+
+$none = fn (int $amount): int => 0;
+
+echo ($discounts['VIP'] ?? $none)(500_000), "\n";
+echo ($discounts['GUEST'] ?? $none)(500_000), "\n";
+```
+
+```text
+100000
+0
+```
+
 ## 4. Lạm dụng pattern
 
 Dấu hiệu bạn đang dùng quá tay:
 
 - Có interface nhưng chỉ có một class hiện thực, và không cần nó để test hay tách module.
-- Có factory chỉ để gọi `new X()`.
+- Có factory chỉ để tạo đúng một loại object, không thêm gì.
 - Phải mở nhiều file mới hiểu một việc đơn giản.
 - Lý do dùng pattern là "sau này có thể cần".
 
@@ -183,6 +298,8 @@ Hãy tự trả lời trước khi mở gợi ý.
 Khác ở mục đích. Decorator thêm hành vi và thường xếp chồng nhiều lớp. Proxy kiểm soát truy cập (cache, phân quyền, tải chậm) và thường tự quản lý object thật.
 </details>
 
+:::java
+
 <details>
 <summary>2. Viết Singleton an toàn với đa luồng trong Java bằng cách nào?</summary>
 
@@ -201,17 +318,119 @@ Không. Spring giữ một instance cho mỗi định nghĩa bean trong mỗi co
 Ở chế độ mặc định, Spring dùng proxy bọc bên ngoài bean. Lời gọi qua `this` đi thẳng vào object thật, không qua proxy, nên annotation của method được gọi bị bỏ qua. Nếu method gọi nó đang chạy trong transaction thì code vẫn nằm trong transaction đó. Nếu không thì không có transaction nào.
 </details>
 
+:::
+
+:::typescript
+
+<details>
+<summary>2. Trong TypeScript, tạo Singleton đơn giản nhất bằng cách nào?</summary>
+
+Tạo object ở cấp module rồi `export` nó. Module chỉ chạy một lần, nên mọi nơi import đều nhận cùng một object. Nên nói thêm nhược điểm: ẩn phụ thuộc, khó test. Và mỗi tiến trình, mỗi worker thread có một bản riêng.
+</details>
+
+<details>
+<summary>3. Provider của NestJS có giống Singleton của GoF không?</summary>
+
+Không. Mặc định, NestJS tạo một instance và dùng chung trong cả ứng dụng, nhưng việc đó do container lo. Class vẫn tạo được bằng `new`, nên test dễ hơn nhiều.
+</details>
+
+<details>
+<summary>4. Vì sao gọi method qua this bên trong object thật không đi qua class proxy bọc ngoài?</summary>
+
+Class proxy giữ object thật và gọi `target.method()`, nên bên trong đó `this` là object thật. Lời gọi `this.other()` đi thẳng, không qua cache hay kiểm tra quyền của proxy. Đối tượng `Proxy` có sẵn của JavaScript thì khác: gọi `proxy.method()` thì `this` chính là proxy, nên lời gọi bên trong vẫn bị chặn.
+</details>
+
+:::
+
+:::python
+
+<details>
+<summary>2. Trong Python, tạo Singleton đơn giản nhất bằng cách nào?</summary>
+
+Tạo object ở cấp module. Module chỉ chạy một lần ở lần import đầu tiên, nên mọi nơi import đều nhận cùng một object. Nên nói thêm nhược điểm: ẩn phụ thuộc, khó test. Và mỗi tiến trình có một bản riêng, ví dụ khi dùng `multiprocessing`.
+</details>
+
+<details>
+<summary>3. Vì sao ít khi cần ghi đè __new__ để làm Singleton?</summary>
+
+Vì object ở cấp module đã đủ và dễ đọc hơn. Ghi đè `__new__` còn có bẫy: `__init__` vẫn chạy lại mỗi lần gọi class, nên có thể xóa mất trạng thái đang có.
+</details>
+
+<details>
+<summary>4. Vì sao gọi method qua self bên trong object thật không đi qua class proxy bọc ngoài?</summary>
+
+Proxy giữ object thật và gọi method của nó, nên bên trong đó `self` là object thật. Lời gọi `self.other()` đi thẳng, không qua cache hay kiểm tra quyền của proxy. Muốn chặn cả lời gọi bên trong thì dùng decorator ngay trên method, hoặc kế thừa rồi ghi đè.
+</details>
+
+:::
+
+:::php
+
+<details>
+<summary>2. Singleton trong PHP có cần lo đa luồng không?</summary>
+
+Với PHP-FPM thì thường không: mỗi request chạy riêng và biến tĩnh mất đi khi request kết thúc. Nhưng như vậy cũng có nghĩa là Singleton không dùng chung được giữa các request. Với tiến trình chạy lâu như Laravel Octane hay RoadRunner, instance sống qua nhiều request, nên phải tránh để dữ liệu của người này lộ sang người khác.
+</details>
+
+<details>
+<summary>3. Hàm singleton() của Laravel có giống Singleton của GoF không?</summary>
+
+Không. `$this->app->singleton()` chỉ dặn container tạo một instance rồi dùng lại. Class đó vẫn tạo được bằng `new`, và trong test bạn thay được bằng bản giả.
+</details>
+
+<details>
+<summary>4. Vì sao gọi method qua $this bên trong object thật không đi qua class proxy bọc ngoài?</summary>
+
+Proxy giữ object thật và gọi method của nó, nên bên trong đó `$this` là object thật. Lời gọi `$this->other()` đi thẳng, không qua cache hay kiểm tra quyền của proxy.
+</details>
+
+:::
+
 <details>
 <summary>5. Khi nào chọn Strategy, khi nào chọn Template Method?</summary>
 
 Chọn Strategy khi cần thay cả thuật toán, đổi lúc chạy hoặc test riêng. Chọn Template Method khi quy trình cố định và chỉ vài bước khác nhau.
 </details>
 
+:::java
+
 <details>
 <summary>6. Factory Method khác static factory method như List.of() ở đâu?</summary>
 
 Factory Method của GoF dựa vào đa hình: class con ghi đè để quyết định loại object. Static factory method chỉ là method tĩnh trả về instance, không ghi đè được.
 </details>
+
+:::
+
+:::typescript
+
+<details>
+<summary>6. Factory Method khác static method tạo object như Array.from() ở đâu?</summary>
+
+Factory Method của GoF dựa vào đa hình: class con ghi đè để quyết định loại object, còn quy trình ở class cha không cần biết. Với static method, nơi gọi đã chỉ đích danh class cần dùng. Nó chỉ là cách tạo object có tên rõ ràng hơn `new`.
+</details>
+
+:::
+
+:::python
+
+<details>
+<summary>6. Factory Method khác classmethod tạo object như dict.fromkeys() ở đâu?</summary>
+
+Factory Method của GoF dựa vào đa hình: class con ghi đè để quyết định loại object, còn quy trình ở class cha không cần biết. Với `classmethod`, nơi gọi đã chỉ đích danh class cần dùng. Nó chỉ là một cách tạo object khác bên cạnh `__init__`.
+</details>
+
+:::
+
+:::php
+
+<details>
+<summary>6. Factory Method khác static method như DateTimeImmutable::createFromFormat() ở đâu?</summary>
+
+Factory Method của GoF dựa vào đa hình: class con ghi đè để quyết định loại object, còn quy trình ở class cha không cần biết. Với static method, nơi gọi đã chỉ đích danh class cần dùng. Nó chỉ là cách tạo object có tên rõ ràng hơn `new`.
+</details>
+
+:::
 
 <details>
 <summary>7. Kể một lần bạn quyết định không dùng pattern.</summary>

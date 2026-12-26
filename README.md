@@ -2,7 +2,7 @@
 
 Tài liệu tiếng Việt cho dev: https://thuan-dev-note.vercel.app
 
-Hiện có chủ đề Design Pattern: 23 pattern của GoF, phần nền tảng, tổng hợp và câu hỏi ôn tập.
+Hiện có chủ đề Design Pattern: 23 pattern của GoF với ví dụ Java, TypeScript, Python và PHP, cùng phần nền tảng, tổng hợp và câu hỏi ôn tập.
 
 **Công nghệ:** Next.js, TypeScript, Tailwind CSS. Bài viết là file Markdown, mọi trang được dựng tĩnh khi build.
 
@@ -14,6 +14,7 @@ Cần Node.js 22 trở lên và pnpm.
 pnpm install
 pnpm dev         # http://localhost:3000
 pnpm typecheck
+pnpm check:examples   # chạy thử mọi ví dụ trong bài
 pnpm build
 ```
 
