@@ -2,8 +2,6 @@
 
 Sửa trực tiếp file trong `content/design-pattern/`, chạy `pnpm dev` và tải lại trang để xem.
 
-> Không chạy lại `scripts/import-design-pattern.ts`. Script này chép bài từ repo `design-pattern` sang và **ghi đè** mọi chỗ đã sửa ở đây.
-
 ## Phần đầu file
 
 ```yaml
@@ -20,7 +18,7 @@ stage: 1
 | Trường | Ý nghĩa |
 |---|---|
 | `title` | Tên bài. Không viết lại bằng `#` trong nội dung |
-| `seoTitle` | Không bắt buộc. Tiêu đề hiện trên Google và tab trình duyệt. Bỏ trống thì bài pattern tự thành "<tên> pattern là gì? Ví dụ Java" |
+| `seoTitle` | Không bắt buộc. Tiêu đề hiện trên Google và tab trình duyệt. Bỏ trống thì bài pattern tự thành "<tên> pattern là gì? Ví dụ Java, TypeScript..." theo các ngôn ngữ bài có |
 | `description` | Một câu, hiện dưới tên bài, trong danh mục và trên Google |
 | `hint` | Vài chữ, hiện trong lộ trình ở trang chủ |
 | `group` | `creational`, `structural`, `behavioral`, hoặc `guide` cho trang hướng dẫn. Quyết định màu của bài |
@@ -57,6 +55,54 @@ Thường: 221000
 ```
 ````
 
+## Nhiều ngôn ngữ
+
+Bài hỗ trợ Java, TypeScript, Python và PHP. Người đọc chọn một ngôn ngữ, mọi bài đổi theo.
+
+**Code:** đặt các khối liền nhau, giữa chúng chỉ có dòng trống, theo thứ tự Java, TypeScript, Python, PHP. Chúng tự gộp thành một khối có ô chọn ngôn ngữ.
+
+````markdown
+```java
+// StrategyDemo.java
+```
+
+```text
+Kết quả của Java
+```
+
+```typescript
+// strategy-demo.ts
+```
+
+```text
+Kết quả của TypeScript
+```
+````
+
+- Khối PHP luôn bắt đầu bằng `<?php`, dòng ghi tên file nằm ngay sau đó.
+- Thiếu một ngôn ngữ thì người chọn ngôn ngữ đó thấy bản Java.
+
+**Phần chữ chỉ dành cho một ngôn ngữ:** đặt giữa hai dòng đánh dấu, có dòng trống ở hai bên. Ghi được nhiều ngôn ngữ cùng lúc. Không đặt tiêu đề bên trong.
+
+```markdown
+:::java php
+
+Đoạn này chỉ hiện với người chọn Java hoặc PHP.
+
+:::
+```
+
+**Phần chữ dùng chung** phải đúng với cả bốn ngôn ngữ. Tên method viết như `placeOrder` tự hiện thành `place_order` với người chọn Python, nếu code Python của bài có tên đó.
+
+**Chạy thử mọi ví dụ** và so với kết quả ghi trong bài:
+
+```bash
+pnpm check:examples                 # tất cả
+pnpm check:examples strategy proxy  # vài bài
+```
+
+Cần có sẵn Java 17, Node 22.18, Python 3.9 và PHP 8.2 trở lên.
+
 ## Cú pháp khác
 
 - **Link sang bài khác:** `[Observer](/design-pattern/observer)`. Link tới một mục: `/design-pattern/observer#ví-dụ`.
@@ -76,7 +122,7 @@ Thường: 221000
 
 - **Bảng "Chọn pattern theo vấn đề"** trong `tong-hop.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
 - **Đổi tên file** là đổi đường dẫn của bài. Phải sửa mọi link trỏ tới nó, cùng khóa tương ứng trong `src/lib/diagrams.ts`, `src/components/tiles/motifs.tsx` và `src/components/home/city/models.ts`.
-- **Đổi tên class hoặc method trong ví dụ** thì sửa cả sơ đồ của bài trong `src/lib/diagrams.ts`.
+- **Đổi tên class hoặc method trong ví dụ** thì sửa ở mọi ngôn ngữ, và cả sơ đồ của bài trong `src/lib/diagrams.ts`.
 
 ## Thêm một pattern ngoài 23 pattern GoF
 
@@ -89,5 +135,6 @@ Thường: 221000
 
 ```bash
 pnpm typecheck
+pnpm check:examples
 pnpm build
 ```

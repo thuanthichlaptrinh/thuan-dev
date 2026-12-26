@@ -19,7 +19,7 @@ src/
 │   └── diagram/           vẽ sơ đồ class
 ├── lib/                   đọc bài, xử lý Markdown, tìm kiếm, dữ liệu dùng chung
 └── styles/                CSS cho bài viết, sơ đồ và mô hình khối
-scripts/                   chuyển bài từ repo design-pattern, chỉ dùng một lần
+scripts/check-examples.ts  chạy thử mọi ví dụ trong bài
 ```
 
 ## Các trang
@@ -42,6 +42,22 @@ scripts/                   chuyển bài từ repo design-pattern, chỉ dùng m
 
 Khi chạy `pnpm dev`, bài được đọc lại mỗi lần tải trang nên sửa xong là thấy ngay.
 
+Danh sách bài bên trái nằm trong `src/app/design-pattern/layout.tsx`, không nằm trong trang bài. Nhờ vậy nó giữ nguyên vị trí cuộn khi chuyển bài.
+
+## Chọn ngôn ngữ của ví dụ
+
+HTML của mỗi bài chứa sẵn cả bốn ngôn ngữ, nên một bài chỉ có một đường dẫn và Google đọc được hết. Phần tử có `data-show="java php"` chỉ hiện khi `<html data-code>` là một trong các ngôn ngữ đó. Ẩn hiện bằng CSS, và một đoạn script ngắn trong `layout.tsx` đặt `data-code` trước khi trang hiện ra nên không bị nháy.
+
+Thêm ngôn ngữ mới:
+
+1. Khai báo trong `src/lib/languages.ts` và thêm logo `public/languages/<tên>.svg`. Ô chọn, sơ đồ và phần ẩn hiện tự nhận.
+2. Thêm lệnh chạy vào `COMMANDS` trong `scripts/check-examples.ts`.
+3. Viết code cho từng bài. Bài chưa có thì hiện bản Java, nên có thể làm dần.
+
+Logo hiện có lấy từ [Devicon](https://devicon.dev), giấy phép MIT.
+
+Mỗi ngôn ngữ làm HTML của bài nặng thêm. Khi có khoảng 8 ngôn ngữ trở lên, nên đo lại và cân nhắc chỉ tải code của ngôn ngữ đang chọn.
+
 ## Tìm kiếm
 
 Có hai chỗ tìm, dùng hai nguồn dữ liệu khác nhau:
@@ -63,5 +79,6 @@ Cả hai dùng `fold()` trong `src/lib/fold.ts` để bỏ dấu, nên gõ "khoi
 |---|---|
 | `theme` | `light` hoặc `dark`. Chưa có thì theo cài đặt của máy |
 | `tasks` | Các mục đã đánh dấu trong lộ trình |
+| `code` | Ngôn ngữ của ví dụ. Chưa có thì là Java |
 
 Trạng thái đánh dấu được nhận diện bằng chính câu chữ của mục đó. Sửa câu chữ trong lộ trình thì dấu cũ của mục đó mất.
