@@ -1,6 +1,8 @@
 # Thuan Dev
 
-Trang học lập trình bằng tiếng Việt. Hiện có chủ đề Design Pattern: 23 pattern của GoF, phần nền tảng, tổng hợp và câu hỏi ôn tập.
+Tài liệu tiếng Việt cho dev: https://thuan-dev-note.vercel.app
+
+Hiện có chủ đề Design Pattern: 23 pattern của GoF, phần nền tảng, tổng hợp và câu hỏi ôn tập.
 
 **Công nghệ:** Next.js, TypeScript, Tailwind CSS. Bài viết là file Markdown, mọi trang được dựng tĩnh khi build.
 

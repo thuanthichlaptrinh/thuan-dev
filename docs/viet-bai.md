@@ -20,6 +20,7 @@ stage: 1
 | Trường | Ý nghĩa |
 |---|---|
 | `title` | Tên bài. Không viết lại bằng `#` trong nội dung |
+| `seoTitle` | Không bắt buộc. Tiêu đề hiện trên Google và tab trình duyệt. Bỏ trống thì bài pattern tự thành "<tên> pattern là gì? Ví dụ Java" |
 | `description` | Một câu, hiện dưới tên bài, trong danh mục và trên Google |
 | `hint` | Vài chữ, hiện trong lộ trình ở trang chủ |
 | `group` | `creational`, `structural`, `behavioral`, hoặc `guide` cho trang hướng dẫn. Quyết định màu của bài |

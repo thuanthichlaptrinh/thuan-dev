@@ -12,6 +12,6 @@ Cách cài đặt và chạy dự án nằm ở [README gốc](../README.md).
 
 ## Chưa làm
 
-- Deploy lần đầu.
+- Khai báo trang với Google Search Console. Xem [Triển khai](trien-khai.md).
 - Đưa ba bài thực hành `p01`–`p03` từ repo `design-pattern` lên web. Cần thêm cách hiển thị code trước và sau.
 - Tách thanh bên và trang bài học để dùng được cho nhiều chủ đề. Xem [Thêm chủ đề](them-chu-de.md).

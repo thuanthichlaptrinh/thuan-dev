@@ -1,8 +1,8 @@
 # Triển khai
 
-Dự án dự kiến chạy trên Vercel, **chưa deploy lần nào**. Các bước dưới đây cần kiểm tra lại ở lần đầu.
+Dự án chạy trên Vercel tại https://thuan-dev-note.vercel.app. Mỗi lần push lên `main` là web tự cập nhật.
 
-## Lần đầu
+## Tạo lại từ đầu
 
 1. Đưa code lên GitHub.
 2. Trên [vercel.com](https://vercel.com), chọn **Add New → Project** rồi chọn repo `thuan-dev`.
@@ -15,6 +15,14 @@ Sau đó mỗi lần push lên `main`, web tự cập nhật. Mỗi nhánh khác
 
 - Mở trang chủ, một bài học, và thử tìm kiếm bằng ⌘K.
 - Mở `/sitemap.xml`. Các đường dẫn phải mang tên miền thật. Nếu thấy `localhost`, vào **Settings → Environment Variables** của dự án trên Vercel và bật tùy chọn tự động cung cấp biến hệ thống, rồi deploy lại. Code lấy tên miền từ biến `VERCEL_PROJECT_PRODUCTION_URL`.
+
+## Google Search Console
+
+1. Vào [search.google.com/search-console](https://search.google.com/search-console), thêm trang theo kiểu **URL prefix**.
+2. Chọn cách xác minh **HTML tag**, chép mã trong `content="..."` vào `verification.google` ở `metadata` trong `src/app/layout.tsx`, push rồi bấm **Verify**.
+3. Mở mục **Sitemaps** và gửi `sitemap.xml`.
+
+Đổi tên miền thì phải thêm lại trang trong Search Console. Địa chỉ cũ cần chuyển hướng sang địa chỉ mới, nếu không sẽ mất kết quả đã có trên Google.
 
 ## Build lỗi
 
