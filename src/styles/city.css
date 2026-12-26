@@ -1,0 +1,74 @@
+/* Thành phố mô hình ở trang chủ. Khối trung tính, chỉ phần quan trọng của pattern có màu nhóm. */
+.iso {
+  --iso-top: #f3f2ee;
+  --iso-left: #dcdad3;
+  --iso-right: #c5c2b9;
+  --iso-plate-top: #ffffff;
+  --iso-plate-left: #e4e2dc;
+  --iso-plate-right: #d3d0c8;
+  --iso-ink: #aaa79d;
+  --iso-shade: #2b1d05;
+  overflow: visible;
+}
+
+[data-theme='dark'] .iso {
+  --iso-top: #55544f;
+  --iso-left: #3b3a37;
+  --iso-right: #2c2b29;
+  --iso-plate-top: #262625;
+  --iso-plate-left: #1f1f1e;
+  --iso-plate-right: #111110;
+  --iso-ink: #6f6d67;
+  --iso-shade: #000000;
+}
+
+.iso path { stroke-linejoin: round; }
+.iso-top, .iso-left, .iso-right { stroke-width: 0.6; transition: fill 200ms, stroke 200ms; }
+.iso-top { fill: var(--iso-top); stroke: var(--iso-top); }
+.iso-left { fill: var(--iso-left); stroke: var(--iso-left); }
+.iso-right { fill: var(--iso-right); stroke: var(--iso-right); }
+
+.iso-plate .iso-top { fill: var(--iso-plate-top); stroke: var(--iso-plate-right); }
+.iso-plate .iso-left { fill: var(--iso-plate-left); stroke: var(--iso-plate-left); }
+.iso-plate .iso-right { fill: var(--iso-plate-right); stroke: var(--iso-plate-right); }
+
+.iso-road { fill: var(--iso-plate-left); }
+.iso-line { fill: none; stroke: var(--iso-ink); stroke-width: 1.4; }
+.iso-line-soft { opacity: 0.55; }
+.iso-line-fill { fill: var(--iso-ink); opacity: 0.6; }
+.iso-node { fill: var(--iso-top); stroke: var(--iso-ink); stroke-width: 1.4; }
+
+.iso-label { fill: var(--muted); font-family: var(--font-heading), sans-serif; font-size: 19px; font-weight: 600; }
+.iso-label-open { fill: var(--ink); font-size: 27px; font-weight: 700; }
+
+/* Đang tìm: khối không khớp mất màu, khối khớp được tô cả khối */
+.iso-item:not([data-state='off']) .iso-accent .iso-top, .iso-item[data-state='on'] .iso-top { fill: var(--g); stroke: var(--g); }
+.iso-item:not([data-state='off']) .iso-accent .iso-left, .iso-item[data-state='on'] .iso-left {
+  fill: color-mix(in oklab, var(--g) 80%, var(--iso-shade));
+  stroke: color-mix(in oklab, var(--g) 80%, var(--iso-shade));
+}
+.iso-item:not([data-state='off']) .iso-accent .iso-right, .iso-item[data-state='on'] .iso-right {
+  fill: color-mix(in oklab, var(--g) 62%, var(--iso-shade));
+  stroke: color-mix(in oklab, var(--g) 62%, var(--iso-shade));
+}
+
+.iso-item { outline: none; cursor: pointer; }
+.iso-pad { fill: transparent; stroke: transparent; stroke-width: 2; transition: fill 200ms, stroke 200ms; }
+.iso-item[data-state='on'] .iso-pad { fill: var(--g-soft); }
+.iso-item:focus-visible .iso-pad { stroke: var(--accent); }
+
+.iso-model { transition: translate 220ms cubic-bezier(0.2, 0.8, 0.2, 1); animation: iso-rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.iso-item[data-state='on'] .iso-model { translate: 0 -9px; }
+
+@keyframes iso-rise {
+  from { translate: 0 14px; opacity: 0; }
+}
+
+/* Chữ quá nhỏ để đọc trên điện thoại, tên chủ đề đã có ở phần dưới trang */
+@media (width < 40rem) {
+  .iso-label:not(.iso-label-open) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-model { animation: none; }
+}

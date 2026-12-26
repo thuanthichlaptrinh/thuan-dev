@@ -6,6 +6,12 @@ export const SITE = {
   url: host ? `https://${host}` : 'http://localhost:3000',
 };
 
+export const AUTHOR = {
+  name: 'Ngô Minh Thuận',
+  github: 'https://github.com/thuanthichlaptrinh',
+  repo: 'https://github.com/thuanthichlaptrinh/thuan-dev',
+};
+
 export const STAGES = [
   { title: 'Nền tảng', note: 'OOP, SOLID và cách đọc sơ đồ.' },
   { title: 'Pattern dùng hằng ngày', note: 'Quan trọng nhất, đừng học vội.' },

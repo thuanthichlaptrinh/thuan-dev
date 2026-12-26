@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AuthorSection, Byline } from '@/components/home/Author';
 import { PatternFinder } from '@/components/home/PatternFinder';
 import { TopicList } from '@/components/layout/TopicList';
 import { getLessons, getProblems } from '@/lib/content';
@@ -9,7 +10,7 @@ export default function HomePage() {
 
   return (
     <>
-      <PatternFinder lessons={lessons.filter((lesson) => lesson.order <= 23)} problems={getProblems()} />
+      <PatternFinder lessons={lessons.filter((lesson) => lesson.order <= 24)} problems={getProblems()} byline={<Byline />} />
 
       <section className="border-t border-line bg-surface">
         <div className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 lg:py-20">
@@ -62,6 +63,8 @@ export default function HomePage() {
           <TopicList wide />
         </div>
       </section>
+
+      <AuthorSection />
     </>
   );
 }

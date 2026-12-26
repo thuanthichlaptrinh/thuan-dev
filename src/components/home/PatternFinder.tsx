@@ -2,17 +2,23 @@
 
 import { ArrowRight, Search } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { InlineCode } from '@/components/InlineCode';
-import { Tile } from '@/components/tiles/Tile';
 import { fold } from '@/lib/fold';
 import { lessonHref } from '@/lib/site';
 import type { LessonMeta, Problem } from '@/lib/types';
+import { PatternCity } from './city/PatternCity';
 
 const SUGGESTIONS = ['if/else', 'undo', 'cache', 'constructor', 'thư viện'];
 const VISIBLE = 4;
 
-export function PatternFinder({ lessons, problems }: { lessons: LessonMeta[]; problems: Problem[] }) {
+interface Props {
+  lessons: LessonMeta[];
+  problems: Problem[];
+  byline: ReactNode;
+}
+
+export function PatternFinder({ lessons, problems, byline }: Props) {
   const [query, setQuery] = useState('');
   const [peek, setPeek] = useState<string | null>(null);
   const bySlug = useMemo(() => new Map(lessons.map((lesson) => [lesson.slug, lesson])), [lessons]);
@@ -40,8 +46,9 @@ export function PatternFinder({ lessons, problems }: { lessons: LessonMeta[]; pr
         <p className="mt-4 max-w-[48ch] text-lg text-muted">
           Mô tả vấn đề để tìm design pattern phù hợp. Mỗi bài có ví dụ Java chạy được, sơ đồ và bài tập.
         </p>
+        {byline}
 
-        <label className="mt-7 flex h-14 items-center gap-3 rounded-lg border-2 border-ink bg-surface px-4 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent">
+        <label className="mt-5 flex h-14 items-center gap-3 rounded-lg border-2 border-ink bg-surface px-4 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent">
           <Search aria-hidden className="size-5 shrink-0 text-muted" />
           <span className="sr-only">Vấn đề bạn đang gặp</span>
           <input
@@ -122,34 +129,14 @@ export function PatternFinder({ lessons, problems }: { lessons: LessonMeta[]; pr
       </div>
 
       <div>
-        <ul className="grid grid-cols-6 overflow-hidden rounded-lg bg-sunken" onMouseLeave={() => setPeek(null)}>
-          {lessons.map((lesson) => {
-            const dim = searching ? !lit.has(lesson.slug) : false;
-            return (
-              <li key={lesson.slug} className="relative">
-                <Link
-                  href={lessonHref(lesson.slug)}
-                  aria-label={lesson.title}
-                  onMouseEnter={() => setPeek(lesson.slug)}
-                  onFocus={() => setPeek(lesson.slug)}
-                  onBlur={() => setPeek(null)}
-                  className={`-mb-px -mr-px block transition-[opacity,scale] duration-300 focus-visible:relative focus-visible:z-10 focus-visible:-outline-offset-4 ${
-                    dim && peek !== lesson.slug ? 'scale-[0.82] opacity-20' : ''
-                  }`}
-                >
-                  <Tile slug={lesson.slug} group={lesson.group} className="block" />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <PatternCity lessons={lessons} matched={searching ? lit : undefined} active={peek} onPeek={setPeek} />
         <p className="mt-3 min-h-[3.25rem] text-[15px] leading-relaxed text-muted" aria-hidden>
           {peeked ? (
             <>
               <strong className="font-semibold text-ink">{peeked.title}.</strong> {peeked.description}
             </>
           ) : (
-            'Mỗi viên gạch là một bài. Hoa văn vẽ theo cấu trúc của pattern.'
+            'Mỗi khối là một bài, dựng theo cấu trúc của pattern. Chọn một khối để mở bài.'
           )}
         </p>
       </div>
