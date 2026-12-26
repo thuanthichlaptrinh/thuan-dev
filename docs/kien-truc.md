@@ -7,7 +7,7 @@ Web tĩnh, không có backend và database. Bài viết là file Markdown; khi b
 ## Thư mục
 
 ```
-content/design-pattern/    bài viết, mỗi file một trang
+content/<chủ-đề>/          bài viết, mỗi file một trang
 src/
 ├── app/                   các trang và route
 ├── components/
@@ -16,10 +16,10 @@ src/
 │   ├── lesson/            khối code, mục lục, checkbox
 │   ├── search/            hộp tìm kiếm
 │   ├── tiles/             hoa văn gạch bông
-│   └── diagram/           vẽ sơ đồ class
+│   └── diagram/           sơ đồ class, sơ đồ kiến trúc, sơ đồ trình tự
 ├── lib/                   đọc bài, xử lý Markdown, tìm kiếm, dữ liệu dùng chung
 └── styles/                CSS cho bài viết, sơ đồ và mô hình khối
-scripts/check-examples.ts  chạy thử mọi ví dụ trong bài
+scripts/                   kiểm tra nội dung và chạy thử ví dụ
 ```
 
 ## Các trang
@@ -27,22 +27,22 @@ scripts/check-examples.ts  chạy thử mọi ví dụ trong bài
 | Đường dẫn | File | Nội dung |
 |---|---|---|
 | `/` | `src/app/page.tsx` | Tìm theo vấn đề, lộ trình, danh sách chủ đề |
-| `/design-pattern` | `src/app/design-pattern/page.tsx` | 23 pattern theo ba nhóm |
-| `/design-pattern/<slug>` | `src/app/design-pattern/[slug]/page.tsx` | Một bài học |
+| `/<chủ-đề>` | `src/app/[topic]/page.tsx` | Danh mục bài theo nhóm |
+| `/<chủ-đề>/<slug>` | `src/app/[topic]/[slug]/page.tsx` | Một bài học |
 | `/search-index.json` | `src/app/search-index.json/route.ts` | Dữ liệu tìm kiếm |
 | `/sitemap.xml`, `/robots.txt` | `src/app/sitemap.ts`, `src/app/robots.ts` | Danh sách trang và quyền đọc cho Google |
 | `.../opengraph-image` | `opengraph-image.tsx` cạnh mỗi trang | Ảnh hiện khi chia sẻ link |
 
 ## Một bài được dựng thế nào
 
-1. `src/lib/content.ts` đọc file trong `content/design-pattern/`. Tên file là phần cuối của đường dẫn.
-2. Trang bài học cắt nội dung tại mục `## Ví dụ` để chèn sơ đồ vào trước mục đó.
+1. `src/lib/content.ts` đọc file trong `content/<chủ-đề>/`. Tên file là phần cuối của đường dẫn. Cấu hình của từng chủ đề nằm ở `src/lib/topic-config.ts`.
+2. Với Design Pattern, trang bài cắt nội dung tại mục `## Ví dụ` để chèn sơ đồ class vào trước mục đó. Chủ đề khác viết sơ đồ ngay trong Markdown.
 3. `src/lib/markdown.tsx` đổi Markdown thành React: tô màu code, gắn `id` cho tiêu đề, gộp phần kết quả vào khối code.
 4. Danh sách tiêu đề trả về cùng nội dung được dùng làm mục lục.
 
 Khi chạy `pnpm dev`, bài được đọc lại mỗi lần tải trang nên sửa xong là thấy ngay.
 
-Danh sách bài bên trái nằm trong `src/app/design-pattern/layout.tsx`, không nằm trong trang bài. Nhờ vậy nó giữ nguyên vị trí cuộn khi chuyển bài.
+Danh sách bài bên trái nằm trong `src/app/[topic]/layout.tsx`, không nằm trong trang bài. Nhờ vậy nó giữ nguyên vị trí cuộn khi chuyển bài.
 
 ## Chọn ngôn ngữ của ví dụ
 
@@ -63,7 +63,7 @@ Mỗi ngôn ngữ làm HTML của bài nặng thêm. Khi có khoảng 8 ngôn ng
 Có hai chỗ tìm, dùng hai nguồn dữ liệu khác nhau:
 
 - **Hộp tìm kiếm (⌘K, Ctrl+K hoặc `/`)** tìm trong toàn bộ bài. `/search-index.json` được tạo khi build và chỉ tải khi mở hộp lần đầu. Kết quả trỏ tới đúng mục trong bài.
-- **Ô tìm ở trang chủ** tìm trong bảng "Chọn pattern theo vấn đề" của bài Tổng hợp, cùng với tên và mô tả của mỗi pattern.
+- **Ô tìm ở trang chủ** tìm trong bảng "vấn đề → bài" của mọi chủ đề, cùng với tên và mô tả của mỗi bài.
 
 Cả hai dùng `fold()` trong `src/lib/fold.ts` để bỏ dấu, nên gõ "khoi tao" vẫn ra "khởi tạo". Trong hộp tìm kiếm, từ dưới 4 ký tự chỉ khớp từ đầu chữ, để "ri" không ra "Bridge".
 
