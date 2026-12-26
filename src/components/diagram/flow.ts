@@ -33,6 +33,8 @@ export interface FlowLayout {
   nodeHeight: number;
   nodes: PlacedOn<FlowNode>[];
   edges: RoutedEdge<FlowEdge>[];
+  /** Mỗi mũi tên cách đầu luồng bao nhiêu bước, để chấm chạy nối tiếp nhau. */
+  depths: number[];
   caption: string;
   /** Chỗ khó đọc: chữ tràn, mũi tên đi xuyên qua ô. */
   warnings: string[];
@@ -93,7 +95,22 @@ export function layoutFlow(source: string): FlowLayout {
   if (!nodeWidth) throw new Error(`Sơ đồ flow: tối đa 5 cột, đang có ${cols}`);
 
   const layout = layoutGraph(nodes, edges, { cols, nodeWidth, nodeHeight: NODE_HEIGHT, rowGap: ROW_GAP, bend: 0.2, tipLength: () => 1 });
-  return { ...layout, caption, warnings: findWarnings(layout, nodeWidth) };
+  return { ...layout, depths: edgeDepths(nodes, edges), caption, warnings: findWarnings(layout, nodeWidth) };
+}
+
+function edgeDepths(nodes: FlowNode[], edges: FlowEdge[]): number[] {
+  const targets = new Set(edges.map((edge) => edge.to));
+  const starts = nodes.filter((node) => !targets.has(node.id));
+  const depth = new Map((starts.length > 0 ? starts : nodes.slice(0, 1)).map((node) => [node.id, 0]));
+  const queue = [...depth.keys()];
+  for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+    for (const edge of edges) {
+      if (edge.from !== id || depth.has(edge.to)) continue;
+      depth.set(edge.to, depth.get(id)! + 1);
+      queue.push(edge.to);
+    }
+  }
+  return edges.map((edge) => depth.get(edge.from) ?? 0);
 }
 
 function findWarnings({ nodes, edges }: Pick<FlowLayout, 'nodes' | 'edges'>, nodeWidth: number): string[] {

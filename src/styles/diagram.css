@@ -14,9 +14,7 @@
 
 .diagram-svg {
   display: block;
-  width: 100%;
-  min-width: 688px;
-  max-width: 760px;
+  width: 688px;
   height: auto;
   margin-inline: auto;
 }
@@ -227,6 +225,57 @@
 .sequence-note[data-tone='warn'] rect {
   fill: var(--behavioral-soft);
   stroke: var(--behavioral);
+}
+
+.diagram-foot-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.diagram-motion {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.diagram-motion:hover {
+  background: var(--sunken);
+  color: var(--ink);
+}
+
+/* Chuyển động của chấm được tạo trong DiagramMotion.tsx. */
+.diagram-canvas {
+  position: relative;
+  width: 688px;
+  margin-inline: auto;
+}
+
+.diagram-dot {
+  position: absolute;
+  top: -3.5px;
+  left: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--g-deep);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram-motion { display: none; }
+}
+
+@media print {
+  .diagram-motion { display: none; }
 }
 
 .prose .diagram {
