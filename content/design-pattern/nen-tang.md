@@ -1,5 +1,6 @@
 ---
 title: "Nền tảng"
+seoTitle: "OOP, SOLID và UML cho người học design pattern"
 description: "OOP, composition, SOLID và cách đọc sơ đồ UML: những thứ cần nắm trước khi học pattern đầu tiên."
 hint: "OOP, SOLID và cách đọc sơ đồ"
 group: "guide"

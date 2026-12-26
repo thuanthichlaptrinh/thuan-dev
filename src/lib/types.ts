@@ -5,6 +5,8 @@ export interface LessonMeta {
   /** Phần cuối của URL, ví dụ `factory-method`. */
   slug: string;
   title: string;
+  /** Tiêu đề trên Google. Bỏ trống thì tự tạo từ `title`. */
+  seoTitle?: string;
   /** Một câu mô tả, lấy từ dòng in đậm đầu bài. */
   description: string;
   /** Cụm ngắn trong lộ trình, ví dụ "thay đổi thuật toán". */

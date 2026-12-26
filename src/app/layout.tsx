@@ -17,9 +17,10 @@ const code = JetBrains_Mono({ subsets: ['latin', 'vietnamese'], variable: '--fon
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name}: học lập trình bằng tiếng Việt`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name}: tài liệu tiếng Việt cho dev`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   openGraph: { siteName: SITE.name, locale: 'vi_VN', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

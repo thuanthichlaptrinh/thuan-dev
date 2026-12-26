@@ -1,5 +1,6 @@
 ---
 title: "Tổng hợp"
+seoTitle: "Nên chọn design pattern nào? So sánh các cặp dễ nhầm"
 description: "Chọn pattern theo vấn đề, phân biệt các cặp dễ nhầm, bài tập cuối khóa và câu hỏi phỏng vấn."
 hint: "chọn pattern và phân biệt các cặp dễ nhầm"
 group: "guide"

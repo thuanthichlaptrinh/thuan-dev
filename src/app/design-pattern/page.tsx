@@ -1,14 +1,16 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { Tile } from '@/components/tiles/Tile';
 import { getPatterns } from '@/lib/content';
 import { GROUPS, PATTERN_GROUPS } from '@/lib/groups';
+import { catalogJsonLd, pageMetadata } from '@/lib/seo';
 import { lessonHref } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Tất cả design pattern',
-  description: '23 design pattern của GoF, chia theo ba nhóm khởi tạo, cấu trúc và hành vi.',
-};
+export const metadata = pageMetadata({
+  title: '23 design pattern kèm ví dụ Java',
+  description: 'Danh mục 23 design pattern của GoF bằng tiếng Việt, chia theo nhóm khởi tạo, cấu trúc và hành vi. Mỗi bài có ví dụ Java, sơ đồ class và bài tập.',
+  path: '/design-pattern',
+});
 
 const GUIDES = [
   { slug: 'nen-tang', label: 'Ôn OOP, SOLID và UML' },
@@ -21,6 +23,7 @@ export default function CatalogPage() {
 
   return (
     <div className="mx-auto max-w-[1360px] px-4 pb-20 pt-10 sm:px-6 lg:pt-14">
+      <JsonLd data={catalogJsonLd()} />
       <h1 className="text-4xl font-bold tracking-[-0.02em] sm:text-5xl">Design Pattern</h1>
       <p className="mt-3 max-w-[60ch] text-lg text-muted">
         23 pattern của GoF, chia theo việc chúng giải quyết. Chưa biết nên học gì trước thì xem{' '}

@@ -3,12 +3,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PatternDiagram } from '@/components/diagram/PatternDiagram';
+import { JsonLd } from '@/components/JsonLd';
 import { LessonNav } from '@/components/layout/LessonNav';
 import { TableOfContents } from '@/components/lesson/TableOfContents';
 import { Tile } from '@/components/tiles/Tile';
 import { getAdjacent, getLesson, getLessons } from '@/lib/content';
 import { GROUPS } from '@/lib/groups';
 import { renderMarkdown } from '@/lib/markdown';
+import { lessonDescription, lessonJsonLd, lessonTitle, pageMetadata } from '@/lib/seo';
 import { lessonHref } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,8 +24,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lesson = getLesson((await params).slug);
   if (!lesson) return {};
-  const title = lesson.group === 'guide' ? lesson.title : `${lesson.title} pattern`;
-  return { title, description: lesson.description, alternates: { canonical: lessonHref(lesson.slug) } };
+  return pageMetadata({
+    title: lessonTitle(lesson),
+    description: lessonDescription(lesson),
+    path: lessonHref(lesson.slug),
+    type: 'article',
+  });
 }
 
 export default async function LessonPage({ params }: Props) {
@@ -44,6 +50,7 @@ export default async function LessonPage({ params }: Props) {
       data-group={lesson.group}
       className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:grid lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[236px_minmax(0,46rem)_minmax(0,1fr)]"
     >
+      <JsonLd data={lessonJsonLd(lesson)} />
       <aside className="hidden border-r border-line lg:block">
         <div className="sticky top-16 -ml-3 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain py-8 pr-4">
           <LessonNav lessons={getLessons()} />

@@ -2,7 +2,7 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const SITE = {
   name: '<Thuan/Dev>',
-  description: 'Học lập trình bằng tiếng Việt. Bắt đầu với 23 design pattern có ví dụ Java chạy được, sơ đồ class và bài tập.',
+  description: 'Tài liệu tiếng Việt cho dev. Đang có 23 design pattern với ví dụ Java chạy được, sơ đồ class, bài tập và tra cứu theo vấn đề bạn đang gặp.',
   url: host ? `https://${host}` : 'http://localhost:3000',
 };
 

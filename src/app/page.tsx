@@ -1,15 +1,20 @@
 import Link from 'next/link';
 import { AuthorSection, Byline } from '@/components/home/Author';
 import { PatternFinder } from '@/components/home/PatternFinder';
+import { JsonLd } from '@/components/JsonLd';
 import { TopicList } from '@/components/layout/TopicList';
 import { getLessons, getProblems } from '@/lib/content';
-import { lessonHref, STAGES } from '@/lib/site';
+import { pageMetadata, websiteJsonLd } from '@/lib/seo';
+import { lessonHref, SITE, STAGES } from '@/lib/site';
+
+export const metadata = pageMetadata({ description: SITE.description, path: '/' });
 
 export default function HomePage() {
   const lessons = getLessons();
 
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <PatternFinder lessons={lessons.filter((lesson) => lesson.order <= 24)} problems={getProblems()} byline={<Byline />} />
 
       <section className="border-t border-line bg-surface">

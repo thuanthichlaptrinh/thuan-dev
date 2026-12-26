@@ -1,6 +1,7 @@
 ---
 title: "Câu hỏi ôn tập"
-description: "Câu hỏi tự kiểm tra cho ba giai đoạn học pattern."
+seoTitle: "Câu hỏi ôn tập design pattern"
+description: "Câu hỏi tự kiểm tra về design pattern, chia theo ba giai đoạn học. Trả lời trước, rồi mở lại bài để so."
 hint: "tự kiểm tra sau mỗi giai đoạn"
 group: "guide"
 order: 25

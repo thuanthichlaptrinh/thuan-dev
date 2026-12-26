@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Trang học lập trình bằng tiếng Việt cho dev.",
+  "description": "Tài liệu tiếng Việt cho dev.",
   "engines": {
     "node": ">=22.0.0"
   },

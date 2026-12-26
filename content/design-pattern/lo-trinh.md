@@ -1,5 +1,6 @@
 ---
 title: "Lộ trình"
+seoTitle: "Lộ trình học 23 design pattern với Java"
 description: "Thứ tự nên học 23 pattern, chia theo giai đoạn, kèm mốc để biết khi nào nên đi tiếp."
 hint: "thứ tự học và mốc từng giai đoạn"
 order: 26
