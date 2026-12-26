@@ -1,0 +1,92 @@
+# Viết bài
+
+Sửa trực tiếp file trong `content/design-pattern/`, chạy `pnpm dev` và tải lại trang để xem.
+
+> Không chạy lại `scripts/import-design-pattern.ts`. Script này chép bài từ repo `design-pattern` sang và **ghi đè** mọi chỗ đã sửa ở đây.
+
+## Phần đầu file
+
+```yaml
+---
+title: "Strategy"
+description: "Tách mỗi thuật toán thành một object riêng để thay đổi qua lại mà không sửa nơi sử dụng."
+hint: "thay đổi thuật toán"
+group: "behavioral"
+order: 1
+stage: 1
+---
+```
+
+| Trường | Ý nghĩa |
+|---|---|
+| `title` | Tên bài. Không viết lại bằng `#` trong nội dung |
+| `description` | Một câu, hiện dưới tên bài, trong danh mục và trên Google |
+| `hint` | Vài chữ, hiện trong lộ trình ở trang chủ |
+| `group` | `creational`, `structural`, `behavioral`, hoặc `guide` cho trang hướng dẫn. Quyết định màu của bài |
+| `order` | Thứ tự học, quyết định bài trước và bài sau |
+| `stage` | Giai đoạn trong lộ trình, từ 0 đến 4 |
+
+## Khung một bài pattern
+
+```
+## Vấn đề
+## Ý tưởng
+## Các vai
+## Ví dụ
+## Khi nào dùng
+## Khi nào không nên dùng
+## Trong thực tế
+## Bài tập
+```
+
+Thêm mục riêng cho bài thì được, nhưng phải giữ mục `## Ví dụ`: sơ đồ nằm ngay trước mục này, thiếu nó thì sơ đồ không hiện.
+
+## Khối code
+
+Dòng đầu dạng `// TenFile.java` trở thành tên file trên thanh tiêu đề. Khối `text` đứng ngay sau khối code trở thành phần "Kết quả":
+
+````markdown
+```java
+// StrategyDemo.java
+class StrategyDemo { }
+```
+
+```text
+Thường: 221000
+```
+````
+
+## Cú pháp khác
+
+- **Link sang bài khác:** `[Observer](/design-pattern/observer)`. Link tới một mục: `/design-pattern/observer#ví-dụ`.
+- **Phần ẩn hiện:** viết đúng dạng dưới đây, có dòng trống sau `</summary>`. Các thẻ HTML khác bị bỏ qua.
+
+  ```html
+  <details>
+  <summary>Câu hỏi</summary>
+
+  Câu trả lời
+  </details>
+  ```
+
+- **Checkbox:** `- [ ] việc cần làm`. Người học bấm được và trình duyệt sẽ nhớ.
+
+## Những chỗ dễ làm hỏng
+
+- **Bảng "Chọn pattern theo vấn đề"** trong `tong-hop.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
+- **Đổi tên file** là đổi đường dẫn của bài. Phải sửa mọi link trỏ tới nó, cùng khóa tương ứng trong `src/lib/diagrams.ts` và `src/components/tiles/motifs.tsx`.
+- **Đổi tên class hoặc method trong ví dụ** thì sửa cả sơ đồ của bài trong `src/lib/diagrams.ts`.
+
+## Thêm một pattern ngoài 23 pattern GoF
+
+1. Tạo file trong `content/design-pattern/` theo khung ở trên.
+2. Thêm sơ đồ và hoa văn, xem [Giao diện](giao-dien.md). Bỏ qua bước này thì bài không có sơ đồ và dùng hoa văn mặc định.
+3. Thêm một dòng vào bảng trong `tong-hop.md` để tìm được từ trang chủ, và một dòng vào `lo-trinh.md`.
+4. Con số 23 và 24 đang được ghi thẳng trong code. Nếu `order` của bài mới lớn hơn 23, sửa điều kiện `lesson.order <= 23` ở `src/app/page.tsx` và `LAST_IN_SEQUENCE` ở `src/lib/content.ts`.
+
+## Kiểm tra trước khi commit
+
+```bash
+pnpm typecheck
+pnpm build
+```

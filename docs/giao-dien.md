@@ -1,0 +1,91 @@
+# Giao diện
+
+## Màu
+
+Mọi màu khai báo ở `src/app/globals.css`: bản sáng trong `:root`, bản tối trong `[data-theme='dark']`. Sửa ở đó thì cả trang đổi theo. Trong component, dùng class Tailwind tương ứng, không viết mã màu trực tiếp.
+
+| Class | Dùng cho | Sáng | Tối |
+|---|---|---|---|
+| `bg-bg` | Nền trang | `#fdfdfc` | `#181817` |
+| `bg-header` | Header | `#ffffff` | `#121212` |
+| `bg-surface` | Thẻ, bảng nổi, ô nhập | `#ffffff` | `#1f1f1e` |
+| `bg-sunken` | Mục đang chọn hoặc rê chuột, code trong câu | `#f2f2ef` | `#272726` |
+| `text-ink` | Chữ chính | `#1b1b18` | `#ededec` |
+| `text-muted` | Chữ phụ | `#62615c` | `#b3b1ac` |
+| `border-line` | Đường viền | `#e3e3e0` | `#2e2e2c` |
+| `text-accent` | Link | `#1d4f9c` | `#8fb8f0` |
+
+Khối code dùng biến `--code-bg`.
+
+### Màu theo nhóm
+
+| Nhóm | Màu |
+|---|---|
+| `creational` (khởi tạo) | Vàng đất |
+| `structural` (cấu trúc) | Xanh dương |
+| `behavioral` (hành vi) | Đỏ hồng |
+| `guide` (hướng dẫn) | Xanh lục |
+
+Đặt `data-group="structural"` lên một phần tử, mọi thứ bên trong dùng được ba sắc độ:
+
+- `bg-g`: màu chính.
+- `text-g-deep`: chữ và nét đậm.
+- `bg-g-soft`: nền nhạt.
+
+## Font
+
+Khai báo ở `src/app/layout.tsx`. Cả ba đều có bộ chữ tiếng Việt; đổi font khác thì kiểm tra điều này trước.
+
+| Font | Dùng cho |
+|---|---|
+| Bricolage Grotesque | Tiêu đề và tên trang (`font-display`) |
+| Be Vietnam Pro | Nội dung |
+| JetBrains Mono | Code (`font-mono`) |
+
+Code đã tắt tính năng nối ký tự của font, để người học thấy đúng `==` và `->` cần gõ.
+
+## Tailwind và CSS thường
+
+Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `globals.css`, không có `tailwind.config.js`. Chỉ hai phần viết CSS thường:
+
+- `src/styles/prose.css`: nội dung bài viết, vì HTML sinh ra từ Markdown.
+- `src/styles/diagram.css`: sơ đồ class.
+
+## Gạch bông
+
+Mỗi pattern có một viên gạch với hoa văn mô phỏng cấu trúc của nó, ví dụ Decorator là các lớp đồng tâm. Hình vẽ nằm ở `src/components/tiles/motifs.tsx`, khóa là slug của bài.
+
+- Khung vẽ 96 × 96.
+- Chỉ dùng bốn màu có sẵn: `G` (màu chính), `D` (đậm), `S` (nhạt), `W` (nền thẻ). Nhờ vậy viên gạch tự đổi theo nhóm và theo bản sáng, tối.
+- Giữ `Corners` ở bốn góc để các viên ghép liền nhau ở trang chủ.
+- Bài chưa có hoa văn dùng mẫu `FALLBACK`.
+
+## Sơ đồ class
+
+Dữ liệu ở `src/lib/diagrams.ts`, khóa là slug của bài. Ví dụ rút gọn:
+
+```ts
+strategy: {
+  cols: 3,
+  nodes: [
+    node('class', 'Checkout', 'Context', 0, 0, { member: 'total()' }),
+    node('interface', 'ShippingStrategy', 'Strategy', 1.5, 0, { member: 'fee()' }),
+  ],
+  edges: [edge('uses', 'Checkout', 'ShippingStrategy', { label: 'gọi fee()' })],
+  caption: 'Một câu nói người đọc cần để ý điều gì.',
+},
+```
+
+- `node(loại, tên, vai, cột, hàng)`: loại là `interface`, `abstract`, `class` hoặc `record`. Cột và hàng có thể là số lẻ như `1.5`.
+- `edge(quan hệ, từ, tới)`: quan hệ là `implements`, `extends`, `uses` hoặc `creates`.
+- Dùng đúng tên class và method trong phần "Ví dụ" của bài.
+
+Vài sơ đồ cố ý bỏ bớt quan hệ phụ cho dễ đọc, ví dụ Observer, State, Iterator, Abstract Factory, Mediator và Visitor.
+
+## Tên trang
+
+- `src/components/layout/Wordmark.tsx`: chữ `<Thuan/Dev>` trên header.
+- `src/lib/site.ts`: tên dùng cho tiêu đề tab, chân trang và mô tả trên Google.
+- `src/app/icon.svg`: icon trên tab.
+
+Đổi tên thì sửa cả ba.
