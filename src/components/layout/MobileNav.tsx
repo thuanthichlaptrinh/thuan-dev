@@ -4,13 +4,16 @@ import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { findTopic } from '@/lib/topics';
-import type { LessonMeta } from '@/lib/types';
+import { TOPIC_CONFIGS, topicOf } from '@/lib/topic-config';
+import type { NavLesson, TopicId } from '@/lib/types';
 import { LessonNav } from './LessonNav';
 import { TopicList } from './TopicList';
 
-export function MobileNav({ lessons }: { lessons: LessonMeta[] }) {
+export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const current = findTopic(usePathname());
+  const pathname = usePathname();
+  const current = findTopic(pathname);
+  const topic = topicOf(pathname);
   const close = () => dialog.current?.close();
 
   return (
@@ -31,7 +34,7 @@ export function MobileNav({ lessons }: { lessons: LessonMeta[] }) {
       >
         <div className="p-4 pb-10">
           <div className="mb-4 flex items-center justify-between pl-3">
-            <span className="font-display text-lg font-bold">Design Pattern</span>
+            <span className="font-display text-lg font-bold">{topic ? TOPIC_CONFIGS[topic].title : 'Chủ đề'}</span>
             <button
               type="button"
               aria-label="Đóng"
@@ -41,9 +44,9 @@ export function MobileNav({ lessons }: { lessons: LessonMeta[] }) {
               <X aria-hidden className="size-5" />
             </button>
           </div>
-          <LessonNav lessons={lessons} onNavigate={close} />
-          <div className="mt-8 border-t border-line pt-6">
-            <p className="mb-2 px-3 font-display text-lg font-bold">Chủ đề</p>
+          {topic && <LessonNav topic={topic} lessons={lessons[topic]} onNavigate={close} />}
+          <div className={topic ? 'mt-8 border-t border-line pt-6' : ''}>
+            {topic && <p className="mb-2 px-3 font-display text-lg font-bold">Chủ đề</p>}
             <TopicList current={current} onNavigate={close} />
           </div>
         </div>

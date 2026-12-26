@@ -2,7 +2,7 @@
  * Chạy thử mọi ví dụ có tên file trong bài và so với khối `text` ghi kết quả ngay sau nó.
  *
  *   node scripts/check-examples.ts                 tất cả bài
- *   node scripts/check-examples.ts strategy proxy  vài bài
+ *   node scripts/check-examples.ts strategy proxy  vài bài, ghi tên bài hoặc `chủ-đề/bài`
  *
  * Cần có sẵn: java 17, node 22.18 trở lên, python3 (3.9 trở lên), php 8.2 trở lên.
  */
@@ -15,7 +15,7 @@ import { splitFilename } from '../src/lib/languages.ts';
 
 const run = promisify(execFile);
 const ROOT = path.join(import.meta.dirname, '..');
-const CONTENT = path.join(ROOT, 'content/design-pattern');
+const CONTENT = path.join(ROOT, 'content');
 
 interface Example {
   lesson: string;
@@ -77,7 +77,8 @@ async function typecheck(files: string[]): Promise<string | undefined> {
 }
 
 const requested = process.argv.slice(2);
-const lessons = requested.length > 0 ? requested : readdirSync(CONTENT).map((file) => path.basename(file, '.md'));
+const all = readdirSync(CONTENT).flatMap((topic) => readdirSync(path.join(CONTENT, topic)).map((file) => `${topic}/${path.basename(file, '.md')}`));
+const lessons = requested.length > 0 ? all.filter((lesson) => requested.some((name) => lesson === name || lesson.endsWith(`/${name}`))) : all;
 const workDir = mkdtempSync(path.join(tmpdir(), 'check-examples-'));
 
 try {

@@ -4,46 +4,51 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PatternDiagram } from '@/components/diagram/PatternDiagram';
 import { JsonLd } from '@/components/JsonLd';
+import { LessonArt } from '@/components/lesson/LessonArt';
 import { LanguagePicker } from '@/components/lesson/LanguagePicker';
 import { TableOfContents } from '@/components/lesson/TableOfContents';
-import { Tile } from '@/components/tiles/Tile';
-import { getAdjacent, getLesson, getLessons } from '@/lib/content';
+import { getAdjacent, getAllLessons, getLesson } from '@/lib/content';
 import { GROUPS } from '@/lib/groups';
 import { renderMarkdown } from '@/lib/markdown';
 import { lessonDescription, lessonJsonLd, lessonTitle, pageMetadata } from '@/lib/seo';
-import { lessonHref } from '@/lib/site';
+import { isTopicId, TOPIC_CONFIGS } from '@/lib/topic-config';
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ topic: string; slug: string }> };
+
+async function findLesson(params: Props['params']) {
+  const { topic, slug } = await params;
+  return isTopicId(topic) ? getLesson(topic, slug) : undefined;
+}
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getLessons().map(({ slug }) => ({ slug }));
+  return getAllLessons().map(({ topic, slug }) => ({ topic, slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const lesson = getLesson((await params).slug);
+  const lesson = await findLesson(params);
   if (!lesson) return {};
   return pageMetadata({
     title: lessonTitle(lesson),
     description: lessonDescription(lesson),
-    path: lessonHref(lesson.slug),
+    path: lesson.href,
     type: 'article',
   });
 }
 
 export default async function LessonPage({ params }: Props) {
-  const lesson = getLesson((await params).slug);
+  const lesson = await findLesson(params);
   if (!lesson) notFound();
 
   // Sơ đồ đặt ngay sau phần "Các vai", trước khi đọc code
-  const split = lesson.group === 'guide' ? -1 : lesson.body.indexOf('\n## Ví dụ');
+  const split = lesson.topic !== 'design-pattern' || lesson.group === 'guide' ? -1 : lesson.body.indexOf('\n## Ví dụ');
   const [intro, rest] = await Promise.all([
     renderMarkdown(split < 0 ? lesson.body : lesson.body.slice(0, split), lesson.body),
     split < 0 ? null : renderMarkdown(lesson.body.slice(split), lesson.body),
   ]);
   const headings = [...intro.headings, ...(rest?.headings ?? [])];
-  const { prev, next } = getAdjacent(lesson.slug);
+  const { prev, next } = getAdjacent(lesson);
   const hasCode = lesson.languages.some((id) => lesson.body.includes(`\n\`\`\`${id}\n`));
 
   return (
@@ -54,11 +59,11 @@ export default async function LessonPage({ params }: Props) {
       <JsonLd data={lessonJsonLd(lesson)} />
       <article className="min-w-0 max-w-[46rem] pb-20 pt-8 lg:pt-12">
         <header className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
-          <Tile slug={lesson.slug} group={lesson.group} size={128} className="size-24 shrink-0 rounded-md sm:size-32" />
+          <LessonArt lesson={lesson} size={128} className="size-24 sm:size-32" />
           <div className="min-w-0">
             <p className="text-sm text-muted">
-              <Link href="/design-pattern" className="underline-offset-4 hover:text-ink hover:underline">
-                Design Pattern
+              <Link href={`/${lesson.topic}`} className="underline-offset-4 hover:text-ink hover:underline">
+                {TOPIC_CONFIGS[lesson.topic].title}
               </Link>
               <span aria-hidden> / </span>
               <span className="font-semibold text-g-deep">{GROUPS[lesson.group].label}</span>
@@ -91,11 +96,11 @@ export default async function LessonPage({ params }: Props) {
           <nav aria-label="Bài trước và bài sau" className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
             {prev && (
               <Link
-                href={lessonHref(prev.slug)}
+                href={prev.href}
                 data-group={prev.group}
                 className="group flex items-center gap-4 rounded-lg border border-line bg-surface p-3 hover:border-g"
               >
-                <Tile slug={prev.slug} group={prev.group} size={56} className="shrink-0 rounded" />
+                <LessonArt lesson={prev} size={56} />
                 <span className="min-w-0">
                   <span className="flex items-center gap-1 text-sm text-muted">
                     <ArrowLeft aria-hidden className="size-4" /> Bài trước
@@ -106,11 +111,11 @@ export default async function LessonPage({ params }: Props) {
             )}
             {next && (
               <Link
-                href={lessonHref(next.slug)}
+                href={next.href}
                 data-group={next.group}
                 className="group flex flex-row-reverse items-center gap-4 rounded-lg border border-line bg-surface p-3 text-right hover:border-g sm:col-start-2"
               >
-                <Tile slug={next.slug} group={next.group} size={56} className="shrink-0 rounded" />
+                <LessonArt lesson={next} size={56} />
                 <span className="min-w-0">
                   <span className="flex items-center justify-end gap-1 text-sm text-muted">
                     Bài tiếp theo <ArrowRight aria-hidden className="size-4" />

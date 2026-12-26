@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc",
+    "check:content": "node --no-warnings scripts/check-content.ts",
     "check:examples": "node --no-warnings scripts/check-examples.ts"
   },
   "dependencies": {

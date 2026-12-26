@@ -164,3 +164,81 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Sơ đồ kiến trúc và sơ đồ trình tự, viết bằng khối flow và sequence trong Markdown. */
+.flow-node > rect {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.flow-node > svg {
+  color: var(--muted);
+}
+
+.flow-node[data-main] > rect {
+  fill: var(--g-soft);
+  stroke: var(--g);
+}
+
+.flow-node[data-main] > svg {
+  color: var(--g-deep);
+}
+
+.flow-name {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flow-note {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.flow-node[data-main] .flow-note {
+  fill: var(--ink);
+}
+
+/* Viền cùng màu nền để chữ không bị đường kẻ cắt ngang. */
+.flow-label {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 4px;
+  font-size: 12.5px;
+  paint-order: stroke;
+}
+
+.sequence-life {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.sequence-note rect {
+  fill: var(--sunken);
+  stroke: var(--line);
+}
+
+.sequence-note text {
+  fill: var(--ink);
+  font-size: 12.5px;
+}
+
+.sequence-note[data-tone='warn'] rect {
+  fill: var(--behavioral-soft);
+  stroke: var(--behavioral);
+}
+
+.prose .diagram {
+  margin-block: 1.75em;
+}
+
+.prose .diagram-legend,
+.prose .diagram-sr {
+  padding: 0;
+  list-style: none;
+}
+
+.prose .diagram-legend li {
+  margin: 0;
+}

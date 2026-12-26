@@ -3,8 +3,10 @@ import type { Nodes, Root } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
-import { getLesson, getLessons, inOneLanguage } from '@/lib/content';
+import { getAllLessons, getLesson, inOneLanguage } from '@/lib/content';
 import type { SearchEntry } from '@/lib/search';
+import { TOPIC_CONFIGS } from '@/lib/topic-config';
+import type { LessonMeta } from '@/lib/types';
 
 export const dynamic = 'force-static';
 
@@ -19,10 +21,10 @@ function plainText(node: Nodes): string {
   return node.children.map(plainText).join(inline ? '' : ' ');
 }
 
-function lessonEntries(slug: string): SearchEntry[] {
-  const lesson = getLesson(slug);
+function lessonEntries({ topic, slug }: LessonMeta): SearchEntry[] {
+  const lesson = getLesson(topic, slug);
   if (!lesson) return [];
-  const base = { slug, title: lesson.title, group: lesson.group };
+  const base = { href: lesson.href, topic: TOPIC_CONFIGS[topic].title, title: lesson.title, group: lesson.group };
   const entries: SearchEntry[] = [{ ...base, heading: '', anchor: '', text: lesson.description }];
   const slugger = new GithubSlugger();
 
@@ -40,5 +42,5 @@ function lessonEntries(slug: string): SearchEntry[] {
 }
 
 export function GET() {
-  return Response.json(getLessons().flatMap((lesson) => lessonEntries(lesson.slug)));
+  return Response.json(getAllLessons().flatMap(lessonEntries));
 }

@@ -3,7 +3,15 @@ import { type Language, LANGUAGES, toLanguage } from '@/lib/languages';
 import { CopyButton } from './CopyButton';
 import { LanguagePicker } from './LanguagePicker';
 
-const LABELS: Record<string, string> = { bash: 'Terminal', text: 'Văn bản' };
+const LABELS: Record<string, string> = {
+  bash: 'Terminal',
+  text: 'Văn bản',
+  sql: 'SQL',
+  http: 'HTTP',
+  json: 'JSON',
+  nginx: 'Nginx',
+  javascript: 'JavaScript',
+};
 
 export interface CodeVariant {
   /** Tên ghi sau dấu ``` trong Markdown. */

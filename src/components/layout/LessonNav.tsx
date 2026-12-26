@@ -3,15 +3,22 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { lessonHref, STAGES } from '@/lib/site';
-import type { LessonMeta } from '@/lib/types';
+import { lessonHref } from '@/lib/site';
+import { TOPIC_CONFIGS } from '@/lib/topic-config';
+import type { NavLesson, TopicId } from '@/lib/types';
 
-const PAGES = [
-  { href: '/design-pattern', label: 'Tất cả pattern' },
-  { href: lessonHref('lo-trinh'), label: 'Lộ trình' },
-];
+interface Props {
+  topic: TopicId;
+  lessons: NavLesson[];
+  onNavigate?: () => void;
+}
 
-export function LessonNav({ lessons, onNavigate }: { lessons: LessonMeta[]; onNavigate?: () => void }) {
+export function LessonNav({ topic, lessons, onNavigate }: Props) {
+  const { allLabel, stages } = TOPIC_CONFIGS[topic];
+  const pages = [
+    { href: `/${topic}`, label: allLabel },
+    { href: lessonHref(topic, 'lo-trinh'), label: 'Lộ trình' },
+  ];
   const pathname = usePathname();
   // Mục vừa bấm sáng lên ngay, không đợi bài mới tải xong. Trang đổi rồi thì bỏ, để nút Back vẫn đúng
   const [clicked, setClicked] = useState<string | null>(null);
@@ -25,7 +32,7 @@ export function LessonNav({ lessons, onNavigate }: { lessons: LessonMeta[]; onNa
   return (
     <nav aria-label="Các bài học" className="space-y-6 text-[15px]">
       <ul className="border-b border-line pb-4">
-        {PAGES.map(({ href, label }) => {
+        {pages.map(({ href, label }) => {
           const active = activePath === href;
           return (
             <li key={href}>
@@ -44,20 +51,20 @@ export function LessonNav({ lessons, onNavigate }: { lessons: LessonMeta[]; onNa
           );
         })}
       </ul>
-      {STAGES.map((stage, index) => (
+      {stages.map((stage, index) => (
         <div key={stage.title}>
           <p className="mb-1.5 px-3 text-sm font-semibold">{stage.title}</p>
           <ul>
             {lessons
               .filter((lesson) => lesson.stage === index && lesson.slug !== 'lo-trinh')
               .map((lesson) => {
-                const active = activePath === lessonHref(lesson.slug);
+                const active = activePath === lesson.href;
                 return (
                   <li key={lesson.slug} data-group={lesson.group}>
                     <Link
-                      href={lessonHref(lesson.slug)}
+                      href={lesson.href}
                       onClick={onNavigate}
-                      onNavigate={() => setClicked(lessonHref(lesson.slug))}
+                      onNavigate={() => setClicked(lesson.href)}
                       aria-current={active ? 'page' : undefined}
                       className={`flex min-h-9 items-center gap-2.5 rounded-md px-3 py-1.5 leading-snug max-lg:min-h-11 ${
                         active ? 'bg-g-soft font-semibold text-g-deep' : 'text-muted hover:bg-sunken hover:text-ink'

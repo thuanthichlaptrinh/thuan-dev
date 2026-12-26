@@ -8,6 +8,7 @@ export function SiteFooter() {
         <p>{SITE.name}. Tài liệu tiếng Việt cho dev.</p>
         <nav aria-label="Cuối trang" className="flex flex-wrap gap-x-6">
           <Link href="/design-pattern" className="py-2 hover:text-ink">Design Pattern</Link>
+          <Link href="/system-design" className="py-2 hover:text-ink">System Design</Link>
           <Link href="/#chu-de" className="py-2 hover:text-ink">Các chủ đề</Link>
         </nav>
       </div>

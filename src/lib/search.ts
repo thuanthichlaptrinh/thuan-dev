@@ -3,7 +3,9 @@ import type { Group } from './types';
 
 /** Một mục trong bài. Mục mở đầu của bài có `heading` và `anchor` rỗng. */
 export interface SearchEntry {
-  slug: string;
+  /** Đường dẫn của bài. */
+  href: string;
+  topic: string;
   title: string;
   group: Group;
   heading: string;
@@ -131,9 +133,9 @@ export function search(index: SearchIndexEntry[], rawQuery: string): SearchResul
   const perLesson = new Map<string, number>();
   const results: SearchResult[] = [];
   for (const { entry } of scored) {
-    const count = perLesson.get(entry.slug) ?? 0;
+    const count = perLesson.get(entry.href) ?? 0;
     if (count >= MAX_PER_LESSON) continue;
-    perLesson.set(entry.slug, count + 1);
+    perLesson.set(entry.href, count + 1);
     results.push({ entry, ...buildSnippet(entry, query, tokens) });
     if (results.length === MAX_RESULTS) break;
   }

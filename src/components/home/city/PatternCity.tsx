@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { memo } from 'react';
-import { lessonHref } from '@/lib/site';
-import type { LessonMeta } from '@/lib/types';
+import type { LessonCard } from '@/lib/types';
 import { path, project } from './iso';
-import { MODELS } from './models';
-import { Plate, Scenery, Solid } from './Scenery';
+import { modelOf } from './models';
+import { Plate, Scenery, Solid, SystemIsland } from './Scenery';
 
 const GRID = 5;
 
@@ -27,42 +26,54 @@ const Ground = memo(function Ground() {
 });
 
 interface Props {
-  lessons: LessonMeta[];
-  /** Bài khớp với từ đang tìm. Bỏ trống khi chưa tìm gì. */
+  lessons: LessonCard[];
+  /** Đường dẫn các bài khớp với từ đang tìm. Bỏ trống khi chưa tìm gì. */
   matched?: Set<string>;
+  /** Đường dẫn đang được trỏ tới. */
   active: string | null;
-  onPeek: (slug: string | null) => void;
+  onPeek: (href: string | null) => void;
 }
 
 /** Thành phố mô hình: mỗi khối là một bài, dựng theo cấu trúc của pattern. */
+const SYSTEM = '/system-design';
+
 export function PatternCity({ lessons, matched, active, onPeek }: Props) {
+  const patterns = lessons.filter(({ topic }) => topic === 'design-pattern').slice(0, CELLS.length);
+  const systemMatched = [...(matched ?? [])].some((href) => href.startsWith(`${SYSTEM}/`));
+  const systemState = systemMatched || active?.startsWith(SYSTEM) ? 'on' : matched ? 'off' : 'idle';
+  const peekProps = (href: string) => ({
+    onMouseEnter: () => onPeek(href),
+    onMouseLeave: () => onPeek(null),
+    onFocus: () => onPeek(href),
+    onBlur: () => onPeek(null),
+  });
+
   return (
-    <svg viewBox="-372 -252 744 572" className="iso block h-auto w-full" role="group" aria-label="Các bài Design Pattern">
+    <svg viewBox="-372 -252 744 572" className="iso block h-auto w-full" role="group" aria-label="Các bài Design Pattern và khu System Design">
+      <Link href={SYSTEM} aria-label="System Design" data-group="data" data-state={systemState} className="iso-item" {...peekProps(SYSTEM)}>
+        <SystemIsland />
+      </Link>
       <Ground />
-      {lessons.slice(0, CELLS.length).map((lesson, i) => {
+      {patterns.map((lesson, i) => {
         const cell = CELLS[i];
-        const model = MODELS[lesson.slug];
-        if (!cell || !model) return null;
+        if (!cell) return null;
         const [tx, ty] = project([cell.x, cell.y, 0]);
-        const state = active === lesson.slug || matched?.has(lesson.slug) ? 'on' : matched ? 'off' : 'idle';
+        const state = active === lesson.href || matched?.has(lesson.href) ? 'on' : matched ? 'off' : 'idle';
         return (
           <Link
             key={lesson.slug}
-            href={lessonHref(lesson.slug)}
+            href={lesson.href}
             prefetch={false}
             aria-label={lesson.title}
             data-group={lesson.group}
             data-state={state}
             className="iso-item"
-            onMouseEnter={() => onPeek(lesson.slug)}
-            onMouseLeave={() => onPeek(null)}
-            onFocus={() => onPeek(lesson.slug)}
-            onBlur={() => onPeek(null)}
+            {...peekProps(lesson.href)}
           >
             <g transform={`translate(${tx} ${ty})`}>
               <path className="iso-pad" d={FOOTPRINT} />
               <g className="iso-model" style={{ animationDelay: `${(cell.x + cell.y) * 45}ms` }}>
-                {model.map((box, index) => (
+                {modelOf(lesson).map((box, index) => (
                   <Solid key={index} box={box} />
                 ))}
               </g>

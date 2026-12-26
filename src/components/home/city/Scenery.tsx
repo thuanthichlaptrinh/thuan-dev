@@ -25,12 +25,12 @@ export function Plate({ x, y, w, d, label, at, open }: { x: number; y: number; w
   );
 }
 
-function Island({ x, y, label, children }: { x: number; y: number; label: string; children: ReactNode }) {
+function Island({ x, y, label, open, children }: { x: number; y: number; label: string; open?: boolean; children: ReactNode }) {
   const [tx, ty] = project([x, y, 0]);
   return (
     <g transform={`translate(${tx} ${ty})`}>
-      <Plate x={0} y={0} w={2.8} d={2.8} label={label} at={[0.18, 2.62, 0]} />
-      {children}
+      <Plate x={0} y={0} w={2.8} d={2.8} label={label} at={[0.18, 2.62, 0]} open={open} />
+      <g className={open ? 'iso-model' : ''}>{children}</g>
     </g>
   );
 }
@@ -61,7 +61,7 @@ function Cylinder({ x, y, r, h }: { x: number; y: number; r: number; h: number }
   const ry = rx / Math.sqrt(3);
   const ring = (at: number) => `M${cx - rx} ${at}A${rx} ${ry} 0 0 0 ${cx + rx} ${at}`;
   return (
-    <g>
+    <g className="iso-accent">
       <path className="iso-left" d={`${ring(bottom)}V${top}H${cx - rx}Z`} />
       <ellipse className="iso-top" cx={cx} cy={top} rx={rx} ry={ry} />
       {[1 / 3, 2 / 3].map((t) => (
@@ -73,7 +73,7 @@ function Cylinder({ x, y, r, h }: { x: number; y: number; r: number; h: number }
 
 /** Hai tủ máy chủ và một database. */
 function SystemDesign() {
-  const racks = [box(0.35, 0.35, 0, 0.8, 0.8, 1.5), box(1.55, 0.35, 0, 0.8, 0.8, 1.15)];
+  const racks: Box[] = [box(0.35, 0.35, 0, 0.8, 0.8, 1.5), { ...box(1.55, 0.35, 0, 0.8, 0.8, 1.15), accent: true }];
   return (
     <>
       <path className="iso-line" d={`M${project([1.35, 1.85, 0]).join(' ')}L${project([1.95, 1.85, 0]).join(' ')}L${project([1.95, 1.15, 0]).join(' ')}`} />
@@ -119,13 +119,19 @@ function AiEngineer() {
   );
 }
 
-/** Ba khu chưa có bài, đứng phía sau khu Design Pattern. */
+/** Khu System Design, đứng sau cùng nên vẽ trước. */
+export function SystemIsland() {
+  return (
+    <Island x={-3.4} y={-3.4} label="System Design" open>
+      <SystemDesign />
+    </Island>
+  );
+}
+
+/** Hai khu chưa có bài và các đường nối. */
 export function Scenery() {
   return (
     <g aria-hidden>
-      <Island x={-3.4} y={-3.4} label="System Design">
-        <SystemDesign />
-      </Island>
       <path className="iso-road" d={path([-0.6, -2.2, -0.08], [1.2, -2.2, -0.08], [1.2, -1.8, -0.08], [-0.6, -1.8, -0.08])} />
       <path className="iso-road" d={path([-2.2, -0.6, -0.08], [-1.8, -0.6, -0.08], [-1.8, 1.2, -0.08], [-2.2, 1.2, -0.08])} />
       <Island x={1.2} y={-3.4} label="AI Engineer">

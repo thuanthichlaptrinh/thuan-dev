@@ -10,7 +10,7 @@ const noSubscribe = () => () => {};
 const useIsMac = () =>
   useSyncExternalStore(noSubscribe, () => /Mac|iPhone|iPad/.test(navigator.userAgent), () => true);
 
-const hrefOf = ({ slug, anchor }: SearchEntry) => `/design-pattern/${slug}${anchor ? `#${anchor}` : ''}`;
+const hrefOf = ({ href, anchor }: SearchEntry) => `${href}${anchor ? `#${anchor}` : ''}`;
 
 function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
@@ -179,7 +179,7 @@ export function SearchDialog() {
                 const isActive = i === activeIndex;
                 return (
                   <Link
-                    key={`${entry.slug}#${entry.anchor}`}
+                    key={`${entry.href}#${entry.anchor}`}
                     ref={isActive ? activeRef : undefined}
                     id={`${listId}-${i}`}
                     role="option"
