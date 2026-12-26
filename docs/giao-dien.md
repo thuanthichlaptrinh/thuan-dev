@@ -53,6 +53,17 @@ Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `global
 - `src/styles/diagram.css`: sơ đồ class.
 - `src/styles/city.css`: mô hình khối ở trang chủ.
 
+## Chuyển động trong sơ đồ
+
+Sơ đồ `flow` và `sequence` có chấm chạy lặp lại theo mũi tên. Code ở `src/components/diagram/DiagramMotion.tsx`.
+
+- Chỉ chạy khi sơ đồ đang hiện trên màn hình.
+- Nút **Dừng** áp dụng cho mọi sơ đồ và được nhớ trong `localStorage` (khóa `motion`).
+- Máy bật chế độ giảm chuyển động thì sơ đồ đứng yên.
+- Chấm là phần tử HTML nằm trên sơ đồ, chỉ đổi `transform` và `opacity`. Đừng chuyển sang làm chuyển động ngay trong SVG: đã thử, máy yếu phải vẽ lại cả sơ đồ ở mỗi khung hình.
+
+Sơ đồ class không có chuyển động, vì mũi tên ở đó là quan hệ giữa các class chứ không phải dữ liệu đang đi.
+
 ## Mô hình khối
 
 Dùng ở trang chủ, ảnh chia sẻ, và làm hình của các bài System Design. Mỗi bài là một công trình nhỏ ghép từ các khối hộp. Khối trung tính, chỉ phần quan trọng nhất của pattern có màu nhóm. Code nằm ở `src/components/home/city/`:

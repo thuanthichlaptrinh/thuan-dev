@@ -80,5 +80,6 @@ Cả hai dùng `fold()` trong `src/lib/fold.ts` để bỏ dấu, nên gõ "khoi
 | `theme` | `light` hoặc `dark`. Chưa có thì theo cài đặt của máy |
 | `tasks` | Các mục đã đánh dấu trong lộ trình |
 | `code` | Ngôn ngữ của ví dụ. Chưa có thì là Java |
+| `motion` | `off` nếu đã dừng chuyển động của sơ đồ |
 
 Trạng thái đánh dấu được nhận diện bằng chính câu chữ của mục đó. Sửa câu chữ trong lộ trình thì dấu cũ của mục đó mất.
