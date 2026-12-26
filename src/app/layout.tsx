@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, Bricolage_Grotesque, JetBrains_Mono } from 'next/font/g
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { LANGUAGE_CSS, LANGUAGE_IDS } from '@/lib/languages';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -30,16 +31,17 @@ export const viewport: Viewport = {
   ],
 };
 
-// Chạy trước khi vẽ trang để không bị nháy sai màu nền
-const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+// Chạy trước khi vẽ trang để không bị nháy sai màu nền hoặc sai ngôn ngữ của ví dụ
+const BOOT_SCRIPT = `(function(){var t,c;try{t=localStorage.getItem('theme');c=localStorage.getItem('code')}catch(e){}
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-document.documentElement.dataset.theme=t})()`;
+document.documentElement.dataset.theme=t;if(${JSON.stringify(LANGUAGE_IDS)}.indexOf(c)>=0)document.documentElement.dataset.code=c})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning className={`${body.variable} ${heading.variable} ${code.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <style dangerouslySetInnerHTML={{ __html: LANGUAGE_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <a

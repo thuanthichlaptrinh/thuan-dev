@@ -44,7 +44,7 @@ export function PatternFinder({ lessons, problems, byline }: Props) {
           Code của bạn đang vướng ở đâu?
         </h1>
         <p className="mt-4 max-w-[48ch] text-lg text-muted">
-          Mô tả vấn đề để tìm design pattern phù hợp. Mỗi bài có ví dụ Java chạy được, sơ đồ và bài tập.
+          Mô tả vấn đề để tìm design pattern phù hợp. Mỗi bài có ví dụ chạy được bằng Java, TypeScript, Python và PHP.
         </p>
         {byline}
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { GROUPS } from './groups';
+import { LANGUAGES } from './languages';
 import { AUTHOR, lessonHref, SITE } from './site';
 import type { LessonMeta } from './types';
 
@@ -23,14 +24,19 @@ export function pageMetadata({ title, description, path, type = 'website' }: {
   };
 }
 
+/** Ví dụ "Java, TypeScript, Python, PHP". */
+function languageNames({ languages }: LessonMeta): string {
+  return languages.map((id) => LANGUAGES[id].label).join(', ');
+}
+
 /** Tiêu đề trên Google, viết theo cách người ta thường tìm. */
 export function lessonTitle(lesson: LessonMeta): string {
   if (lesson.seoTitle) return lesson.seoTitle;
-  return lesson.group === 'guide' ? lesson.title : `${lesson.title} pattern là gì? Ví dụ Java`;
+  return lesson.group === 'guide' ? lesson.title : `${lesson.title} pattern là gì? Ví dụ ${languageNames(lesson)}`;
 }
 
 export function lessonDescription(lesson: LessonMeta): string {
-  return lesson.group === 'guide' ? lesson.description : `${lesson.description} Có ví dụ Java chạy được, sơ đồ class và bài tập.`;
+  return lesson.group === 'guide' ? lesson.description : `${lesson.description} Có ví dụ ${languageNames(lesson)} chạy được, sơ đồ class và bài tập.`;
 }
 
 export function websiteJsonLd() {

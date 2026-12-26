@@ -2,11 +2,16 @@
 
 import { useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
+import type { Stereotypes } from '@/lib/localize-diagram';
 import type { Layout, PlacedEdge, PlacedNode } from './layout';
 
-const STEREOTYPE = { interface: '«interface»', abstract: '«abstract»', record: '«record»', class: '' };
+interface Props {
+  layout: Layout;
+  label: string;
+  stereotypes: Stereotypes;
+}
 
-export function DiagramView({ layout, label }: { layout: Layout; label: string }) {
+export function DiagramView({ layout, label, stereotypes }: Props) {
   const [active, setActive] = useState<string | null>(null);
   const { width, height, nodeWidth, nodeHeight, nodes, edges } = layout;
 
@@ -67,7 +72,7 @@ export function DiagramView({ layout, label }: { layout: Layout; label: string }
             onKeyDown={(event) => onKeyDown(event, n.id)}
           >
             <rect width={nodeWidth} height={nodeHeight} rx="8" />
-            <NodeText node={n} center={nodeWidth / 2} height={nodeHeight} />
+            <NodeText node={n} stereotype={stereotypes[n.kind]} center={nodeWidth / 2} height={nodeHeight} />
           </g>
         ))}
       </svg>
@@ -75,10 +80,10 @@ export function DiagramView({ layout, label }: { layout: Layout; label: string }
   );
 }
 
-function NodeText({ node, center, height }: { node: PlacedNode; center: number; height: number }) {
+function NodeText({ node, stereotype, center, height }: { node: PlacedNode; stereotype: string; center: number; height: number }) {
   const lines = [
     { className: 'diagram-role', text: node.role },
-    { className: 'diagram-stereotype', text: STEREOTYPE[node.kind] },
+    { className: 'diagram-stereotype', text: stereotype },
     { className: 'diagram-name', text: node.label },
     { className: 'diagram-member', text: node.member },
   ].filter((line) => line.text);

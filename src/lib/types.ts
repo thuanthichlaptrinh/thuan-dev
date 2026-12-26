@@ -1,3 +1,5 @@
+import type { Language } from './languages';
+
 /** Nhóm pattern theo GoF. `guide` là các trang nền tảng, tổng hợp, ôn tập, lộ trình. */
 export type Group = 'creational' | 'structural' | 'behavioral' | 'guide';
 
@@ -17,6 +19,8 @@ export interface LessonMeta {
   /** Giai đoạn trong lộ trình, 0–4. */
   stage: number;
   readingMinutes: number;
+  /** Các ngôn ngữ có ví dụ trong bài. */
+  languages: Language[];
 }
 
 export interface Lesson extends LessonMeta {

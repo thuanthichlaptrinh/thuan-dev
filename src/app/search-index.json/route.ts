@@ -3,7 +3,7 @@ import type { Nodes, Root } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
-import { getLesson, getLessons } from '@/lib/content';
+import { getLesson, getLessons, inOneLanguage } from '@/lib/content';
 import type { SearchEntry } from '@/lib/search';
 
 export const dynamic = 'force-static';
@@ -26,7 +26,7 @@ function lessonEntries(slug: string): SearchEntry[] {
   const entries: SearchEntry[] = [{ ...base, heading: '', anchor: '', text: lesson.description }];
   const slugger = new GithubSlugger();
 
-  for (const node of (parser.parse(lesson.body) as Root).children) {
+  for (const node of (parser.parse(inOneLanguage(lesson.body)) as Root).children) {
     if (node.type === 'heading') {
       const heading = plainText(node);
       // Gọi slug() cho mọi tiêu đề để số đếm khi trùng tên giống hệt rehype-slug

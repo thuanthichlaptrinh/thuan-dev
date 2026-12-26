@@ -38,7 +38,7 @@ export interface Diagram {
 
 type NodeOptions = { member?: string; id?: string };
 
-function node(
+export function node(
   kind: NodeKind,
   label: string,
   role: string,
@@ -49,7 +49,7 @@ function node(
   return { id, label, role, kind, col, row, ...(member ? { member } : {}) };
 }
 
-function edge(
+export function edge(
   kind: EdgeKind,
   from: string,
   to: string,
