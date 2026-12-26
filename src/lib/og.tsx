@@ -3,9 +3,9 @@ import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import type { ReactNode } from 'react';
 import { type Box, faces } from '@/components/home/city/iso';
-import { MODELS } from '@/components/home/city/models';
-import { getPatterns } from './content';
-import type { Group } from './types';
+import { modelOf } from '@/components/home/city/models';
+import { getLessons } from './content';
+import type { Group, TopicId } from './types';
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -20,6 +20,11 @@ const COLORS: Record<Group, string> = {
   creational: '#d99a30',
   structural: '#4d8bd8',
   behavioral: '#d2606f',
+  foundation: '#46988a',
+  data: '#4d8bd8',
+  scaling: '#d99a30',
+  reliability: '#d2606f',
+  case: '#9a7dd6',
   guide: '#46988a',
 };
 export const groupColor = (group: Group) => COLORS[group];
@@ -47,16 +52,19 @@ export function OgModel({ boxes, color, size }: { boxes: Box[]; color: string; s
   );
 }
 
-const FEATURED = ['strategy', 'singleton', 'bridge', 'builder', 'composite', 'observer', 'memento', 'adapter', 'prototype'];
+const FEATURED: Record<TopicId, string[]> = {
+  'design-pattern': ['strategy', 'singleton', 'bridge', 'builder', 'composite', 'observer', 'memento', 'adapter', 'prototype'],
+  'system-design': ['load-balancer', 'cache', 'message-queue', 'database-va-index', 'sharding', 'replication', 'slo-va-giam-sat', 'dat-ve', 'chat'],
+};
 
 /** Chín mô hình xếp lưới, dùng cho trang không gắn với một bài cụ thể. */
-export function OgCollage() {
-  const groups = new Map(getPatterns().map(({ slug, group }) => [slug, group]));
+export function OgCollage({ topic }: { topic: TopicId }) {
+  const groups = new Map(getLessons(topic).map(({ slug, group }) => [slug, group]));
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', width: 450 }}>
-      {FEATURED.map((slug) => (
+      {FEATURED[topic].map((slug) => (
         <div key={slug} style={{ display: 'flex', padding: 12 }}>
-          <OgModel boxes={MODELS[slug] ?? []} color={groupColor(groups.get(slug) ?? 'guide')} size={126} />
+          <OgModel boxes={modelOf({ topic, slug })} color={groupColor(groups.get(slug) ?? 'guide')} size={126} />
         </div>
       ))}
     </div>

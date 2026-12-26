@@ -40,6 +40,7 @@
 
 .iso-label { fill: var(--muted); font-family: var(--font-heading), sans-serif; font-size: 19px; font-weight: 600; }
 .iso-label-open { fill: var(--ink); font-size: 27px; font-weight: 700; }
+.iso-item .iso-label-open { font-size: 21px; }
 
 /* Đang tìm: khối không khớp mất màu, khối khớp được tô cả khối */
 .iso-item:not([data-state='off']) .iso-accent .iso-top, .iso-item[data-state='on'] .iso-top { fill: var(--g); stroke: var(--g); }
@@ -51,6 +52,10 @@
   fill: color-mix(in oklab, var(--g) 62%, var(--iso-shade));
   stroke: color-mix(in oklab, var(--g) 62%, var(--iso-shade));
 }
+
+.iso-item[data-state='on'] .iso-plate .iso-top { fill: var(--g-soft); stroke: var(--iso-plate-right); }
+.iso-item[data-state='on'] .iso-plate .iso-left { fill: var(--iso-plate-left); stroke: var(--iso-plate-left); }
+.iso-item[data-state='on'] .iso-plate .iso-right { fill: var(--iso-plate-right); stroke: var(--iso-plate-right); }
 
 .iso-item { outline: none; cursor: pointer; }
 .iso-pad { fill: transparent; stroke: transparent; stroke-width: 2; transition: fill 200ms, stroke 200ms; }

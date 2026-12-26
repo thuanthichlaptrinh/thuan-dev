@@ -2,14 +2,14 @@
 
 import { useSelectedLayoutSegment } from 'next/navigation';
 import { type ReactNode, useLayoutEffect, useRef } from 'react';
-import type { LessonMeta } from '@/lib/types';
+import type { NavLesson, TopicId } from '@/lib/types';
 import { LessonNav } from './LessonNav';
 
 /**
  * Khung có danh sách bài bên trái. Nằm trong layout chứ không nằm trong trang,
  * nên khi chuyển bài danh sách được giữ nguyên, không cuộn lại từ đầu.
  */
-export function LessonShell({ lessons, children }: { lessons: LessonMeta[]; children: ReactNode }) {
+export function LessonShell({ topic, lessons, children }: { topic: TopicId; lessons: NavLesson[]; children: ReactNode }) {
   const slug = useSelectedLayoutSegment();
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -31,7 +31,7 @@ export function LessonShell({ lessons, children }: { lessons: LessonMeta[]; chil
     <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:grid lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-12">
       <aside className="hidden border-r border-line lg:block">
         <div ref={scroller} className="sticky top-16 -ml-3 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain py-8 pr-4">
-          <LessonNav lessons={lessons} />
+          <LessonNav topic={topic} lessons={lessons} />
         </div>
       </aside>
       {children}

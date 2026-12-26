@@ -1,6 +1,6 @@
 # Viết bài
 
-Sửa trực tiếp file trong `content/design-pattern/`, chạy `pnpm dev` và tải lại trang để xem.
+Sửa trực tiếp file trong `content/<chủ-đề>/`, chạy `pnpm dev` và tải lại trang để xem.
 
 ## Phần đầu file
 
@@ -21,9 +21,11 @@ stage: 1
 | `seoTitle` | Không bắt buộc. Tiêu đề hiện trên Google và tab trình duyệt. Bỏ trống thì bài pattern tự thành "<tên> pattern là gì? Ví dụ Java, TypeScript..." theo các ngôn ngữ bài có |
 | `description` | Một câu, hiện dưới tên bài, trong danh mục và trên Google |
 | `hint` | Vài chữ, hiện trong lộ trình ở trang chủ |
-| `group` | `creational`, `structural`, `behavioral`, hoặc `guide` cho trang hướng dẫn. Quyết định màu của bài |
+| `group` | Nhóm của bài, quyết định màu. Design Pattern: `creational`, `structural`, `behavioral`. System Design: `foundation`, `data`, `scaling`, `reliability`, `case`. Trang hướng dẫn: `guide` |
 | `order` | Thứ tự học, quyết định bài trước và bài sau |
-| `stage` | Giai đoạn trong lộ trình, từ 0 đến 4 |
+| `stage` | Giai đoạn trong lộ trình, theo `stages` ở `src/lib/topic-config.ts` |
+
+Quy ước riêng của System Design: [Biên soạn System Design](system-design-bien-soan.md).
 
 ## Khung một bài pattern
 
@@ -103,6 +105,50 @@ pnpm check:examples strategy proxy  # vài bài
 
 Cần có sẵn Java 17, Node 22.18, Python 3.9 và PHP 8.2 trở lên.
 
+## Sơ đồ viết trong bài
+
+Hai loại khối dưới đây được vẽ thành sơ đồ. Dòng `caption` là bắt buộc: một câu nói người đọc cần để ý điều gì.
+
+**`flow`: các thành phần nối với nhau**
+
+````markdown
+```flow
+client: Trình duyệt (client) @ 0,0.5
+app: Ứng dụng (service) @ 1,0.5
+cache*: Redis (cache) @ 2,0 | bản sao trong RAM
+db: PostgreSQL (database) @ 2,1
+client -> app: xem sự kiện
+app -> cache: 1. hỏi trước
+app -> db: 2. nếu thiếu
+caption: Phần lớn lượt đọc dừng ở cache.
+```
+````
+
+- Ô: `mã: Tên (loại) @ cột,hàng | ghi chú`. Ghi chú không bắt buộc. Thêm `*` sau mã để tô màu thành phần chính của bài.
+- Loại: `client`, `balancer`, `service`, `worker`, `database`, `cache`, `queue`, `storage`, `cdn`, `external`.
+- Vị trí bắt đầu từ `0,0`, dùng được số lẻ như `0.5`. Tối đa 5 cột; từ 4 cột trở lên khe giữa các ô rất hẹp, nhãn trên mũi tên phải ngắn hoặc bỏ.
+- Mũi tên: `->` gọi và chờ trả lời, `-->` gửi rồi đi tiếp, `<->` hai chiều. Muốn chọn cạnh nối: `app.bottom -> db.top: nhãn` (`top`, `right`, `bottom`, `left`).
+
+**`sequence`: ai gọi ai, theo thời gian**
+
+````markdown
+```sequence
+app: Ứng dụng
+db: Database
+app -> db: đọc ghế 10
+db --> app: còn trống
+app -> app: kiểm tra
+note app,db: Ghi chú trải từ bên này sang bên kia
+warn db: Ghi chú màu đỏ, dùng cho chỗ xảy ra lỗi
+caption: Thứ tự các bước khi đặt một ghế.
+```
+````
+
+- Khai báo 2 đến 5 bên trước, rồi tới các bước theo thứ tự từ trên xuống.
+- `->` là lời gọi, `-->` là trả lời.
+
+`pnpm check:content` báo khi chữ bị tràn, ô đè nhau hoặc mũi tên đi xuyên qua ô.
+
 ## Cú pháp khác
 
 - **Link sang bài khác:** `[Observer](/design-pattern/observer)`. Link tới một mục: `/design-pattern/observer#ví-dụ`.
@@ -120,7 +166,7 @@ Cần có sẵn Java 17, Node 22.18, Python 3.9 và PHP 8.2 trở lên.
 
 ## Những chỗ dễ làm hỏng
 
-- **Bảng "Chọn pattern theo vấn đề"** trong `tong-hop.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
+- **Bảng "Chọn pattern theo vấn đề"** trong `design-pattern/tong-hop.md` và bảng "Chọn giải pháp theo vấn đề" trong `system-design/chon-giai-phap.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
 - **Đổi tên file** là đổi đường dẫn của bài. Phải sửa mọi link trỏ tới nó, cùng khóa tương ứng trong `src/lib/diagrams.ts`, `src/components/tiles/motifs.tsx` và `src/components/home/city/models.ts`.
 - **Đổi tên class hoặc method trong ví dụ** thì sửa ở mọi ngôn ngữ, và cả sơ đồ của bài trong `src/lib/diagrams.ts`.
 
@@ -129,12 +175,13 @@ Cần có sẵn Java 17, Node 22.18, Python 3.9 và PHP 8.2 trở lên.
 1. Tạo file trong `content/design-pattern/` theo khung ở trên.
 2. Thêm sơ đồ, hoa văn và mô hình khối, xem [Giao diện](giao-dien.md). Bỏ qua bước này thì bài không có sơ đồ, dùng hoa văn mặc định và không hiện trong mô hình ở trang chủ.
 3. Thêm một dòng vào bảng trong `tong-hop.md` để tìm được từ trang chủ, và một dòng vào `lo-trinh.md`.
-4. Con số 24 đang được ghi thẳng trong code. Nếu `order` của bài mới lớn hơn 24, sửa điều kiện `lesson.order <= 24` ở `src/app/page.tsx` và `LAST_IN_SEQUENCE` ở `src/lib/content.ts`.
+4. Con số 24 đang được ghi thẳng trong code. Nếu `order` của bài mới lớn hơn 24, sửa `lastInSequence` ở `src/lib/topic-config.ts`.
 
 ## Kiểm tra trước khi commit
 
 ```bash
 pnpm typecheck
+pnpm check:content     # sơ đồ, link nội bộ, đủ ngôn ngữ
 pnpm check:examples
 pnpm build
 ```

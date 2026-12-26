@@ -1,48 +1,31 @@
 # Thêm chủ đề
 
-## Danh sách chủ đề
+Mỗi chủ đề là một thư mục trong `content/`, tên thư mục cũng là đường dẫn. Trang danh mục, trang bài, sidebar, tìm kiếm, sitemap, SEO và ảnh chia sẻ đều dùng chung.
 
-`src/lib/topics.ts` là nguồn chung cho header, menu điện thoại và trang chủ. Chủ đề có `href` nằm ở phần đã mở, chưa có thì nằm ở phần "Sắp mở".
+## Chủ đề sắp mở
 
-Thêm một chủ đề sắp mở chỉ cần một dòng:
+Thêm một dòng vào `src/lib/topics.ts`:
 
 ```ts
 { title: 'AI Agent' },
 ```
 
-Khi đã có bài, thêm đường dẫn và mô tả:
+Chủ đề không có `href` nằm ở phần "Sắp mở" của menu.
 
-```ts
-{ title: 'System Design', summary: 'Một câu mô tả ngắn', href: '/system-design' },
-```
+## Mở một chủ đề
 
-Chỉ thêm `href` khi trang đã chạy được, nếu không header sẽ dẫn tới trang 404.
+1. **Viết bài** vào `content/<chủ-đề>/`. Phần đầu file như ở [Viết bài](viet-bai.md). Cần có ba trang: `lo-trinh`, `on-tap`, và một trang chứa bảng "vấn đề → bài".
+2. **Khai báo tên** trong `TopicId` ở `src/lib/types.ts`. Có nhóm bài mới thì thêm vào `Group` ở cùng file.
+3. **Cấu hình** trong `src/lib/topic-config.ts`: tên, mô tả, các giai đoạn, các nhóm, bài cuối trong chuỗi, bảng vấn đề.
+4. **Nhóm bài mới** cần tên trong `src/lib/groups.ts`, màu trong `src/app/globals.css` (theo `data-group`) và trong `COLORS` ở `src/lib/og.tsx`.
+5. **Mô hình khối** cho từng bài: tạo file như `src/components/home/city/system-models.ts`, rồi thêm vào `MODELS` trong `models.ts`. Bài chưa có mô hình dùng mẫu chung.
+6. **Ảnh chia sẻ:** thêm chín bài tiêu biểu vào `FEATURED` ở `src/lib/og.tsx`.
+7. **Header:** thêm danh sách bài vào `MobileNav` trong `src/components/layout/SiteHeader.tsx`.
+8. **Mở chủ đề:** thêm `href` và `summary` trong `src/lib/topics.ts`.
 
-## Phần còn viết riêng cho Design Pattern
+`pnpm typecheck` báo lỗi nếu quên các bước 3, 5, 6 và 7.
 
-Các chỗ sau phải tách ra khi có chủ đề thứ hai:
-
-| File | Đang gắn với Design Pattern ở đâu |
-|---|---|
-| `src/lib/content.ts` | Chỉ đọc `content/design-pattern` |
-| `src/lib/site.ts` | `STAGES` là các giai đoạn học pattern, `lessonHref` luôn trỏ tới `/design-pattern/` |
-| `src/lib/types.ts`, `src/lib/groups.ts` | Nhóm bài là ba nhóm của GoF |
-| `src/app/design-pattern/` | Trang danh mục và trang bài |
-| `src/components/layout/LessonNav.tsx`, `MobileNav.tsx` | Luôn hiện danh sách bài của Design Pattern |
-| `src/app/search-index.json/route.ts`, `src/components/search/SearchDialog.tsx` | Chỉ tìm trong Design Pattern |
-| `src/app/sitemap.ts` | Chỉ liệt kê bài của Design Pattern |
-| `src/app/page.tsx` | Phần đầu trang chủ là ô tìm pattern |
-
-## Thứ tự nên làm
-
-1. Đặt bài vào `content/<chủ-đề>/`.
-2. Cho các hàm trong `content.ts` nhận thêm tên chủ đề.
-3. Chuyển `STAGES`, nhóm bài và đường dẫn thành cấu hình riêng của từng chủ đề.
-4. Đổi route thành `src/app/[topic]/[slug]/page.tsx`. Đường dẫn `/design-pattern/...` giữ nguyên nên link cũ không hỏng.
-5. Cho danh sách bài, tìm kiếm và sitemap chạy theo chủ đề.
-6. Thêm `href` vào `topics.ts`.
-
-Nên làm khi đã có bài thật của chủ đề thứ hai. Bài Machine Learning không chia theo nhóm như pattern, nên cần nhìn nội dung thật rồi mới chọn cấu trúc chung.
+Trang chủ tự thêm lộ trình rút gọn và đưa bảng vấn đề của chủ đề mới vào ô tìm. Khu đất trong mô hình khối (AI Engineer, Web và App) thì phải nối link bằng tay, làm như `SystemIsland` trong `src/components/home/city/Scenery.tsx`.
 
 ## Nguồn bài có sẵn
 
@@ -50,6 +33,5 @@ Các repo nằm cạnh `thuan-dev`:
 
 | Chủ đề | Nguồn |
 |---|---|
-| System Design | `system-design/docs`, mới xong giai đoạn 0 |
 | Machine Learning | `ai-engineer-learning/docs/machine-learning` |
 | Framework (Axum) và Rust | `axum-learning/docs` |

@@ -2,18 +2,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { DEFAULT_LANGUAGE, languagesIn, toLanguage } from './languages';
-import type { Lesson, LessonMeta, Problem } from './types';
+import { lessonHref } from './site';
+import { TOPIC_CONFIGS, TOPIC_IDS } from './topic-config';
+import type { Lesson, LessonMeta, NavLesson, Problem, TopicId } from './types';
 
-const CONTENT_DIR = path.join(process.cwd(), 'content/design-pattern');
+const CONTENT_DIR = path.join(process.cwd(), 'content');
 const WORDS_PER_MINUTE = 220;
-/** Bài cuối trong chuỗi bài trước/bài sau; ôn tập và lộ trình nằm ngoài chuỗi. */
-const LAST_IN_SEQUENCE = 24;
 
-let cache: Lesson[] | undefined;
+const cache = new Map<TopicId, Lesson[]>();
 
-/** Nội dung mà một người đọc nhìn thấy: bỏ code và phần viết riêng của các ngôn ngữ khác. */
+/** Nội dung mà một người đọc nhìn thấy: bỏ sơ đồ, code và phần viết riêng của các ngôn ngữ khác. */
 export function inOneLanguage(markdown: string): string {
   return markdown
+    .replace(/^```(?:flow|sequence)\n[\s\S]*?^```$/gm, '')
     .replace(/^```(\w+)\n[\s\S]*?^```$(?:\n+```text\n[\s\S]*?^```$)?/gm, (block: string, fence: string) => {
       const language = toLanguage(fence);
       return language && language !== DEFAULT_LANGUAGE ? '' : block;
@@ -23,52 +24,61 @@ export function inOneLanguage(markdown: string): string {
     );
 }
 
-function loadLessons(): Lesson[] {
+function loadLessons(topic: TopicId): Lesson[] {
   // Khi dev thì đọc lại mỗi lần để thấy ngay nội dung vừa sửa
-  if (cache && process.env.NODE_ENV === 'production') return cache;
+  const cached = cache.get(topic);
+  if (cached && process.env.NODE_ENV === 'production') return cached;
 
-  cache = fs
-    .readdirSync(CONTENT_DIR)
+  const dir = path.join(CONTENT_DIR, topic);
+  const lessons = fs
+    .readdirSync(dir)
     .filter((file) => file.endsWith('.md'))
     .map((file) => {
-      const { data, content } = matter(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8'));
+      const { data, content } = matter(fs.readFileSync(path.join(dir, file), 'utf8'));
+      const slug = path.basename(file, '.md');
       return {
-        ...(data as Omit<LessonMeta, 'slug' | 'readingMinutes' | 'languages'>),
-        slug: path.basename(file, '.md'),
+        ...(data as Omit<LessonMeta, 'topic' | 'slug' | 'href' | 'readingMinutes' | 'languages'>),
+        topic,
+        slug,
+        href: lessonHref(topic, slug),
         readingMinutes: Math.max(1, Math.ceil(inOneLanguage(content).split(/\s+/).length / WORDS_PER_MINUTE)),
         languages: languagesIn(content),
         body: content.trim(),
       };
     })
     .sort((a, b) => a.order - b.order);
-  return cache;
+  cache.set(topic, lessons);
+  return lessons;
 }
 
-export function getLessons(): LessonMeta[] {
-  return loadLessons().map(({ body: _body, ...meta }) => meta);
+export function getLessons(topic: TopicId): LessonMeta[] {
+  return loadLessons(topic).map(({ body: _body, ...meta }) => meta);
 }
 
-export function getPatterns(): LessonMeta[] {
-  return getLessons().filter((lesson) => lesson.group !== 'guide');
+export function getAllLessons(): LessonMeta[] {
+  return TOPIC_IDS.flatMap(getLessons);
 }
 
-export function getLesson(slug: string): Lesson | undefined {
-  return loadLessons().find((lesson) => lesson.slug === slug);
+/** Phần thông tin vừa đủ cho danh sách bài, để không gửi thừa xuống trình duyệt. */
+export function getNavLessons(topic: TopicId): NavLesson[] {
+  return loadLessons(topic).map(({ slug, title, group, stage, href }) => ({ slug, title, group, stage, href }));
 }
 
-export function getAdjacent(slug: string): { prev?: LessonMeta; next?: LessonMeta } {
-  const sequence = getLessons().filter((lesson) => lesson.order <= LAST_IN_SEQUENCE);
+export function getLesson(topic: TopicId, slug: string): Lesson | undefined {
+  return loadLessons(topic).find((lesson) => lesson.slug === slug);
+}
+
+export function getAdjacent({ topic, slug }: LessonMeta): { prev?: LessonMeta; next?: LessonMeta } {
+  const sequence = getLessons(topic).filter((lesson) => lesson.order <= TOPIC_CONFIGS[topic].lastInSequence);
   const index = sequence.findIndex((lesson) => lesson.slug === slug);
   if (index < 0) return {};
   return { prev: sequence[index - 1], next: sequence[index + 1] };
 }
 
-/** Đọc bảng "Chọn pattern theo vấn đề" trong bài Tổng hợp. */
-export function getProblems(): Problem[] {
-  const body = getLesson('tong-hop')?.body ?? '';
-  const section = body.split(/^## /m).find((part) => /^[^\n]*Chọn pattern theo vấn đề/.test(part)) ?? '';
-  return [...section.matchAll(/^\| (.+?) \| \[[^\]]+\]\(\/design-pattern\/([\w-]+)\)/gm)].map(([, text = '', slug = '']) => ({
-    text,
-    slug,
-  }));
+/** Đọc bảng "vấn đề → bài" của một chủ đề. */
+export function getProblems(topic: TopicId): Problem[] {
+  const { slug, heading } = TOPIC_CONFIGS[topic].problems;
+  const body = getLesson(topic, slug)?.body ?? '';
+  const section = body.split(/^## /m).find((part) => part.split('\n')[0]?.includes(heading)) ?? '';
+  return [...section.matchAll(/^\| (.+?) \| \[[^\]]+\]\((\/[\w-]+\/[\w-]+)\)/gm)].map(([, text = '', href = '']) => ({ text, href }));
 }

@@ -11,6 +11,8 @@ interface TileProps {
   title?: string;
 }
 
+export const hasTile = (slug: string) => slug in MOTIFS;
+
 /** Viên gạch bông của một bài học. Hình trên gạch mô phỏng cấu trúc của pattern. */
 export function Tile({ slug, group, size, className, title }: TileProps) {
   const { ground, art } = MOTIFS[slug] ?? FALLBACK;

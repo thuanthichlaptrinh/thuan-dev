@@ -1,12 +1,14 @@
+import type { TopicId } from '@/lib/types';
 import { type Box, sortBoxes } from './iso';
+import { SYSTEM_SPECS } from './system-models';
 
-type Spec = [x: number, y: number, z: number, w: number, d: number, h: number, accent?: 1];
+export type Spec = [x: number, y: number, z: number, w: number, d: number, h: number, accent?: 1];
 
 /**
  * Mô hình của từng bài, ghép từ các khối hộp trên đế 10 × 10.
  * Số 1 ở cuối đánh dấu phần quan trọng nhất của pattern, được tô màu theo nhóm.
  */
-const SPECS: Record<string, Spec[]> = {
+const PATTERN_SPECS: Record<string, Spec[]> = {
   // Bốn chân đỡ một mặt sàn
   'nen-tang': [[0, 0, 0, 3, 3, 2.4], [7, 0, 0, 3, 3, 2.4], [0, 7, 0, 3, 3, 2.4], [7, 7, 0, 3, 3, 2.4], [0, 0, 2.4, 10, 10, 1.6, 1]],
   // Ba hộp cắm vừa cùng một đế, một hộp đang được chọn
@@ -67,19 +69,31 @@ const SPECS: Record<string, Spec[]> = {
 const SCALE = 0.07;
 const MARGIN = 0.15;
 
-export const MODELS: Record<string, Box[]> = Object.fromEntries(
-  Object.entries(SPECS).map(([slug, specs]) => [
-    slug,
-    sortBoxes(
-      specs.map(([x, y, z, w, d, h, accent]) => ({
-        x: MARGIN + x * SCALE,
-        y: MARGIN + y * SCALE,
-        z: z * SCALE,
-        w: w * SCALE,
-        d: d * SCALE,
-        h: h * SCALE,
-        accent: accent === 1,
-      })),
-    ),
-  ]),
-);
+function build(specs: Record<string, Spec[]>): Record<string, Box[]> {
+  return Object.fromEntries(
+    Object.entries(specs).map(([slug, boxes]) => [
+      slug,
+      sortBoxes(
+        boxes.map(([x, y, z, w, d, h, accent]) => ({
+          x: MARGIN + x * SCALE,
+          y: MARGIN + y * SCALE,
+          z: z * SCALE,
+          w: w * SCALE,
+          d: d * SCALE,
+          h: h * SCALE,
+          accent: accent === 1,
+        })),
+      ),
+    ]),
+  );
+}
+
+const MODELS: Record<TopicId, Record<string, Box[]>> = {
+  'design-pattern': build(PATTERN_SPECS),
+  'system-design': build(SYSTEM_SPECS),
+};
+
+/** Mô hình của một bài. Bài chưa có mô hình riêng dùng chung một mẫu. */
+export function modelOf({ topic, slug }: { topic: TopicId; slug: string }): Box[] {
+  return MODELS[topic][slug] ?? MODELS['design-pattern']['tong-hop'] ?? [];
+}

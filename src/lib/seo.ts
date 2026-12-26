@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { GROUPS } from './groups';
 import { LANGUAGES } from './languages';
-import { AUTHOR, lessonHref, SITE } from './site';
-import type { LessonMeta } from './types';
+import { AUTHOR, SITE } from './site';
+import { TOPIC_CONFIGS } from './topic-config';
+import type { LessonMeta, TopicId } from './types';
 
 const absolute = (path: string) => new URL(path, SITE.url).href;
 
@@ -29,14 +30,16 @@ function languageNames({ languages }: LessonMeta): string {
   return languages.map((id) => LANGUAGES[id].label).join(', ');
 }
 
+const isPattern = ({ topic, group }: LessonMeta) => topic === 'design-pattern' && group !== 'guide';
+
 /** Tiêu đề trên Google, viết theo cách người ta thường tìm. */
 export function lessonTitle(lesson: LessonMeta): string {
   if (lesson.seoTitle) return lesson.seoTitle;
-  return lesson.group === 'guide' ? lesson.title : `${lesson.title} pattern là gì? Ví dụ ${languageNames(lesson)}`;
+  return !isPattern(lesson) ? lesson.title : `${lesson.title} pattern là gì? Ví dụ ${languageNames(lesson)}`;
 }
 
 export function lessonDescription(lesson: LessonMeta): string {
-  return lesson.group === 'guide' ? lesson.description : `${lesson.description} Có ví dụ ${languageNames(lesson)} chạy được, sơ đồ class và bài tập.`;
+  return !isPattern(lesson) ? lesson.description : `${lesson.description} Có ví dụ ${languageNames(lesson)} chạy được, sơ đồ class và bài tập.`;
 }
 
 export function websiteJsonLd() {
@@ -58,12 +61,12 @@ function breadcrumb(items: { name: string; path: string }[]) {
   };
 }
 
-export function catalogJsonLd() {
-  return breadcrumb([{ name: 'Trang chủ', path: '/' }, { name: 'Design Pattern', path: '/design-pattern' }]);
+export function catalogJsonLd(topic: TopicId) {
+  return breadcrumb([{ name: 'Trang chủ', path: '/' }, { name: TOPIC_CONFIGS[topic].title, path: `/${topic}` }]);
 }
 
 export function lessonJsonLd(lesson: LessonMeta) {
-  const path = lessonHref(lesson.slug);
+  const path = lesson.href;
   return {
     '@graph': [
       {
@@ -79,7 +82,7 @@ export function lessonJsonLd(lesson: LessonMeta) {
       },
       breadcrumb([
         { name: 'Trang chủ', path: '/' },
-        { name: 'Design Pattern', path: '/design-pattern' },
+        { name: TOPIC_CONFIGS[lesson.topic].title, path: `/${lesson.topic}` },
         { name: lesson.title, path },
       ]),
     ],

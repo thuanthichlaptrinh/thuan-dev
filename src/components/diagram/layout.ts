@@ -35,36 +35,79 @@ export interface Layout {
 
 const isVertical = (side: Side) => side === 'top' || side === 'bottom';
 
+interface GraphNode {
+  id: string;
+  col: number;
+  row: number;
+}
+
+interface GraphEdge {
+  from: string;
+  to: string;
+  label?: string;
+  fromSide?: Side;
+  toSide?: Side;
+  fromAt?: number;
+  toAt?: number;
+  labelBelow?: boolean;
+}
+
+interface GraphOptions<E> {
+  cols: number;
+  nodeWidth: number;
+  nodeHeight: number;
+  rowGap: number;
+  /** Đường nối ngang gập ở đâu giữa hai ô, từ 0 đến 1. */
+  bend?: number;
+  /** Khoảng chừa cho đầu mũi tên. */
+  tipLength: (edge: E) => number;
+}
+
+export type PlacedOn<N> = N & { x: number; y: number };
+export type RoutedEdge<E> = E & Pick<PlacedEdge, 'key' | 'path' | 'tip' | 'angle' | 'labelAt'> & { points: Point[] };
+
 export function layoutDiagram({ cols, nodes, edges }: Diagram): Layout {
   const widest = Math.max(
     ...nodes.map((n) => Math.max(n.label.length * 7.9, (n.member?.length ?? 0) * 7.3, n.role.length * 6.9)),
   );
   const nodeWidth = cols === 4 ? 162 : Math.min(196, Math.max(150, Math.ceil(widest) + 22));
-  const pitch = (WIDTH - 2 * MARGIN - nodeWidth) / (cols - 1);
+  return layoutGraph(nodes, edges, {
+    cols,
+    nodeWidth,
+    nodeHeight: NODE_HEIGHT,
+    rowGap: ROW_GAP,
+    tipLength: ({ kind }) => (kind === 'implements' || kind === 'extends' ? 11 : 1),
+  });
+}
+
+/** Đặt node lên lưới và tìm đường cho các mũi tên. Dùng chung cho sơ đồ class và sơ đồ kiến trúc. */
+export function layoutGraph<N extends GraphNode, E extends GraphEdge>(nodes: N[], edges: E[], options: GraphOptions<E>) {
+  const { cols, nodeWidth, nodeHeight, rowGap, tipLength, bend = 0.5 } = options;
+  const pitch = (WIDTH - 2 * MARGIN - nodeWidth) / Math.max(1, cols - 1);
 
   const minCol = Math.min(...nodes.map((n) => n.col));
   const maxCol = Math.max(...nodes.map((n) => n.col));
   const left = (WIDTH - ((maxCol - minCol) * pitch + nodeWidth)) / 2;
 
-  const placed = nodes.map((n) => ({
+  const placed = nodes.map((n): PlacedOn<N> => ({
     ...n,
     x: left + (n.col - minCol) * pitch,
-    y: MARGIN + n.row * (NODE_HEIGHT + ROW_GAP),
+    y: MARGIN + n.row * (nodeHeight + rowGap),
   }));
   const byId = new Map(placed.map((n) => [n.id, n]));
 
-  let bottom = Math.max(...placed.map((n) => n.y + NODE_HEIGHT));
+  let bottom = Math.max(...placed.map((n) => n.y + nodeHeight));
   // Các đường vòng lồng nhau: đường ngắn vòng sát hơn, đường dài vòng xa hơn.
   let loops = 0;
 
-  const anchor = (n: PlacedNode, side: Side, at: number): Point => {
+  const anchor = (n: PlacedOn<N>, side: Side, at: number): Point => {
     if (side === 'top') return [n.x + nodeWidth * at, n.y];
-    if (side === 'bottom') return [n.x + nodeWidth * at, n.y + NODE_HEIGHT];
-    if (side === 'left') return [n.x, n.y + NODE_HEIGHT * at];
-    return [n.x + nodeWidth, n.y + NODE_HEIGHT * at];
+    if (side === 'bottom') return [n.x + nodeWidth * at, n.y + nodeHeight];
+    if (side === 'left') return [n.x, n.y + nodeHeight * at];
+    return [n.x + nodeWidth, n.y + nodeHeight * at];
   };
 
-  const placedEdges = edges.map((e, index): PlacedEdge => {
+  const placedEdges = edges.map((e, index): RoutedEdge<E> => {
     const from = byId.get(e.from);
     const to = byId.get(e.to);
     if (!from || !to) throw new Error(`Sơ đồ có đường nối tới node không tồn tại: ${e.from} -> ${e.to}`);
@@ -87,7 +130,7 @@ export function layoutDiagram({ cols, nodes, edges }: Diagram): Layout {
       }
       points = [start, [start[0], y], [end[0], y], end];
     } else if (!isVertical(fromSide) && !isVertical(toSide)) {
-      const x = self ? start[0] + LOOP + 6 : (start[0] + end[0]) / 2;
+      const x = self ? start[0] + LOOP + 6 : start[0] + (end[0] - start[0]) * bend;
       points = [start, [x, start[1]], [x, end[1]], end];
     } else {
       points = isVertical(fromSide) ? [start, [start[0], end[1]], end] : [start, [end[0], start[1]], end];
@@ -100,7 +143,8 @@ export function layoutDiagram({ cols, nodes, edges }: Diagram): Layout {
     return {
       ...e,
       key: `${e.from}-${e.to}-${index}`,
-      path: toPath(points, e.kind === 'implements' || e.kind === 'extends' ? 11 : 1),
+      path: toPath(points, tipLength(e)),
+      points,
       tip: end,
       angle,
       ...(e.label ? { labelAt: self ? besideLoop(points) : onLongestRun(points, e.labelBelow) } : {}),
@@ -111,7 +155,7 @@ export function layoutDiagram({ cols, nodes, edges }: Diagram): Layout {
     width: WIDTH,
     height: Math.ceil(bottom + MARGIN),
     nodeWidth,
-    nodeHeight: NODE_HEIGHT,
+    nodeHeight,
     nodes: placed,
     edges: placedEdges,
   };

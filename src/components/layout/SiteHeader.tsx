@@ -1,5 +1,5 @@
 import { SearchDialog } from '@/components/search/SearchDialog';
-import { getLessons } from '@/lib/content';
+import { getNavLessons } from '@/lib/content';
 import { MobileNav } from './MobileNav';
 import { ThemeToggle } from './ThemeToggle';
 import { TopicMenu } from './TopicMenu';
@@ -9,7 +9,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-header">
       <div className="mx-auto flex h-16 max-w-[1360px] items-center gap-2 px-4 sm:px-6">
-        <MobileNav lessons={getLessons()} />
+        <MobileNav lessons={{ 'design-pattern': getNavLessons('design-pattern'), 'system-design': getNavLessons('system-design') }} />
         <Wordmark />
         <span aria-hidden className="ml-3 hidden h-5 w-px bg-line lg:block" />
         <TopicMenu />

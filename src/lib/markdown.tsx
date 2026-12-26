@@ -12,6 +12,8 @@ import remarkRehype from 'remark-rehype';
 import { codeToHast } from 'shiki';
 import { unified } from 'unified';
 import { SKIP, visit } from 'unist-util-visit';
+import { FlowDiagram } from '@/components/diagram/FlowDiagram';
+import { SequenceDiagram } from '@/components/diagram/SequenceDiagram';
 import { CodeBlock, type CodeVariant } from '@/components/lesson/CodeBlock';
 import { TaskCheckbox } from '@/components/lesson/TaskCheckbox';
 import { type Language, languagesIn, splitFilename, toLanguage } from './languages';
@@ -68,6 +70,17 @@ function rehypeTasks() {
       if (item.tagName !== 'li') return;
       const input = item.children.find((child) => isElement(child, 'input'));
       if (input) input.properties.dataTask = toString(item).trim();
+    });
+  };
+}
+
+/** Khối ```flow và ```sequence được vẽ thành sơ đồ thay vì hiện code. */
+function rehypeDiagrams() {
+  return (tree: HastRoot) => {
+    visit(tree, 'element', (node, index, parent) => {
+      const block = isElement(node, 'pre') ? readCode(node) : undefined;
+      if (!block || !parent || index === undefined || (block.lang !== 'flow' && block.lang !== 'sequence')) return;
+      parent.children[index] = { type: 'element', tagName: `${block.lang}-diagram`, properties: { source: block.code }, children: [] };
     });
   };
 }
@@ -215,6 +228,7 @@ function createProcessor(source: string) {
     .use(rehypeSlug)
     .use(rehypeTasks)
     .use(rehypePythonNames, { languages, source })
+    .use(rehypeDiagrams)
     .use(rehypeCodeBlocks, { languages });
 }
 
@@ -237,7 +251,7 @@ function heading(Tag: 'h2' | 'h3') {
   };
 }
 
-const components: Partial<Components> = {
+const components = {
   a: MarkdownLink,
   h2: heading('h2'),
   h3: heading('h3'),
@@ -252,7 +266,9 @@ const components: Partial<Components> = {
     const { 'data-variants': variants = '[]' } = props as { 'data-variants'?: string };
     return <CodeBlock variants={JSON.parse(variants) as CodeVariant[]}>{props.children}</CodeBlock>;
   },
-};
+  'flow-diagram': FlowDiagram,
+  'sequence-diagram': SequenceDiagram,
+} as Partial<Components>;
 
 /** `source` là toàn bộ bài, để biết bài có những ngôn ngữ nào khi chỉ dựng một phần. */
 export async function renderMarkdown(body: string, source = body): Promise<{ content: ReactNode; headings: Heading[] }> {

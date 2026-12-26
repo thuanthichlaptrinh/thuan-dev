@@ -21,10 +21,11 @@ Khối code dùng biến `--code-bg`.
 
 | Nhóm | Màu |
 |---|---|
-| `creational` (khởi tạo) | Vàng đất |
-| `structural` (cấu trúc) | Xanh dương |
-| `behavioral` (hành vi) | Đỏ hồng |
-| `guide` (hướng dẫn) | Xanh lục |
+| `creational`, `scaling` | Vàng đất |
+| `structural`, `data` | Xanh dương |
+| `behavioral`, `reliability` | Đỏ hồng |
+| `guide`, `foundation` | Xanh lục |
+| `case` | Tím |
 
 Đặt `data-group="structural"` lên một phần tử, mọi thứ bên trong dùng được ba sắc độ:
 
@@ -52,12 +53,23 @@ Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `global
 - `src/styles/diagram.css`: sơ đồ class.
 - `src/styles/city.css`: mô hình khối ở trang chủ.
 
-## Mô hình khối ở trang chủ
+## Chuyển động trong sơ đồ
 
-Mỗi bài là một công trình nhỏ ghép từ các khối hộp. Khối trung tính, chỉ phần quan trọng nhất của pattern có màu nhóm. Code nằm ở `src/components/home/city/`:
+Sơ đồ `flow` và `sequence` có chấm chạy lặp lại theo mũi tên. Code ở `src/components/diagram/DiagramMotion.tsx`.
 
-- `models.ts`: hình của từng bài, khóa là slug. Mỗi khối ghi `[x, y, z, rộng, sâu, cao]` trên đế 10 × 10, thêm số `1` ở cuối nếu là phần có màu. Trục x đi xuống bên phải, trục y đi xuống bên trái. Các khối không được giao nhau.
-- `Scenery.tsx`: ba khu Web và App, System Design, AI Engineer phía sau.
+- Chỉ chạy khi sơ đồ đang hiện trên màn hình.
+- Nút **Dừng** áp dụng cho mọi sơ đồ và được nhớ trong `localStorage` (khóa `motion`).
+- Máy bật chế độ giảm chuyển động thì sơ đồ đứng yên.
+- Chấm là phần tử HTML nằm trên sơ đồ, chỉ đổi `transform` và `opacity`. Đừng chuyển sang làm chuyển động ngay trong SVG: đã thử, máy yếu phải vẽ lại cả sơ đồ ở mỗi khung hình.
+
+Sơ đồ class không có chuyển động, vì mũi tên ở đó là quan hệ giữa các class chứ không phải dữ liệu đang đi.
+
+## Mô hình khối
+
+Dùng ở trang chủ, ảnh chia sẻ, và làm hình của các bài System Design. Mỗi bài là một công trình nhỏ ghép từ các khối hộp. Khối trung tính, chỉ phần quan trọng nhất của pattern có màu nhóm. Code nằm ở `src/components/home/city/`:
+
+- `models.ts`, `system-models.ts`: hình của từng bài, khóa là slug. Mỗi khối ghi `[x, y, z, rộng, sâu, cao]` trên đế 10 × 10, thêm số `1` ở cuối nếu là phần có màu. Trục x đi xuống bên phải, trục y đi xuống bên trái. Các khối không được giao nhau.
+- `Scenery.tsx`: ba khu System Design (có link), Web và App, AI Engineer phía sau.
 - `iso.ts`: phép chiếu 3D và thứ tự vẽ.
 
 Lưới có 25 ô (5 × 5) và đang dùng hết. Thêm bài thứ 26 thì tăng `GRID` trong `PatternCity.tsx`, rồi chỉnh kích thước nền và `viewBox`.
@@ -68,7 +80,7 @@ Lưới có 25 ô (5 × 5) và đang dùng hết. Thêm bài thứ 26 thì tăng
 
 ## Gạch bông
 
-Dùng ở trang danh mục và đầu mỗi bài. Mỗi pattern có một viên gạch với hoa văn mô phỏng cấu trúc của nó, ví dụ Decorator là các lớp đồng tâm. Hình vẽ nằm ở `src/components/tiles/motifs.tsx`, khóa là slug của bài.
+Chỉ Design Pattern có. Dùng ở trang danh mục và đầu mỗi bài. Mỗi pattern có một viên gạch với hoa văn mô phỏng cấu trúc của nó, ví dụ Decorator là các lớp đồng tâm. Hình vẽ nằm ở `src/components/tiles/motifs.tsx`, khóa là slug của bài.
 
 - Khung vẽ 96 × 96.
 - Chỉ dùng bốn màu có sẵn: `G` (màu chính), `D` (đậm), `S` (nhạt), `W` (nền thẻ). Nhờ vậy viên gạch tự đổi theo nhóm và theo bản sáng, tối.
