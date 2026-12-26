@@ -6,12 +6,13 @@
 
 :root {
   color-scheme: light;
-  --bg: #f4f6f7;
+  --bg: #fdfdfc;
+  --header: #ffffff;
   --surface: #ffffff;
-  --sunken: #e9edf0;
-  --ink: #16202a;
-  --muted: #55626e;
-  --line: #d6dde2;
+  --sunken: #f2f2ef;
+  --ink: #1b1b18;
+  --muted: #62615c;
+  --line: #e3e3e0;
   --accent: #1d4f9c;
   --code-bg: #ffffff;
 
@@ -31,14 +32,15 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #10171d;
-  --surface: #18222a;
-  --sunken: #0b1116;
-  --ink: #e5ebef;
-  --muted: #9aa8b4;
-  --line: #2a3742;
-  --accent: #86b4f0;
-  --code-bg: #141c23;
+  --bg: #181817;
+  --header: #121212;
+  --surface: #1f1f1e;
+  --sunken: #272726;
+  --ink: #ededec;
+  --muted: #b3b1ac;
+  --line: #2e2e2c;
+  --accent: #8fb8f0;
+  --code-bg: #121212;
 
   --creational: #d99a30;
   --creational-deep: #f0c474;
@@ -62,6 +64,7 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-header: var(--header);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);
   --color-ink: var(--ink);
@@ -82,6 +85,8 @@
   h1, h2, h3 { font-family: var(--font-heading), var(--font-body), sans-serif; line-height: 1.2; text-wrap: balance; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   button { cursor: pointer; }
+  /* Tắt nối ký tự để người học thấy đúng thứ cần gõ: ==, //, -> */
+  code, pre, kbd, svg text { font-variant-ligatures: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
