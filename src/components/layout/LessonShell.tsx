@@ -31,7 +31,7 @@ export function LessonShell({ topic, lessons, children }: { topic: TopicId; less
     <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:grid lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-12">
       <aside className="hidden border-r border-line lg:block">
         <div ref={scroller} className="sticky top-16 -ml-3 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain py-8 pr-4">
-          <LessonNav topic={topic} lessons={lessons} />
+          <LessonNav key={topic} topic={topic} lessons={lessons} />
         </div>
       </aside>
       {children}
