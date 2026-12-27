@@ -90,7 +90,7 @@ Sơ đồ class không có chuyển động, vì mũi tên ở đó là quan h�
 
 Dùng ở trang chủ, ảnh chia sẻ, và làm hình của các bài System Design và Backend. Mỗi bài là một công trình nhỏ ghép từ các khối hộp. Khối trung tính, chỉ phần quan trọng nhất của pattern có màu nhóm. Code nằm ở `src/components/home/city/`:
 
-- `models.ts`, `system-models.ts`, `backend-models.ts`: hình của từng bài, khóa là slug. Mỗi khối ghi `[x, y, z, rộng, sâu, cao]` trên đế 10 × 10, thêm số `1` ở cuối nếu là phần có màu. Trục x đi xuống bên phải, trục y đi xuống bên trái. Các khối không được giao nhau.
+- `models.ts`, `system-models.ts`, `backend-models.ts`, `database-models.ts`: hình của từng bài, khóa là slug. Mỗi khối ghi `[x, y, z, rộng, sâu, cao]` trên đế 10 × 10, thêm số `1` ở cuối nếu là phần có màu. Trục x đi xuống bên phải, trục y đi xuống bên trái. Các khối không được giao nhau.
 - `Scenery.tsx`: ba khu System Design (có link), Web và App, AI Engineer phía sau.
 - `iso.ts`: phép chiếu 3D và thứ tự vẽ.
 

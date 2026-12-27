@@ -21,7 +21,7 @@ stage: 1
 | `seoTitle` | Không bắt buộc. Tiêu đề hiện trên Google và tab trình duyệt. Bỏ trống thì bài pattern tự thành "<tên> pattern là gì? Ví dụ Java, TypeScript..." theo các ngôn ngữ bài có |
 | `description` | Một câu, hiện dưới tên bài, trong danh mục và trên Google |
 | `hint` | Vài chữ, hiện trong lộ trình ở trang chủ |
-| `group` | Nhóm của bài, quyết định màu. Design Pattern: `creational`, `structural`, `behavioral`. System Design: `foundation`, `data`, `scaling`, `reliability`, `case`. Backend: `foundation`, `data`, `application`, `operations`. Trang hướng dẫn: `guide` |
+| `group` | Nhóm của bài, quyết định màu. Design Pattern: `creational`, `structural`, `behavioral`. System Design: `foundation`, `data`, `scaling`, `reliability`, `case`. Backend: `foundation`, `data`, `application`, `operations`. Cơ sở dữ liệu: `query`, `modeling`, `performance`, `concurrency`, `administration`, `nosql`. Trang hướng dẫn: `guide` |
 | `order` | Thứ tự học, quyết định bài trước và bài sau |
 | `stage` | Giai đoạn trong lộ trình, theo `stages` ở `src/lib/topic-config.ts` |
 
@@ -130,6 +130,19 @@ void book(List<String> seats) { ... }
 
 **Bài Spring Boot chỉ dùng Java.** Code Spring cần cả một dự án mới chạy được, nên `check:examples` bỏ qua khối không ghi kết quả ngay sau. Trước khi đăng, hãy chép code đó vào một dự án Spring Boot và chạy thử bằng tay.
 
+**Bài Cơ sở dữ liệu** cũng theo thứ tự lý thuyết trước, và mọi câu SQL phải chạy thật trên PostgreSQL:
+
+- Mọi bài dùng chung cửa hàng mẫu ở `public/co-so-du-lieu/cua-hang.sql`. Đổi dữ liệu ở đây là đổi kết quả của nhiều bài.
+- Đừng gõ tay kết quả. Để khối `text` trống ngay sau khối `sql`, rồi chạy `pnpm check:sql --write <tên-bài>` để điền kết quả thật.
+- Mỗi khối chạy riêng, theo thứ tự trong bài. Bảng tạo ở khối trước còn cho khối sau, `BEGIN` và `SET` thì không.
+- ` ```sql skip ` dành cho lệnh không chạy được một mình, như ví dụ hai cửa sổ. Những khối này phải thử bằng tay.
+- Dòng `<!-- du-lieu-lon -->` ở đầu bài nạp thêm bảng 2 triệu dòng để đo tốc độ.
+
+```bash
+PGHOST=localhost PGUSER=postgres pnpm check:sql               # tất cả
+PGHOST=localhost PGUSER=postgres pnpm check:sql join gom-nhom # vài bài
+```
+
 ## Sơ đồ viết trong bài
 
 Hai loại khối dưới đây được vẽ thành sơ đồ. Dòng `caption` là bắt buộc: một câu nói người đọc cần để ý điều gì.
@@ -199,7 +212,7 @@ Khối chỉ chứa tên file dữ liệu trong `src/components/simulation/data/
 
 ## Những chỗ dễ làm hỏng
 
-- **Bảng "Chọn pattern theo vấn đề"** trong `design-pattern/tong-hop.md`, bảng "Chọn giải pháp theo vấn đề" trong `system-design/chon-giai-phap.md` và bảng "Tìm bài theo lỗi" trong `backend/loi-hay-gap.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
+- **Bảng "Chọn pattern theo vấn đề"** trong `design-pattern/tong-hop.md`, bảng "Chọn giải pháp theo vấn đề" trong `system-design/chon-giai-phap.md` và bảng "Tìm bài theo lỗi" trong `backend/loi-hay-gap.md` và `co-so-du-lieu/loi-hay-gap.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
 - **Đổi tên file** là đổi đường dẫn của bài. Phải sửa mọi link trỏ tới nó, cùng khóa tương ứng trong `src/lib/diagrams.ts`, `src/components/tiles/motifs.tsx` và `src/components/home/city/models.ts`.
 - **Đổi tên class hoặc method trong ví dụ** thì sửa ở mọi ngôn ngữ, và cả sơ đồ của bài trong `src/lib/diagrams.ts`.
 
@@ -216,5 +229,6 @@ Khối chỉ chứa tên file dữ liệu trong `src/components/simulation/data/
 pnpm typecheck
 pnpm check:content     # sơ đồ, link nội bộ, đủ ngôn ngữ
 pnpm check:examples
+pnpm check:sql         # chỉ khi sửa bài Cơ sở dữ liệu
 pnpm build
 ```
