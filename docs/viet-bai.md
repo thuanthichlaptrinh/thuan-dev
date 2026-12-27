@@ -147,7 +147,15 @@ caption: Thứ tự các bước khi đặt một ghế.
 - Khai báo 2 đến 5 bên trước, rồi tới các bước theo thứ tự từ trên xuống.
 - `->` là lời gọi, `-->` là trả lời.
 
-`pnpm check:content` báo khi chữ bị tràn, ô đè nhau hoặc mũi tên đi xuyên qua ô.
+**`simulation`: mô phỏng đi theo từng bước**
+
+Khối chỉ chứa tên file dữ liệu trong `src/components/simulation/data/`, ví dụ `cache`. Kiểu dữ liệu và ý nghĩa từng trường ghi ở `src/components/simulation/types.ts`, bài mẫu là `data/cache.ts`.
+
+- Vị trí `at` tính bằng ô trên mặt đất nghiêng: `x` tăng thì đi xuống bên phải, `y` tăng thì đi xuống bên trái. Hai khối thẳng hàng theo `x` hoặc `y` nối bằng đường thẳng, còn lại nối bằng đường gấp một lần. Khoảng cách dễ nhìn giữa hai khối nối nhau là 3 đến 3.8 ô.
+- Các con số ở `metrics` phải tính lại được từ giả định ghi ở `assumption`.
+- Mỗi bước nên đổi đúng một thứ so với bước trước.
+
+`pnpm check:content` báo khi chữ bị tràn, ô đè nhau, mũi tên đi xuyên qua ô, hoặc mô phỏng bị lỗi bố cục.
 
 ## Cú pháp khác
 

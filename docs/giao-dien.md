@@ -13,11 +13,18 @@ Mọi màu khai báo ở `src/app/globals.css`: bản sáng trong `:root`, bản
 | `text-ink` | Chữ chính | `#1b1b18` | `#ededec` |
 | `text-muted` | Chữ phụ | `#62615c` | `#b3b1ac` |
 | `border-line` | Đường viền | `#e3e3e0` | `#2e2e2c` |
-| `text-accent` | Link | `#1d4f9c` | `#8fb8f0` |
+| `text-accent` | Màu chủ đạo cho chữ: link, mục đang đọc | `#c8381e` | `#f4664b` |
+| `bg-accent-soft` | Nền của mục đang đọc | `#fbe6e1` | `#34201b` |
+| `border-brand` | Màu chủ đạo cho vạch, viền, tên trang | `#e1462a` | `#e1462a` |
+| `bg-brand-fill` | Nền nút chính, chữ trắng | `#d03c21` | `#d03c21` |
 
 Khối code dùng biến `--code-bg`.
 
+Màu chủ đạo có ba sắc độ vì `#e1462a` chưa đủ tương phản để làm chữ nhỏ.
+
 ### Màu theo nhóm
+
+Chỉ dùng cho hình, sơ đồ và các dấu phân loại, không dùng cho nút hay link.
 
 | Nhóm | Màu |
 |---|---|

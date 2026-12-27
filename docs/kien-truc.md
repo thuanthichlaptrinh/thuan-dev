@@ -16,6 +16,7 @@ src/
 │   ├── lesson/            khối code, mục lục, checkbox
 │   ├── search/            hộp tìm kiếm
 │   ├── tiles/             hoa văn gạch bông
+│   ├── simulation/        mô phỏng từng bước, mỗi file một bài
 │   └── diagram/           sơ đồ class, sơ đồ kiến trúc, sơ đồ trình tự
 ├── lib/                   đọc bài, xử lý Markdown, tìm kiếm, dữ liệu dùng chung
 └── styles/                CSS cho bài viết, sơ đồ và mô hình khối
