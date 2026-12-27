@@ -12,10 +12,12 @@ import { layoutFlow } from '../src/components/diagram/flow.ts';
 import { layoutSequence } from '../src/components/diagram/sequence.ts';
 import { checkSimulation } from '../src/components/simulation/geometry.ts';
 import type { Simulation } from '../src/components/simulation/types.ts';
-import { LANGUAGE_IDS, toLanguage } from '../src/lib/languages.ts';
+import { LANGUAGE_IDS, splitExcerpts, toLanguage } from '../src/lib/languages.ts';
 
 const CONTENT = path.join(import.meta.dirname, '../content');
 const SIMULATIONS = path.join(import.meta.dirname, '../src/components/simulation/data');
+/** Số dòng tối đa của các đoạn chính trong một ví dụ. */
+const MAX_EXCERPT = 30;
 const REQUIRED = ['title', 'description', 'hint', 'group', 'order', 'stage'];
 
 function anchorsOf(file: string): Set<string> {
@@ -50,11 +52,26 @@ async function check(lesson: string): Promise<string[]> {
     problems.push(...checkSimulation(simulation).map((problem) => `mô phỏng ${name}: ${problem}`));
   }
 
-  // Các khối code đứng liền nhau phải đủ ngôn ngữ
+  // Các khối code đứng liền nhau phải đủ ngôn ngữ. Bài Spring Boot chỉ dùng Java
   for (const [group] of content.matchAll(/(?:^```\w+\n[\s\S]*?^```\n\s*)+/gm)) {
     const languages = [...group.matchAll(/^```(\w+)/gm)].map(([, fence = '']) => toLanguage(fence)).filter(Boolean);
     const missing = LANGUAGE_IDS.filter((id) => !languages.includes(id));
-    if (languages.length > 0 && missing.length > 0 && !lesson.startsWith('design-pattern/')) problems.push(`khối ${languages.join(', ')} thiếu ${missing.join(', ')}`);
+    if (languages.length > 0 && missing.length > 0 && !/^(design-pattern|spring-boot)\//.test(lesson)) problems.push(`khối ${languages.join(', ')} thiếu ${missing.join(', ')}`);
+  }
+
+  // Đoạn chính của ví dụ dài: đủ cặp đánh dấu, đủ ngắn, và có ở mọi ngôn ngữ của khối
+  for (const [group] of content.matchAll(/(?:^```\w+\n[\s\S]*?^```\n\s*)+/gm)) {
+    const sizes = [...group.matchAll(/^```(\w+)\n([\s\S]*?)^```$/gm)].flatMap(([, fence = '', code = '']) => {
+      if (!toLanguage(fence)) return [];
+      try {
+        return [splitExcerpts(code).excerpts.reduce((sum, { start, end }) => sum + end - start, 0)];
+      } catch (error) {
+        problems.push((error as Error).message);
+        return [];
+      }
+    });
+    if (sizes.some((size) => size > 0) && sizes.includes(0)) problems.push('có ngôn ngữ chưa đánh dấu đoạn chính');
+    if (sizes.some((size) => size > MAX_EXCERPT)) problems.push(`đoạn chính dài ${Math.max(...sizes)} dòng, tối đa ${MAX_EXCERPT}`);
   }
 
   const outside = content.replace(/^```[\s\S]*?^```/gm, '');

@@ -45,6 +45,8 @@ function readExamples(lesson: string, workDir: string): Example[] {
     const next = blocks[index + 1];
     const between = next ? markdown.slice((block.index ?? 0) + block[0].length, next.index).trim() : '-';
     const expected = next?.[1] === 'text' && between === '' ? next[2] : undefined;
+    // Code Spring cần cả dự án mới chạy được, nên chỉ chạy ví dụ có ghi kết quả
+    if (expected === undefined && lesson.startsWith('spring-boot/')) return [];
     return [{ lesson, file, dir, expected }];
   });
 }

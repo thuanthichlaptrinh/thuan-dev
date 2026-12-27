@@ -17,7 +17,7 @@ import { FlowDiagram } from '@/components/diagram/FlowDiagram';
 import { SequenceDiagram } from '@/components/diagram/SequenceDiagram';
 import { CodeBlock, type CodeVariant } from '@/components/lesson/CodeBlock';
 import { TaskCheckbox } from '@/components/lesson/TaskCheckbox';
-import { type Language, languagesIn, splitFilename, toLanguage } from './languages';
+import { type Language, languagesIn, splitExcerpts, splitFilename, toLanguage } from './languages';
 import { SimulationBlock } from '@/components/simulation/SimulationBlock';
 import type { Heading } from './types';
 
@@ -104,6 +104,35 @@ function adjacentBlocks(children: ElementContent[], start: number) {
   return { blocks, end };
 }
 
+/** Bỏ các dòng đánh dấu khỏi code để sao chép. `lines` chỉ có khi khối hiện đoạn chính. */
+function toShown(variant: CodeVariant): CodeVariant {
+  const { code, excerpts } = splitExcerpts(variant.code);
+  return excerpts.length > 0 ? { ...variant, code, lines: code.split('\n').length } : variant;
+}
+
+/** Gắn class để CSS chỉ hiện các đoạn chính. Tô màu trên cả file nên màu của đoạn chính luôn đúng. */
+function markExcerpts(root: HastRoot, excerpts: { start: number; end: number }[]) {
+  visit(root, 'element', (code) => {
+    if (code.tagName !== 'code') return;
+    const lines = code.children.filter((child) => isElement(child, 'span'));
+    for (const [index, line] of lines.entries()) {
+      const position = excerpts.findIndex(({ start, end }) => index >= start && index < end);
+      if (position < 0) {
+        line.properties.class = 'line line-aux';
+      } else {
+        const { start, end } = excerpts[position]!;
+        const indents = lines.slice(start, end).map(toString).filter((text) => text.trim() !== '').map((text) => text.search(/\S/));
+        line.properties.class = position > 0 && index === start ? 'line line-gap' : 'line';
+        line.properties.style = `--indent:${Math.min(...indents)}`;
+      }
+      // Dấu xuống dòng nằm trong từng dòng, để dòng bị ẩn không để lại khoảng trống
+      if (index < lines.length - 1) line.children.push({ type: 'text', value: '\n' });
+    }
+    code.children = lines;
+    return SKIP;
+  });
+}
+
 /**
  * Tô màu khối code. Khối `text` đứng ngay sau một khối code thành phần kết quả của nó.
  * Các khối đứng liền nhau, mỗi khối một ngôn ngữ, gộp thành một khối có nút chọn ngôn ngữ.
@@ -113,15 +142,15 @@ function rehypeCodeBlocks({ languages }: { languages: Language[] }) {
     const jobs: Promise<void>[] = [];
 
     const createFigure = (variants: CodeVariant[]): Element => {
-      const figure: Element = { type: 'element', tagName: 'figure', properties: { dataVariants: JSON.stringify(variants) }, children: [] };
+      const figure: Element = { type: 'element', tagName: 'figure', properties: { dataVariants: JSON.stringify(variants.map(toShown)) }, children: [] };
       jobs.push(
         Promise.all(
-          variants.map(({ lang, code }) =>
-            codeToHast(splitFilename(code).shown, {
-              lang,
-              theme: karito as ThemeRegistration,
-            }),
-          ),
+          variants.map(async (variant) => {
+            const { code, excerpts } = splitExcerpts(splitFilename(variant.code).shown);
+            const highlighted = await codeToHast(code, { lang: variant.lang, theme: karito as ThemeRegistration });
+            if (excerpts.length > 0) markExcerpts(highlighted, excerpts);
+            return highlighted;
+          }),
         ).then((highlighted) => {
           figure.children = highlighted.flatMap((root) => root.children as ElementContent[]);
         }),

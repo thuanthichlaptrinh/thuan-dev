@@ -9,7 +9,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-header">
       <div className="mx-auto flex h-16 max-w-[1360px] items-center gap-2 px-4 sm:px-6">
-        <MobileNav lessons={{ 'design-pattern': getNavLessons('design-pattern'), 'system-design': getNavLessons('system-design') }} />
+        <MobileNav lessons={{ 'design-pattern': getNavLessons('design-pattern'), 'system-design': getNavLessons('system-design'), backend: getNavLessons('backend') }} />
         <Wordmark />
         <span aria-hidden className="ml-3 hidden h-5 w-px bg-line lg:block" />
         <TopicMenu />

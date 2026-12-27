@@ -69,6 +69,8 @@ export function LessonNav({ topic, lessons, onNavigate }: Props) {
       <hr className="mx-3 my-4 border-line" />
       <ul className="space-y-1">
         {stages.map((stage, index) => {
+          const inStage = listed.filter((lesson) => lesson.stage === index);
+          if (inStage.length === 0) return null; // giai đoạn chưa có bài
           const expanded = open.has(index);
           return (
             <li key={stage.title}>
@@ -86,26 +88,24 @@ export function LessonNav({ topic, lessons, onNavigate }: Props) {
                 />
               </button>
               <ul id={`${id}-${index}`} hidden={!expanded} className="mb-3 ml-3 mt-1 border-l border-line">
-                {listed
-                  .filter((lesson) => lesson.stage === index)
-                  .map((lesson) => {
-                    const active = activePath === lesson.href;
-                    return (
-                      <li key={lesson.slug}>
-                        <Link
-                          href={lesson.href}
-                          onClick={onNavigate}
-                          onNavigate={() => setClicked(lesson.href)}
-                          aria-current={active ? 'page' : undefined}
-                          className={`-ml-px flex min-h-8 items-center border-l py-1 pl-4 pr-2 leading-snug max-lg:min-h-11 ${
-                            active ? 'border-brand text-accent' : 'border-transparent text-muted hover:text-ink'
-                          }`}
-                        >
-                          {lesson.title}
-                        </Link>
-                      </li>
-                    );
-                  })}
+                {inStage.map((lesson) => {
+                  const active = activePath === lesson.href;
+                  return (
+                    <li key={lesson.slug}>
+                      <Link
+                        href={lesson.href}
+                        onClick={onNavigate}
+                        onNavigate={() => setClicked(lesson.href)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`-ml-px flex min-h-8 items-center border-l py-1 pl-4 pr-2 leading-snug max-lg:min-h-11 ${
+                          active ? 'border-brand text-accent' : 'border-transparent text-muted hover:text-ink'
+                        }`}
+                      >
+                        {lesson.title}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </li>
           );

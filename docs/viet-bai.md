@@ -21,7 +21,7 @@ stage: 1
 | `seoTitle` | Không bắt buộc. Tiêu đề hiện trên Google và tab trình duyệt. Bỏ trống thì bài pattern tự thành "<tên> pattern là gì? Ví dụ Java, TypeScript..." theo các ngôn ngữ bài có |
 | `description` | Một câu, hiện dưới tên bài, trong danh mục và trên Google |
 | `hint` | Vài chữ, hiện trong lộ trình ở trang chủ |
-| `group` | Nhóm của bài, quyết định màu. Design Pattern: `creational`, `structural`, `behavioral`. System Design: `foundation`, `data`, `scaling`, `reliability`, `case`. Trang hướng dẫn: `guide` |
+| `group` | Nhóm của bài, quyết định màu. Design Pattern: `creational`, `structural`, `behavioral`. System Design: `foundation`, `data`, `scaling`, `reliability`, `case`. Backend: `foundation`, `data`, `application`, `operations`. Trang hướng dẫn: `guide` |
 | `order` | Thứ tự học, quyết định bài trước và bài sau |
 | `stage` | Giai đoạn trong lộ trình, theo `stages` ở `src/lib/topic-config.ts` |
 
@@ -105,6 +105,31 @@ pnpm check:examples strategy proxy  # vài bài
 
 Cần có sẵn Java 17, Node 22.18, Python 3.9 và PHP 8.2 trở lên.
 
+**Bài Backend: lý thuyết trước, thực tế sau.** Thứ tự các phần:
+
+1. `## Khái niệm`: câu đầu là định nghĩa, "**X** là ...". Sau đó là các khái niệm liên quan. Không kể chuyện, không có code.
+2. Gồm những phần nào, hoạt động ra sao. Dùng ví dụ chung như người dùng, bài viết, sản phẩm.
+3. `## Ví dụ` hoặc `## Vấn đề thực tế`: lúc này mới dùng hệ thống đặt vé và code.
+4. Phần nâng cao và `## Tự kiểm tra` ở cuối.
+
+Giai đoạn 1 không có code. Giải thích mỗi thuật ngữ ngay lần đầu xuất hiện.
+
+**Ví dụ dài chỉ hiện đoạn chính.** Đặt hai dòng đánh dấu quanh đoạn người đọc cần xem. Trang hiện sẵn đoạn đó, phần còn lại nằm sau nút "Xem cả file". Các dòng đánh dấu không hiện trên trang và không nằm trong code được sao chép.
+
+```java
+// [chính]
+void book(List<String> seats) { ... }
+// [/chính]
+```
+
+- Python dùng `# [chính]` và `# [/chính]`.
+- Đánh dấu được nhiều đoạn trong một file, tổng cộng tối đa 30 dòng. Đã đánh dấu một ngôn ngữ thì phải đánh dấu đủ bốn.
+- Nên dùng khi ví dụ dài hơn khoảng 40 dòng.
+
+**Backend không gắn với framework.** Bài viết phải đúng với mọi framework, ví dụ có đủ bốn ngôn ngữ và chỉ dùng thư viện có sẵn. Bài riêng của một framework để ở thư mục của framework đó, như `content/spring-boot/`. Ngoại lệ là các trang lộ trình, như `lo-trinh-php`.
+
+**Bài Spring Boot chỉ dùng Java.** Code Spring cần cả một dự án mới chạy được, nên `check:examples` bỏ qua khối không ghi kết quả ngay sau. Trước khi đăng, hãy chép code đó vào một dự án Spring Boot và chạy thử bằng tay.
+
 ## Sơ đồ viết trong bài
 
 Hai loại khối dưới đây được vẽ thành sơ đồ. Dòng `caption` là bắt buộc: một câu nói người đọc cần để ý điều gì.
@@ -174,7 +199,7 @@ Khối chỉ chứa tên file dữ liệu trong `src/components/simulation/data/
 
 ## Những chỗ dễ làm hỏng
 
-- **Bảng "Chọn pattern theo vấn đề"** trong `design-pattern/tong-hop.md` và bảng "Chọn giải pháp theo vấn đề" trong `system-design/chon-giai-phap.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
+- **Bảng "Chọn pattern theo vấn đề"** trong `design-pattern/tong-hop.md`, bảng "Chọn giải pháp theo vấn đề" trong `system-design/chon-giai-phap.md` và bảng "Tìm bài theo lỗi" trong `backend/loi-hay-gap.md` là dữ liệu cho ô tìm ở trang chủ. Giữ nguyên tên mục và dạng `| vấn đề | [Tên](/design-pattern/slug) |`.
 - **Đổi tên file** là đổi đường dẫn của bài. Phải sửa mọi link trỏ tới nó, cùng khóa tương ứng trong `src/lib/diagrams.ts`, `src/components/tiles/motifs.tsx` và `src/components/home/city/models.ts`.
 - **Đổi tên class hoặc method trong ví dụ** thì sửa ở mọi ngôn ngữ, và cả sơ đồ của bài trong `src/lib/diagrams.ts`.
 

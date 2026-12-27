@@ -7,7 +7,7 @@ type Status = 'idle' | 'copied' | 'failed';
 
 const LABELS: Record<Status, string> = { idle: 'Sao chép', copied: 'Đã chép', failed: 'Không chép được' };
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, label = LABELS.idle }: { text: string; label?: string }) {
   const [status, setStatus] = useState<Status>('idle');
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function CopyButton({ text }: { text: string }) {
   return (
     <button type="button" className="copy-button" onClick={copy}>
       <Icon size={14} aria-hidden="true" />
-      <span aria-live="polite">{LABELS[status]}</span>
+      <span aria-live="polite">{status === 'idle' ? label : LABELS[status]}</span>
     </button>
   );
 }

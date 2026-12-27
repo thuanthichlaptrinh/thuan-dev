@@ -70,9 +70,9 @@
 }
 
 /* Đặt data-group lên một phần tử: --g là màu chính, --g-deep dùng cho chữ và nét đậm, --g-soft dùng làm nền. */
-:is([data-group='creational'], [data-group='scaling']) { --g: var(--creational); --g-deep: var(--creational-deep); --g-soft: var(--creational-soft); }
+:is([data-group='creational'], [data-group='scaling'], [data-group='application']) { --g: var(--creational); --g-deep: var(--creational-deep); --g-soft: var(--creational-soft); }
 :is([data-group='structural'], [data-group='data']) { --g: var(--structural); --g-deep: var(--structural-deep); --g-soft: var(--structural-soft); }
-:is([data-group='behavioral'], [data-group='reliability']) { --g: var(--behavioral); --g-deep: var(--behavioral-deep); --g-soft: var(--behavioral-soft); }
+:is([data-group='behavioral'], [data-group='reliability'], [data-group='operations']) { --g: var(--behavioral); --g-deep: var(--behavioral-deep); --g-soft: var(--behavioral-soft); }
 :is([data-group='guide'], [data-group='foundation']) { --g: var(--guide); --g-deep: var(--guide-deep); --g-soft: var(--guide-soft); }
 [data-group='case'] { --g: var(--case); --g-deep: var(--case-deep); --g-soft: var(--case-soft); }
 
