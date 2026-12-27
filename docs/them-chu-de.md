@@ -7,8 +7,10 @@ Mỗi chủ đề là một thư mục trong `content/`, tên thư mục cũng l
 Thêm một dòng vào `src/lib/topics.ts`:
 
 ```ts
-{ title: 'AI Agent' },
+{ title: 'AI Agent', icon: 'ai-agent' },
 ```
+
+`icon` là tên file trong `public/topics/`, ở đây là `ai-agent.svg`. Dùng biểu tượng có màu, nhìn rõ trên cả nền sáng lẫn nền tối. Nguồn các biểu tượng ghi ở [Giao diện](giao-dien.md#menu-chủ-đề).
 
 Chủ đề không có `href` nằm ở phần "Sắp mở" của menu.
 

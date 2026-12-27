@@ -67,6 +67,22 @@ Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `global
 - `src/styles/diagram.css`: sơ đồ class.
 - `src/styles/city.css`: mô hình khối ở trang chủ.
 
+## Menu chủ đề
+
+Danh sách chủ đề và nhóm nằm ở `src/lib/topics.ts`. Ba nơi dùng chung danh sách này:
+
+- **Header:** `TopicPanel.tsx`, cột trái chọn nhóm, cột phải là các thẻ. Mục "Đang có" gom mọi chủ đề đã mở. Nhóm chỉ có một chủ đề thì hiện thêm các giai đoạn của chủ đề đó.
+- **Menu điện thoại:** `MobileNav.tsx`, dùng cùng thẻ `TopicCard.tsx` nhưng hiện câu mô tả thay cho link nhanh.
+- **Trang chủ:** `TopicList.tsx`, thẻ lớn có hình khối.
+
+Hai link nhanh trên thẻ trỏ tới `lo-trinh` và `on-tap`, nên chủ đề đã mở phải có hai bài này.
+
+Biểu tượng nằm ở `public/topics/`:
+
+- Logo công nghệ lấy từ [Devicon](https://devicon.dev) (giấy phép MIT). Tên và logo thuộc về chủ của từng công nghệ.
+- `design-pattern`, `system-design`, `rag` lấy từ [Fluent UI System Color Icons](https://github.com/microsoft/fluentui-system-icons) của Microsoft (giấy phép MIT).
+- `backend` tự vẽ.
+
 ## Danh sách bài bên trái
 
 Code ở `src/components/layout/LessonNav.tsx`, dùng chung cho máy tính và menu điện thoại. Mỗi giai đoạn đóng mở được.
