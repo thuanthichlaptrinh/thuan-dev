@@ -1,25 +1,7 @@
 import Link from 'next/link';
 import { modelOf } from '@/components/home/city/models';
 import { Solid } from '@/components/home/city/Scenery';
-import { AREAS, type Topic } from '@/lib/topics';
-
-interface Props {
-  current?: Topic;
-  onNavigate?: () => void;
-  /** `menu`: bảng ở header. `stack`: menu điện thoại, một cột. `wide`: trang chủ, bốn cột. */
-  layout?: 'menu' | 'stack' | 'wide';
-}
-
-const OPEN = AREAS.flatMap((area) => area.topics).filter((topic) => topic.href);
-const UPCOMING = AREAS.map((area) => ({ ...area, topics: area.topics.filter((topic) => !topic.href) })).filter(
-  (area) => area.topics.length > 0,
-);
-
-const GRID = {
-  menu: 'grid grid-cols-2 gap-3',
-  stack: 'grid gap-3',
-  wide: 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4',
-};
+import { OPEN_TOPICS, type Topic, UPCOMING_AREAS } from '@/lib/topics';
 
 function TopicArt({ topic }: { topic: Topic }) {
   return (
@@ -37,45 +19,29 @@ function TopicArt({ topic }: { topic: Topic }) {
   );
 }
 
-export function TopicList({ current, onNavigate, layout = 'menu' }: Props) {
-  const upcoming = UPCOMING.map((area) => (
-    <li key={area.title} className={layout === 'wide' ? 'flex flex-col rounded-xl border border-dashed border-line p-4' : 'px-2'}>
-      {layout === 'wide' && <span className="mb-1 text-sm text-muted">Sắp mở</span>}
-      <span className="font-semibold text-muted">{area.title}</span>
-      {/* Khoảng trắng không ngắt giữ tên chủ đề liền nhau */}
-      <span className="mt-0.5 block text-sm text-muted">{area.topics.map((topic) => topic.title.replaceAll(' ', '\u00a0')).join(', ')}</span>
-    </li>
-  ));
-
+/** Các chủ đề ở trang chủ, có hình. Menu dùng thẻ gọn hơn, xem TopicCard. */
+export function TopicList() {
   return (
-    <>
-      <ul className={GRID[layout]}>
-        {OPEN.map((topic) => (
-          <li key={topic.title}>
-            <Link
-              href={topic.href!}
-              onClick={onNavigate}
-              aria-current={topic === current ? 'true' : undefined}
-              className={`group block h-full rounded-xl border p-2 leading-snug transition-colors ${
-                topic === current ? 'border-brand' : 'border-line hover:border-muted'
-              }`}
-            >
-              <TopicArt topic={topic} />
-              <span className="block px-2 pb-1.5 pt-3">
-                <span className={`font-display text-lg font-bold ${topic === current ? 'text-accent' : 'group-hover:text-accent'}`}>{topic.title}</span>
-                <span className="mt-0.5 block text-sm text-muted">{topic.summary}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-        {layout === 'wide' && upcoming}
-      </ul>
-      {layout !== 'wide' && upcoming.length > 0 && (
-        <div className="mt-4 border-t border-line pt-3.5">
-          <p className="mb-2 px-2 text-sm font-semibold">Sắp mở</p>
-          <ul className={GRID[layout]}>{upcoming}</ul>
-        </div>
-      )}
-    </>
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {OPEN_TOPICS.map((topic) => (
+        <li key={topic.title}>
+          <Link href={topic.href!} className="group block h-full rounded-xl border border-line p-2 leading-snug transition-colors hover:border-muted">
+            <TopicArt topic={topic} />
+            <span className="block px-2 pb-1.5 pt-3">
+              <span className="font-display text-lg font-bold group-hover:text-accent">{topic.title}</span>
+              <span className="mt-0.5 block text-sm text-muted">{topic.summary}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+      {UPCOMING_AREAS.map((area) => (
+        <li key={area.title} className="flex flex-col rounded-xl border border-dashed border-line p-4">
+          <span className="mb-1 text-sm text-muted">Sắp mở</span>
+          <span className="font-semibold text-muted">{area.title}</span>
+          {/* Khoảng trắng không ngắt giữ tên chủ đề liền nhau */}
+          <span className="mt-0.5 block text-sm text-muted">{area.topics.map((topic) => topic.title.replaceAll(' ', '\u00a0')).join(', ')}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

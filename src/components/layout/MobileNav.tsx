@@ -3,11 +3,11 @@
 import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
-import { findTopic } from '@/lib/topics';
+import { AREAS, findTopic } from '@/lib/topics';
 import { TOPIC_CONFIGS, topicOf } from '@/lib/topic-config';
 import type { NavLesson, TopicId } from '@/lib/types';
 import { LessonNav } from './LessonNav';
-import { TopicList } from './TopicList';
+import { TopicCard } from './TopicCard';
 
 export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -47,7 +47,18 @@ export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }
           {topic && <LessonNav key={topic} topic={topic} lessons={lessons[topic]} onNavigate={close} />}
           <div className={topic ? 'mt-8 border-t border-line pt-6' : ''}>
             {topic && <p className="mb-2 px-3 font-display text-lg font-bold">Chủ đề</p>}
-            <TopicList layout="stack" current={current} onNavigate={close} />
+            {AREAS.map((area) => {
+              const upcoming = area.topics.filter(({ href }) => !href);
+              return (
+                <section key={area.title} className="mb-6">
+                  <h2 className="mb-2 px-3 text-sm font-semibold text-muted">{area.title}</h2>
+                  <ul className="grid gap-2">
+                    {area.topics.map((item) => item.href && <TopicCard key={item.title} topic={item} current={item === current} onNavigate={close} detail="summary" />)}
+                  </ul>
+                  {upcoming.length > 0 && <p className="mt-2 px-3 text-sm text-muted">Sắp mở: {upcoming.map(({ title }) => title).join(', ')}</p>}
+                </section>
+              );
+            })}
           </div>
         </div>
       </dialog>

@@ -4,9 +4,9 @@ import { ChevronDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { findTopic } from '@/lib/topics';
-import { TopicList } from './TopicList';
+import { type StageLink, TopicPanel } from './TopicPanel';
 
-export function TopicMenu() {
+export function TopicMenu({ stages }: { stages: Record<string, StageLink[]> }) {
   const current = findTopic(usePathname());
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -60,9 +60,9 @@ export function TopicMenu() {
       <div
         id="bang-chu-de"
         hidden={!open}
-        className="absolute left-0 top-full mt-2 w-[38rem] rounded-xl border border-line bg-surface p-4 shadow-[0_20px_48px_-16px_rgb(0_0_0/0.45)]"
+        className="absolute left-0 top-full mt-2 w-[46rem] overflow-hidden rounded-xl border border-line bg-surface shadow-[0_20px_48px_-16px_rgb(0_0_0/0.45)]"
       >
-        <TopicList current={current} onNavigate={() => setOpen(false)} />
+        {open && <TopicPanel stages={stages} current={current} onNavigate={() => setOpen(false)} />}
       </div>
     </div>
   );

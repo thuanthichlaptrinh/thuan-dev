@@ -29,7 +29,7 @@ export default function HomePage() {
       <section id="chu-de" className="border-t border-line bg-surface">
         <div className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 lg:py-20">
           <h2 className="mb-6 text-3xl font-bold tracking-[-0.01em]">Các chủ đề</h2>
-          <TopicList layout="wide" />
+          <TopicList />
         </div>
       </section>
 
