@@ -7,6 +7,7 @@ import { AREAS, findTopic } from '@/lib/topics';
 import { TOPIC_CONFIGS, topicOf } from '@/lib/topic-config';
 import type { NavLesson, TopicId } from '@/lib/types';
 import { LessonNav } from './LessonNav';
+import { SectionNav } from './SectionNav';
 import { TopicCard } from './TopicCard';
 
 export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }) {
@@ -59,6 +60,9 @@ export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }
                 </section>
               );
             })}
+          </div>
+          <div className="border-t border-line pt-3">
+            <SectionNav layout="stack" onNavigate={close} />
           </div>
         </div>
       </dialog>

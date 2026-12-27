@@ -50,7 +50,7 @@ export const AREAS: Area[] = [
     ],
   },
   {
-    title: 'Web',
+    title: 'Lập trình web',
     summary: 'Từ giao diện trên trình duyệt tới máy chủ phía sau.',
     topics: [
       {
@@ -69,7 +69,7 @@ export const AREAS: Area[] = [
     ],
   },
   {
-    title: 'App',
+    title: 'Ứng dụng di động',
     summary: 'Ứng dụng chạy trên điện thoại.',
     topics: [{ title: 'Mobile App', icon: 'mobile-app' }],
   },
@@ -91,7 +91,7 @@ export const AREAS: Area[] = [
     ],
   },
   {
-    title: 'AI Engineer',
+    title: 'Trí tuệ nhân tạo',
     summary: 'Từ mô hình học máy tới ứng dụng dùng LLM.',
     topics: [
       { title: 'Machine Learning', icon: 'machine-learning' },

@@ -3,6 +3,7 @@ import { getNavLessons } from '@/lib/content';
 import { TOPIC_CONFIGS, topicOf } from '@/lib/topic-config';
 import { AREAS } from '@/lib/topics';
 import { MobileNav } from './MobileNav';
+import { SectionNav } from './SectionNav';
 import { ThemeToggle } from './ThemeToggle';
 import { TopicMenu } from './TopicMenu';
 import type { StageLink } from './TopicPanel';
@@ -32,6 +33,7 @@ export function SiteHeader() {
         <Wordmark />
         <span aria-hidden className="ml-3 hidden h-5 w-px bg-line lg:block" />
         <TopicMenu stages={stagesByArea()} />
+        <SectionNav layout="header" />
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <SearchDialog />
           <ThemeToggle />
