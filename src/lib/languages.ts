@@ -42,6 +42,33 @@ export function splitFilename(code: string): { filename?: string; shown: string 
   return { filename: match[2], shown: (match[1] ?? '') + code.slice(match[0].length) };
 }
 
+const MARKER = /^\s*(?:\/\/|#) \[(\/?)chính\]$/;
+
+/**
+ * Ví dụ dài đánh dấu đoạn chính bằng hai dòng ghi chú `// [chính]` và `// [/chính]`, dùng được nhiều lần trong một file.
+ * Trả về code đã bỏ các dòng đánh dấu, và vị trí các đoạn chính tính theo dòng: từ `start` tới trước `end`.
+ */
+export function splitExcerpts(code: string): { code: string; excerpts: { start: number; end: number }[] } {
+  const lines: string[] = [];
+  const excerpts: { start: number; end: number }[] = [];
+  let start: number | undefined;
+  for (const line of code.split('\n')) {
+    const marker = line.match(MARKER);
+    if (!marker) {
+      lines.push(line);
+    } else if (marker[1] === '') {
+      if (start !== undefined) throw new Error('Có hai dòng [chính] liền nhau, thiếu [/chính] ở giữa');
+      start = lines.length;
+    } else {
+      if (start === undefined) throw new Error('Có [/chính] mà không có [chính] phía trước');
+      excerpts.push({ start, end: lines.length });
+      start = undefined;
+    }
+  }
+  if (start !== undefined) throw new Error('Thiếu dòng [/chính]');
+  return { code: lines.join('\n'), excerpts };
+}
+
 /**
  * Ngôn ngữ đang chọn nằm ở <html data-code>. Phần tử có `data-show` chỉ hiện khi danh sách của nó có ngôn ngữ đó.
  * CSS này đặt trong <head> nên trang hiện đúng ngôn ngữ ngay từ đầu.

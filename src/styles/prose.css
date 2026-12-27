@@ -232,6 +232,34 @@
   .code-block pre:focus-visible { outline-offset: -3px; }
   .code-block pre code, .code-block samp { font-family: inherit; }
 
+  /* Khối chỉ hiện đoạn chính. Mỗi dòng là một khối riêng, bớt phần thụt lề chung của đoạn */
+  [data-excerpted] .line { display: block; }
+  [data-excerpted]:not([data-expanded]) .line-aux { display: none; }
+  [data-excerpted]:not([data-expanded]) .line { margin-left: calc(var(--indent, 0) * -1ch); }
+  [data-excerpted]:not([data-expanded]) .line-gap::before {
+    content: '⋯';
+    display: block;
+    padding-left: calc(var(--indent, 0) * 1ch);
+    color: var(--muted);
+  }
+  .code-expand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 2.75rem;
+    border-top: 1px solid var(--line);
+    background: var(--code-bar);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .code-expand:hover { background: var(--surface); }
+  .code-expand:focus-visible { outline-offset: -3px; }
+  .code-expand > svg { color: var(--muted); transition: rotate 150ms; }
+  .code-expand[aria-expanded='true'] > svg { rotate: 180deg; }
+
   .code-output { border-top: 1px solid var(--line); background: var(--code-bar); }
   .code-output p { margin: 0; padding: 0.6rem 1rem 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
   .code-output pre { padding-top: 0.35rem; }
