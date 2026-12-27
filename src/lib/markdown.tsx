@@ -17,6 +17,7 @@ import { SequenceDiagram } from '@/components/diagram/SequenceDiagram';
 import { CodeBlock, type CodeVariant } from '@/components/lesson/CodeBlock';
 import { TaskCheckbox } from '@/components/lesson/TaskCheckbox';
 import { type Language, languagesIn, splitFilename, toLanguage } from './languages';
+import { SimulationBlock } from '@/components/simulation/SimulationBlock';
 import type { Heading } from './types';
 
 /**
@@ -74,12 +75,14 @@ function rehypeTasks() {
   };
 }
 
-/** Khối ```flow và ```sequence được vẽ thành sơ đồ thay vì hiện code. */
+/** Các khối được vẽ thành sơ đồ hoặc mô phỏng thay vì hiện code. */
+const DRAWN = ['flow', 'sequence', 'simulation'];
+
 function rehypeDiagrams() {
   return (tree: HastRoot) => {
     visit(tree, 'element', (node, index, parent) => {
       const block = isElement(node, 'pre') ? readCode(node) : undefined;
-      if (!block || !parent || index === undefined || (block.lang !== 'flow' && block.lang !== 'sequence')) return;
+      if (!block || !parent || index === undefined || !DRAWN.includes(block.lang)) return;
       parent.children[index] = { type: 'element', tagName: `${block.lang}-diagram`, properties: { source: block.code }, children: [] };
     });
   };
@@ -251,7 +254,7 @@ function heading(Tag: 'h2' | 'h3') {
   };
 }
 
-const components = {
+const components: Partial<Components> = {
   a: MarkdownLink,
   h2: heading('h2'),
   h3: heading('h3'),
@@ -266,9 +269,14 @@ const components = {
     const { 'data-variants': variants = '[]' } = props as { 'data-variants'?: string };
     return <CodeBlock variants={JSON.parse(variants) as CodeVariant[]}>{props.children}</CodeBlock>;
   },
+};
+
+/** Các thẻ tự đặt do rehypeDiagrams tạo ra, không có trong kiểu của thư viện. */
+const drawnComponents = {
   'flow-diagram': FlowDiagram,
   'sequence-diagram': SequenceDiagram,
-} as Partial<Components>;
+  'simulation-diagram': SimulationBlock,
+} as unknown as Partial<Components>;
 
 /** `source` là toàn bộ bài, để biết bài có những ngôn ngữ nào khi chỉ dựng một phần. */
 export async function renderMarkdown(body: string, source = body): Promise<{ content: ReactNode; headings: Heading[] }> {
@@ -281,5 +289,5 @@ export async function renderMarkdown(body: string, source = body): Promise<{ con
     headings.push({ id: String(node.properties.id), text: toString(node), depth: node.tagName === 'h2' ? 2 : 3 });
   });
 
-  return { content: toJsxRuntime(tree, { Fragment, jsx, jsxs, components }), headings };
+  return { content: toJsxRuntime(tree, { Fragment, jsx, jsxs, components: { ...components, ...drawnComponents } }), headings };
 }

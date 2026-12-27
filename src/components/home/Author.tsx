@@ -35,7 +35,7 @@ export function AuthorSection() {
               href={`${AUTHOR.repo}/issues`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-md bg-ink px-5 font-semibold text-bg hover:opacity-85"
+              className="inline-flex min-h-11 items-center rounded-md bg-brand-fill px-5 font-semibold text-white hover:bg-brand"
             >
               Góp ý bài viết
             </a>

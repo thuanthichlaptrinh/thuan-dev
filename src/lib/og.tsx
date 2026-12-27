@@ -27,6 +27,7 @@ const COLORS: Record<Group, string> = {
   case: '#9a7dd6',
   guide: '#46988a',
 };
+export const BRAND = '#e1462a';
 export const groupColor = (group: Group) => COLORS[group];
 
 const NEUTRAL = { top: '#6a6963', left: '#4a4945', right: '#353432' };
@@ -86,11 +87,11 @@ export function ogCard({ label, labelColor, title, description, art }: CardProps
       <div style={{ width: '100%', height: '100%', display: 'flex', background: '#181817', color: '#ededec', fontFamily: 'Body', padding: '64px 0 64px 72px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', width: 640, height: '100%' }}>
           <div style={{ display: 'flex', fontFamily: 'Heading', fontSize: 38, letterSpacing: -1 }}>
-            <span style={{ color: COLORS.structural }}>{'<'}</span>
+            <span style={{ color: BRAND }}>{'<'}</span>
             <span>Thuan</span>
-            <span style={{ color: COLORS.creational }}>/</span>
+            <span style={{ color: BRAND }}>/</span>
             <span>Dev</span>
-            <span style={{ color: COLORS.behavioral }}>{'>'}</span>
+            <span style={{ color: BRAND }}>{'>'}</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', marginTop: 'auto' }}>
             <div style={{ display: 'flex', fontSize: 28, color: labelColor }}>{label}</div>

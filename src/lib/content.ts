@@ -14,7 +14,7 @@ const cache = new Map<TopicId, Lesson[]>();
 /** Nội dung mà một người đọc nhìn thấy: bỏ sơ đồ, code và phần viết riêng của các ngôn ngữ khác. */
 export function inOneLanguage(markdown: string): string {
   return markdown
-    .replace(/^```(?:flow|sequence)\n[\s\S]*?^```$/gm, '')
+    .replace(/^```(?:flow|sequence|simulation)\n[\s\S]*?^```$/gm, '')
     .replace(/^```(\w+)\n[\s\S]*?^```$(?:\n+```text\n[\s\S]*?^```$)?/gm, (block: string, fence: string) => {
       const language = toLanguage(fence);
       return language && language !== DEFAULT_LANGUAGE ? '' : block;

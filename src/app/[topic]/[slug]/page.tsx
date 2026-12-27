@@ -66,7 +66,7 @@ export default async function LessonPage({ params }: Props) {
                 {TOPIC_CONFIGS[lesson.topic].title}
               </Link>
               <span aria-hidden> / </span>
-              <span className="font-semibold text-g-deep">{GROUPS[lesson.group].label}</span>
+              <span className="font-semibold text-accent">{GROUPS[lesson.group].label}</span>
               <span> · đọc {lesson.readingMinutes} phút</span>
             </p>
             <h1 className="mt-1.5 text-4xl font-bold tracking-[-0.02em] sm:text-5xl">{lesson.title}</h1>

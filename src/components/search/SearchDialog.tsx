@@ -20,7 +20,7 @@ function Snippet({ snippet, highlights }: SearchResult) {
   const parts: ReactNode[] = [];
   let at = 0;
   for (const [from, to] of highlights) {
-    parts.push(snippet.slice(at, from), <mark key={from} className="rounded-sm bg-g-soft font-semibold text-g-deep">{snippet.slice(from, to)}</mark>);
+    parts.push(snippet.slice(at, from), <mark key={from} className="rounded-sm bg-accent-soft font-semibold text-accent">{snippet.slice(from, to)}</mark>);
     at = to;
   }
   return <>{parts}{snippet.slice(at)}</>;
@@ -193,7 +193,7 @@ export function SearchDialog() {
                     className={`block rounded-lg px-3 py-2.5 ${isActive ? 'bg-sunken' : ''}`}
                   >
                     <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="font-semibold text-g-deep">{entry.title}</span>
+                      <span className="font-semibold text-accent">{entry.title}</span>
                       {entry.heading && <span className="text-sm text-ink">{entry.heading}</span>}
                     </span>
                     <span className="mt-0.5 line-clamp-2 text-sm text-muted">

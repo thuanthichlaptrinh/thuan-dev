@@ -55,7 +55,7 @@ export function PatternFinder({ lessons, problems, byline }: Props) {
         </p>
         {byline}
 
-        <label className="mt-5 flex h-14 items-center gap-3 rounded-lg border-2 border-ink bg-surface px-4 focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent">
+        <label className="mt-5 flex h-14 items-center gap-3 rounded-lg border-2 border-ink bg-surface px-4 focus-within:border-brand focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-accent">
           <Search aria-hidden className="size-5 shrink-0 text-muted" />
           <span className="sr-only">Vấn đề bạn đang gặp</span>
           <input
@@ -78,7 +78,7 @@ export function PatternFinder({ lessons, problems, byline }: Props) {
                 aria-pressed={active}
                 onClick={() => setQuery(active ? '' : word)}
                 className={`min-h-9 rounded-md border px-3 text-sm max-sm:min-h-11 ${
-                  active ? 'border-ink bg-ink text-bg' : 'border-line bg-surface text-muted hover:border-ink hover:text-ink'
+                  active ? 'border-brand-fill bg-brand-fill text-white' : 'border-line bg-surface text-muted hover:border-ink hover:text-ink'
                 }`}
               >
                 {word}
@@ -105,7 +105,7 @@ export function PatternFinder({ lessons, problems, byline }: Props) {
                   <span className="min-w-0 flex-1 text-[15px]">
                     <InlineCode text={text} />
                   </span>
-                  <span className="flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-g-deep group-hover:underline max-sm:max-w-[38%]">
+                  <span className="flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-accent group-hover:underline max-sm:max-w-[38%]">
                     {lesson.title}
                     <ArrowRight aria-hidden className="size-4 shrink-0" />
                   </span>

@@ -42,7 +42,7 @@ export function LessonNav({ topic, lessons, onNavigate }: Props) {
                 onNavigate={() => setClicked(href)}
                 aria-current={active ? 'page' : undefined}
                 className={`flex min-h-9 items-center rounded-md px-3 py-1.5 font-medium max-lg:min-h-11 ${
-                  active ? 'bg-sunken' : 'hover:bg-sunken'
+                  active ? 'bg-accent-soft font-semibold text-accent' : 'hover:bg-sunken'
                 }`}
               >
                 {label}
@@ -67,7 +67,7 @@ export function LessonNav({ topic, lessons, onNavigate }: Props) {
                       onNavigate={() => setClicked(lesson.href)}
                       aria-current={active ? 'page' : undefined}
                       className={`flex min-h-9 items-center gap-2.5 rounded-md px-3 py-1.5 leading-snug max-lg:min-h-11 ${
-                        active ? 'bg-g-soft font-semibold text-g-deep' : 'text-muted hover:bg-sunken hover:text-ink'
+                        active ? 'bg-accent-soft font-semibold text-accent' : 'text-muted hover:bg-sunken hover:text-ink'
                       }`}
                     >
                       <span aria-hidden className="size-2 shrink-0 rotate-45 bg-g" />

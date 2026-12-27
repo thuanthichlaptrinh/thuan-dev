@@ -20,7 +20,7 @@ export function TopicOutline({ topic, className = '' }: { topic: TopicId; classN
           </div>
           <Link
             href={lessonHref(topic, outline.start.slug)}
-            className="inline-flex min-h-11 items-center rounded-md bg-ink px-5 font-semibold text-bg hover:opacity-85"
+            className="inline-flex min-h-11 items-center rounded-md bg-brand-fill px-5 font-semibold text-white hover:bg-brand"
           >
             {outline.start.label}
           </Link>

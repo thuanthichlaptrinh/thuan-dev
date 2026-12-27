@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="mt-3 text-lg text-muted">Đường dẫn có thể đã đổi hoặc gõ sai.</p>
       <Link
         href="/"
-        className="mt-6 inline-flex min-h-11 items-center rounded-md bg-ink px-5 font-semibold text-bg hover:opacity-85"
+        className="mt-6 inline-flex min-h-11 items-center rounded-md bg-brand-fill px-5 font-semibold text-white hover:bg-brand"
       >
         Về trang chủ
       </Link>

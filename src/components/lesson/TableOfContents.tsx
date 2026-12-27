@@ -34,16 +34,19 @@ export function TableOfContents({ headings, variant }: { headings: Heading[]; va
   if (headings.length < 2) return null;
 
   const list = (
-    <ul className="space-y-0.5 text-[15px]">
+    <ul className={`text-[15px] ${variant === 'rail' ? 'border-l border-line' : 'space-y-0.5'}`}>
       {headings.map((heading) => {
         const current = variant === 'rail' && active === heading.id;
         return (
-          <li key={heading.id} className={heading.depth === 3 ? 'pl-4' : ''}>
+          <li
+            key={heading.id}
+            className={`${heading.depth === 3 ? 'pl-4' : ''} ${variant === 'rail' ? `-ml-px border-l-2 ${current ? 'border-brand' : 'border-transparent'}` : ''}`}
+          >
             <a
               href={`#${heading.id}`}
               aria-current={current ? 'location' : undefined}
-              className={`block py-1 leading-snug max-xl:py-2.5 ${
-                current ? 'font-semibold text-g-deep' : 'text-muted hover:text-ink'
+              className={`block py-1 leading-snug max-xl:py-2.5 ${variant === 'rail' ? 'pl-3.5' : ''} ${
+                current ? 'font-semibold text-accent' : 'text-muted hover:text-ink'
               }`}
             >
               {heading.text}

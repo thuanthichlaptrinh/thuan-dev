@@ -53,7 +53,7 @@ function WebAndApp() {
   );
 }
 
-function Cylinder({ x, y, r, h }: { x: number; y: number; r: number; h: number }) {
+export function Cylinder({ x, y, r, h }: { x: number; y: number; r: number; h: number }) {
   const [cx, bottom] = project([x, y, 0]);
   const [, top] = project([x, y, h]);
   // Hình tròn trên mặt đất chiếu thành elip tỉ lệ √3 : 1
