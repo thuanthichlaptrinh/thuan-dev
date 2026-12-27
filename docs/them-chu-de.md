@@ -21,7 +21,7 @@ Chủ đề không có `href` nằm ở phần "Sắp mở" của menu.
 5. **Mô hình khối** cho từng bài: tạo file như `src/components/home/city/system-models.ts`, rồi thêm vào `MODELS` trong `models.ts`. Bài chưa có mô hình dùng mẫu chung.
 6. **Ảnh chia sẻ:** thêm chín bài tiêu biểu vào `FEATURED` ở `src/lib/og.tsx`.
 7. **Header:** thêm danh sách bài vào `MobileNav` trong `src/components/layout/SiteHeader.tsx`.
-8. **Mở chủ đề:** thêm `href` và `summary` trong `src/lib/topics.ts`.
+8. **Mở chủ đề:** thêm `href`, `summary` và `art` trong `src/lib/topics.ts`. `summary` nên dưới 30 ký tự để nằm gọn một dòng. `art` là ba bài lấy mô hình khối làm hình cho thẻ chủ đề, nền thẻ theo màu nhóm của bài đầu tiên.
 
 `pnpm typecheck` báo lỗi nếu quên các bước 3, 5, 6 và 7.
 

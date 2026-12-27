@@ -14,11 +14,15 @@ Mọi màu khai báo ở `src/app/globals.css`: bản sáng trong `:root`, bản
 | `text-muted` | Chữ phụ | `#62615c` | `#b3b1ac` |
 | `border-line` | Đường viền | `#e3e3e0` | `#2e2e2c` |
 | `text-accent` | Màu chủ đạo cho chữ: link, mục đang đọc | `#c8381e` | `#f4664b` |
-| `bg-accent-soft` | Nền của mục đang đọc | `#fbe6e1` | `#34201b` |
+| `bg-accent-soft` | Nền của chữ khớp khi tìm kiếm | `#fbe6e1` | `#34201b` |
 | `border-brand` | Màu chủ đạo cho vạch, viền, tên trang | `#e1462a` | `#e1462a` |
 | `bg-brand-fill` | Nền nút chính, chữ trắng | `#d03c21` | `#d03c21` |
 
-Khối code dùng biến `--code-bg`.
+### Màu code
+
+Khối code dùng theme VS Code **Karito Dracula Author**, file ở `src/assets/themes/karito-dracula-author.json`. Extension có bản mới thì chép đè file theme vào đó rồi build lại.
+
+Theme chỉ có bản tối nên khối code giữ nền tối ở cả hai giao diện. Màu của khung, nút và danh sách ngôn ngữ nằm ở `.code-block` trong `src/styles/prose.css`.
 
 Màu chủ đạo có ba sắc độ vì `#e1462a` chưa đủ tương phản để làm chữ nhỏ.
 
@@ -42,13 +46,16 @@ Chỉ dùng cho hình, sơ đồ và các dấu phân loại, không dùng cho n
 
 ## Font
 
-Khai báo ở `src/app/layout.tsx`. Cả ba đều có bộ chữ tiếng Việt; đổi font khác thì kiểm tra điều này trước.
+Khai báo ở `src/app/layout.tsx`. Các font tải từ đây đều có bộ chữ tiếng Việt; đổi font khác thì kiểm tra điều này trước.
 
 | Font | Dùng cho |
 |---|---|
 | Bricolage Grotesque | Tiêu đề và tên trang (`font-display`) |
 | Be Vietnam Pro | Nội dung |
-| JetBrains Mono | Code (`font-mono`) |
+| SF Mono | Code (`font-mono`), nếu máy người xem có sẵn |
+| JetBrains Mono | Code trên các máy còn lại, và chữ trong sơ đồ |
+
+Apple không cho phát hành SF Mono trên web, nên trang chỉ gọi tên font (`--code-font` trong `globals.css`). Đừng thêm file SF Mono vào repo.
 
 Code đã tắt tính năng nối ký tự của font, để người học thấy đúng `==` và `->` cần gõ.
 
@@ -59,6 +66,14 @@ Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `global
 - `src/styles/prose.css`: nội dung bài viết, vì HTML sinh ra từ Markdown.
 - `src/styles/diagram.css`: sơ đồ class.
 - `src/styles/city.css`: mô hình khối ở trang chủ.
+
+## Danh sách bài bên trái
+
+Code ở `src/components/layout/LessonNav.tsx`, dùng chung cho máy tính và menu điện thoại. Mỗi giai đoạn đóng mở được.
+
+- Giai đoạn chứa bài đang đọc tự mở.
+- Chuyển bài chỉ mở thêm, không tự đóng giai đoạn khác, để danh sách không xê dịch dưới con trỏ.
+- Giai đoạn đang đóng vẫn có link trong HTML, Google vẫn đọc được.
 
 ## Chuyển động trong sơ đồ
 
