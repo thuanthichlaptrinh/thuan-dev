@@ -90,6 +90,12 @@ fan.bottom --> feed.right: thêm mã bài
 caption: Lúc đăng, worker đặt mã bài vào bảng tin của từng người theo dõi. Lúc đọc chỉ cần lấy một danh sách có sẵn.
 ```
 
+Bấm qua từng bước để xem một bài viết đi tới bảng tin của follower theo từng cách:
+
+```simulation
+news-feed
+```
+
 ## Dựng bảng tin lúc đọc hay lúc ghi
 
 **Lúc đọc (fan-out on read, hay pull).** Không chuẩn bị gì trước. Ai mở bảng tin thì đi gom bài của những người họ theo dõi:

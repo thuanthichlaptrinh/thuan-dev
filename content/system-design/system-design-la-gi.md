@@ -66,6 +66,12 @@ caption: Vẫn là ứng dụng và database ở giữa, các ô còn lại đư
 
 Thứ tự này không cố định. Hệ thống của bạn nghẽn ở đâu thì gỡ ở đó, và muốn biết nghẽn ở đâu thì phải [đo](/system-design/do-luong).
 
+Bấm qua từng bước để xem mỗi khối được thêm vào vì lý do gì, và phải trả giá ra sao:
+
+```simulation
+system-design-la-gi
+```
+
 ## Các từ sẽ gặp liên tục
 
 | Từ | Nghĩa | Ví dụ |

@@ -30,6 +30,12 @@ Có hai hướng.
 
 Scale dọc không phải cách làm tạm bợ. Nó nhanh, không thêm lỗi mới, và thường là bước đúng đầu tiên. Database cũng hay đi theo hướng này trước, vì chia dữ liệu ra nhiều máy khó hơn nhiều so với chia ứng dụng.
 
+Bấm qua từng bước để xem mỗi cách mở rộng giải quyết được gì và vướng ở đâu tiếp theo:
+
+```simulation
+mo-rong-he-thong
+```
+
 ## Stateless: điều kiện để scale ngang
 
 Chạy hai instance thì hai request liên tiếp của một người có thể rơi vào hai máy khác nhau. Nếu máy 1 giữ phiên đăng nhập trong RAM, máy 2 sẽ không biết người đó là ai.

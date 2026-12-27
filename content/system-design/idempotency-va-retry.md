@@ -33,6 +33,12 @@ Cho phép gửi lại bao nhiêu lần cũng được, miễn là kết quả gi
 
 Một số thao tác vốn đã như vậy: "đặt trạng thái đơn 55 thành đã hủy" chạy hai lần vẫn là đã hủy. "Tạo một đơn mới" hay "trừ 500.000 đồng" thì không. Với những thao tác này, ta gắn cho mỗi **ý định** của người dùng một mã riêng để nhận ra lần gửi lại.
 
+Bấm từng bước để theo một đơn đặt vé bị gửi lại, từ lúc tạo ra hai đơn tới lúc gửi bao nhiêu lần cũng chỉ có một:
+
+```simulation
+idempotency-va-retry
+```
+
 ## Idempotency key
 
 Client tự sinh một mã ngẫu nhiên khi người dùng bấm nút, và dùng lại đúng mã đó cho mọi lần gửi lại:

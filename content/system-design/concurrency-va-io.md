@@ -25,6 +25,12 @@ Hai từ hay bị lẫn:
 
 Lỗi ở trên chỉ cần concurrency là đủ xảy ra.
 
+Bấm qua từng bước để xem lỗi xảy ra lúc nào, và vì sao sửa trong code vẫn chưa đủ:
+
+```simulation
+concurrency-va-io
+```
+
 ## Race condition
 
 Race condition là khi kết quả phụ thuộc vào thứ tự chạy ngẫu nhiên. Mẫu hay gặp nhất là **đọc, kiểm tra, rồi ghi**:

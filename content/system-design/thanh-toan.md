@@ -108,6 +108,12 @@ job -> psp: hỏi lại
 caption: Kết quả tới từ hai đường: cổng thanh toán báo về, và việc đối soát tự đi hỏi lại. Hỏng một đường vẫn còn đường kia.
 ```
 
+Bấm qua từng bước để xem mỗi chỗ có thể hỏng và chốt chặn tương ứng:
+
+```simulation
+thanh-toan
+```
+
 ## Luồng trả tiền
 
 ```sequence

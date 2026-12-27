@@ -35,6 +35,12 @@ Coi mọi lời gọi qua mạng là có thể hỏng, và quyết định trư�
 2. Khi nào thì thôi không gọi nữa: **circuit breaker**.
 3. Không gọi được thì trả lời người dùng thế nào: **fallback**.
 
+Bấm từng bước để xem một dịch vụ chậm kéo sập ứng dụng ra sao, rồi từng lớp bảo vệ giải quyết phần nào:
+
+```simulation
+timeout-va-circuit-breaker
+```
+
 ## Timeout
 
 Với timeout 1 giây, trường hợp trên cần tối đa 100 × 1 = 100 thread. Ứng dụng vẫn còn một nửa số thread cho việc khác.

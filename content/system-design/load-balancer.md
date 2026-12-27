@@ -32,6 +32,12 @@ caption: Người dùng chỉ biết load balancer. Instance hỏng bị bỏ qu
 
 Nhờ đó bạn thêm, bớt, thay instance lúc nào cũng được mà địa chỉ bên ngoài không đổi.
 
+Bấm qua từng bước để xem load balancer chia request thế nào, và làm gì khi một máy chết:
+
+```simulation
+load-balancer
+```
+
 ## Chọn instance nào
 
 | Thuật toán | Cách chọn | Hợp khi |

@@ -23,6 +23,12 @@ Nói cách khác:
 - Với SQL, bạn thiết kế theo **dữ liệu là gì**, rồi viết truy vấn sau.
 - Với phần lớn NoSQL, bạn phải biết trước **sẽ hỏi câu gì**, rồi sắp dữ liệu sẵn cho câu đó.
 
+Bấm qua từng bước để xem khi nào nên thêm một kho, và mỗi kho thêm vào phải trả giá gì:
+
+```simulation
+sql-va-nosql
+```
+
 ## Bốn loại NoSQL hay gặp
 
 | Loại | Dữ liệu trông thế nào | Giỏi việc gì | Ví dụ |

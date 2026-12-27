@@ -39,6 +39,12 @@ Câu hay được nhắc là "chọn hai trong ba", và câu đó gây hiểu nh
 
 > Khi mạng bị chia cắt, bạn phải chọn giữa consistency và availability. Khi mạng bình thường, CAP không bắt bạn bỏ thứ gì.
 
+Bấm qua từng bước để xem mỗi lựa chọn dẫn tới đâu khi cáp đứt:
+
+```simulation
+cap-va-consistency
+```
+
 ## Hai cách thất bại
 
 | | Chọn consistency (CP) | Chọn availability (AP) |

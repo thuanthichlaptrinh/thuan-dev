@@ -20,6 +20,12 @@ Khóa trong ngôn ngữ lập trình, như `synchronized` hay `Lock`, chỉ có 
 
 Khóa phải **tự hết hạn**. Nếu không, máy đang giữ khóa mà chết thì không ai mở được nữa.
 
+Bấm qua từng bước để xem khóa giúp được gì, và nó hỏng ở đâu:
+
+```simulation
+distributed-lock
+```
+
 ## Khóa với Redis
 
 ```bash

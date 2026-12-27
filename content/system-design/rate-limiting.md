@@ -32,6 +32,12 @@ Content-Type: application/problem+json
 
 Mã `429` nói rõ lỗi do gửi quá nhanh. `Retry-After` cho phía gọi biết chờ bao lâu, nếu không họ sẽ thử lại ngay và làm tình hình tệ hơn.
 
+Bấm từng bước để xem một con bot bị chặn thế nào, và vì sao thêm máy lại làm giới hạn lỏng ra:
+
+```simulation
+rate-limiting
+```
+
 ## Đếm theo cách nào
 
 ### Cửa sổ cố định

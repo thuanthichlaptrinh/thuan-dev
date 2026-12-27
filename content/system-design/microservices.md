@@ -39,6 +39,12 @@ caption: Mỗi dịch vụ giữ dữ liệu của mình. Dịch vụ khác mu�
 
 Điểm mấu chốt là database riêng. Hai dịch vụ chung một bảng thì đổi một cột vẫn phải phối hợp phát hành cùng lúc. Lúc đó bạn có đủ cái khó của hệ phân tán mà không có sự độc lập.
 
+Bấm qua từng bước để xem mỗi lần tách đổi được gì và phải trả giá gì:
+
+```simulation
+microservices
+```
+
 ## Cái giá phải trả
 
 Một lời gọi hàm trong cùng chương trình gần như tức thì và không bao giờ mất. Đổi nó thành lời gọi qua mạng là chuyện khác:

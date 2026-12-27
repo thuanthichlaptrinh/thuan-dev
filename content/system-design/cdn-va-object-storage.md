@@ -41,6 +41,12 @@ caption: File đi đường riêng qua CDN, ứng dụng chỉ xử lý API.
 
 Database chỉ lưu tên file, ví dụ `posters/42/a1b2c3.webp`. Đừng cất cả file vào database: bản sao lưu phình to, và mỗi lần đọc ảnh lại chiếm một kết nối.
 
+Bấm qua từng bước để xem đường đi của tấm poster thay đổi ra sao:
+
+```simulation
+cdn-va-object-storage
+```
+
 ## Object storage khác ổ đĩa ở đâu
 
 - Mỗi file là một **object** có khóa (key), đọc ghi qua HTTP. Dấu `/` trong key chỉ là ký tự, không có thư mục thật.

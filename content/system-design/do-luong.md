@@ -34,6 +34,12 @@ pool.bottom --> metric.right
 caption: Ứng dụng còn rảnh mà database đã kín, nên thêm instance ứng dụng không giúp gì.
 ```
 
+Bấm từng bước để đi từ đoán mò tới tìm đúng nút thắt:
+
+```simulation
+do-luong
+```
+
 ## Đo cái gì
 
 Với mỗi API, ba con số cho biết người dùng đang thấy gì:

@@ -42,6 +42,12 @@ mq --> mail
 caption: Ứng dụng chỉ ghi database. Relay lo việc đưa message ra ngoài, và thử lại tới khi được.
 ```
 
+Theo dõi một đơn qua từng bước, từ lúc ứng dụng chết giữa chừng tới khi mọi thứ được bù trừ:
+
+```simulation
+outbox-va-saga
+```
+
 ## Outbox
 
 ```sql

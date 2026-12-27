@@ -18,6 +18,12 @@ Nó nằm ở mạng: tìm địa chỉ, mở kết nối, thỏa thuận mã h�
 
 Mỗi lần gửi đi và chờ trả lời qua mạng gọi là một **vòng đi về** (round trip, viết tắt RTT). Thời gian này phụ thuộc chủ yếu vào khoảng cách, máy mạnh hơn cũng không rút ngắn được. Muốn nhanh thì phải **bớt số vòng**, hoặc đưa máy chủ lại gần người dùng.
 
+Bấm qua từng bước để đếm số vòng đi về trước khi người dùng thấy được dữ liệu:
+
+```simulation
+mang-va-http
+```
+
 ## Khi mở https://ve.example/api/events
 
 ```sequence

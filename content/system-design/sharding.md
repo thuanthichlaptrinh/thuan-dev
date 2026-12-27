@@ -36,6 +36,12 @@ Replication và sharding giải quyết hai việc khác nhau và thường dùn
 | Mỗi máy giữ | Toàn bộ dữ liệu | Một phần dữ liệu |
 | Giúp cho | Lượt đọc, sống sót khi hỏng máy | Lượt ghi, dung lượng |
 
+Bấm qua từng bước để xem chia shard giúp gì, và chuyện gì xảy ra khi thêm máy:
+
+```simulation
+sharding
+```
+
 ## Chọn shard key
 
 Đây là quyết định quan trọng nhất và rất khó đổi về sau. Một key tốt thỏa ba điều:

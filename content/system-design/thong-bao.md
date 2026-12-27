@@ -107,6 +107,12 @@ w -> out
 caption: Hai hàng đợi riêng để một chiến dịch 2 triệu tin không chặn đường của mã đăng nhập.
 ```
 
+Bấm qua từng bước để xem vì sao cần tới hàng đợi, rồi vì sao một hàng đợi lại chưa đủ:
+
+```simulation
+thong-bao
+```
+
 Mỗi kênh có hàng đợi và worker riêng. Nhà cung cấp SMS chết thì chỉ SMS bị dồn lại, email và push vẫn chạy. Vì sao hàng đợi giúp được ở đây: [Message queue](/system-design/message-queue).
 
 ## Vì sao tách hàng gấp và hàng thường

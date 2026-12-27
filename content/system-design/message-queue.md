@@ -35,6 +35,12 @@ caption: Khách chỉ chờ bước ghi đơn. Dịch vụ email chậm hay hỏ
 
 Bên gửi gọi là **producer**. Phần mềm giữ message gọi là **broker**, ví dụ RabbitMQ hoặc Kafka.
 
+Bấm từng bước để xem hàng đợi cứu được gì, và nó sinh ra chuyện mới nào phải lo:
+
+```simulation
+message-queue
+```
+
 ## San phẳng tải
 
 Hàng đợi còn làm một việc khác: hấp thụ những lúc tải dồn dập.

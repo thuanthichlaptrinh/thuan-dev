@@ -27,6 +27,12 @@ Code bên trong sửa lúc nào cũng được. API thì khác: người khác �
 
 Coi API là một **hợp đồng**. Phía gọi phải đoán được cách dùng, hiểu được lỗi, và không bị hỏng khi bạn thêm tính năng. REST giúp phần đoán được, vì nó dùng lại những quy ước của HTTP mà ai cũng biết.
 
+Bấm qua từng bước để xem một API dễ vỡ được sửa dần ra sao:
+
+```simulation
+thiet-ke-api
+```
+
 ## Đường dẫn là danh từ, method là động từ
 
 Hệ thống gồm các **tài nguyên**: sự kiện, ghế, đơn. Thao tác thể hiện bằng method.

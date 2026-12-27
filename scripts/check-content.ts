@@ -10,9 +10,12 @@ import GithubSlugger from 'github-slugger';
 import matter from 'gray-matter';
 import { layoutFlow } from '../src/components/diagram/flow.ts';
 import { layoutSequence } from '../src/components/diagram/sequence.ts';
+import { checkSimulation } from '../src/components/simulation/geometry.ts';
+import type { Simulation } from '../src/components/simulation/types.ts';
 import { LANGUAGE_IDS, toLanguage } from '../src/lib/languages.ts';
 
 const CONTENT = path.join(import.meta.dirname, '../content');
+const SIMULATIONS = path.join(import.meta.dirname, '../src/components/simulation/data');
 const REQUIRED = ['title', 'description', 'hint', 'group', 'order', 'stage'];
 
 function anchorsOf(file: string): Set<string> {
@@ -21,7 +24,7 @@ function anchorsOf(file: string): Set<string> {
   return new Set([...text.matchAll(/^#{2,6} (.+)$/gm)].map(([, heading = '']) => slugger.slug(heading.replace(/[`*]/g, ''))));
 }
 
-function check(lesson: string): string[] {
+async function check(lesson: string): Promise<string[]> {
   const problems: string[] = [];
   const { data, content } = matter(readFileSync(path.join(CONTENT, `${lesson}.md`), 'utf8'));
   for (const field of REQUIRED) if (data[field] === undefined) problems.push(`thiếu ${field} ở đầu file`);
@@ -34,6 +37,17 @@ function check(lesson: string): string[] {
     } catch (error) {
       problems.push((error as Error).message);
     }
+  }
+
+  for (const [, source = ''] of content.matchAll(/^```simulation\n([\s\S]*?)^```$/gm)) {
+    const name = source.trim();
+    const file = path.join(SIMULATIONS, `${name}.ts`);
+    if (!existsSync(file)) {
+      problems.push(`không có mô phỏng "${name}"`);
+      continue;
+    }
+    const { default: simulation } = (await import(file)) as { default: Simulation };
+    problems.push(...checkSimulation(simulation).map((problem) => `mô phỏng ${name}: ${problem}`));
   }
 
   // Các khối code đứng liền nhau phải đủ ngôn ngữ
@@ -64,7 +78,7 @@ const requested = process.argv.slice(2);
 const lessons = requested.length > 0 ? requested : readdirSync(CONTENT).flatMap((topic) => readdirSync(path.join(CONTENT, topic)).map((file) => `${topic}/${path.basename(file, '.md')}`));
 let total = 0;
 for (const lesson of lessons) {
-  for (const problem of check(lesson)) {
+  for (const problem of await check(lesson)) {
     total += 1;
     console.error(`✗ ${lesson}: ${problem}`);
   }

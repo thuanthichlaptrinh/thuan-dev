@@ -31,6 +31,12 @@ caption: Phần lớn lượt đọc dừng ở cache, database chỉ nhận nh�
 
 Tỉ lệ lượt đọc được cache trả lời gọi là **hit rate**. Hit rate 95% nghĩa là database chỉ còn nhận 5% lượt đọc. Tăng từ 95% lên 98% nghe ít, nhưng tải xuống database giảm hơn một nửa.
 
+Bấm qua từng bước để xem cache đổi tình hình ra sao, và nó gây ra vấn đề mới gì:
+
+```simulation
+cache
+```
+
 ## Cache-aside
 
 Đây là cách dùng phổ biến nhất: ứng dụng tự quản lý cache.

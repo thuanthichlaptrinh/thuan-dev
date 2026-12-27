@@ -129,6 +129,12 @@ queue --> mail
 caption: Mọi thứ xung quanh chỉ để giảm tải. Quyết định ghế thuộc về ai luôn nằm ở một chỗ duy nhất là PostgreSQL.
 ```
 
+Bấm qua từng bước để xem hệ thống lớn dần ra sao trong lúc mở bán:
+
+```simulation
+dat-ve
+```
+
 ## Giữ ghế mà không bán trùng
 
 Cách viết đầu tiên thường là: đọc ghế, thấy còn trống thì cập nhật. Hai request có thể cùng đọc thấy trống trước khi bên nào kịp ghi, và cả hai đều bán. Đặt hai lệnh đó trong một transaction cũng không cứu được, lý do ở [Transaction và lock](/system-design/transaction-va-lock).

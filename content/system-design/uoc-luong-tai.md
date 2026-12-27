@@ -31,6 +31,12 @@ caption: Cùng một số người dùng, mỗi thành phần chịu một loạ
 
 Ghi rõ mọi giả định. Khi có số thật, bạn chỉ cần thay giả định và tính lại.
 
+Bấm qua từng bước để xem cùng một số người dùng biến thành tải của từng khối thế nào. Cách tính chi tiết nằm ở các phần sau:
+
+```simulation
+uoc-luong-tai
+```
+
 ## Vài con số nên thuộc
 
 | Con số | Giá trị | Dùng để |

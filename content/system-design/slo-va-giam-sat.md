@@ -26,6 +26,12 @@ Bắt đầu từ người dùng: họ cần gì, đo điều đó bằng con s�
 
 SLO nên chặt hơn SLA, để bạn biết mình có vấn đề trước khi phải đền.
 
+Cùng một hệ thống, bấm qua từng bước để xem đo khác đi thì ai được gọi dậy và khi nào:
+
+```simulation
+slo-va-giam-sat
+```
+
 ## Chọn SLI
 
 SLI dễ dùng nhất có dạng tỉ lệ: **số lần tốt chia cho tổng số lần**.

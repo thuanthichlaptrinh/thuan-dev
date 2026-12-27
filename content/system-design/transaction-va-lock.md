@@ -32,6 +32,12 @@ Transaction bảo đảm **các thao tác của bạn cùng thành công hoặc 
 
 Lỗi nằm ở khoảng trống giữa "đọc" và "ghi". Mọi cách sửa đều nhằm đóng khoảng trống đó: hoặc giữ chỗ trước khi đọc, hoặc kiểm tra lại đúng lúc ghi.
 
+Bấm qua từng bước để so sánh các cách sửa trên cùng hai khách hàng đó:
+
+```simulation
+transaction-va-lock
+```
+
 ## Transaction cho bạn điều gì
 
 ```sql

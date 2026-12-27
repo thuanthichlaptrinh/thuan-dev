@@ -122,6 +122,12 @@ count --> db
 caption: Đường chuyển hướng chỉ có một lần đọc. Đếm lượt bấm đi đường riêng nên chậm hay lỗi cũng không ảnh hưởng người dùng.
 ```
 
+Bấm qua từng bước để xem vì sao cần tới từng thành phần này:
+
+```simulation
+url-shortener
+```
+
 ## Sinh mã không trùng
 
 | Cách | Được | Mất |

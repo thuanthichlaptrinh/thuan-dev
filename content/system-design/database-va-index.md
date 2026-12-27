@@ -29,6 +29,12 @@ Có hai việc, làm theo thứ tự:
 
 Làm ngược lại thì bạn sẽ tối ưu cho một cấu trúc sớm muộn cũng phải sửa.
 
+Phần index dễ hiểu nhất khi nhìn database phải đọc bao nhiêu. Bấm qua từng bước:
+
+```simulation
+database-va-index
+```
+
 ## Mỗi sự thật lưu một chỗ
 
 Hệ thống đặt vé cần bốn bảng chính:

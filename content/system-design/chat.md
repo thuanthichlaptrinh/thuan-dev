@@ -112,6 +112,12 @@ chat --> push
 caption: An và Bình nối vào hai máy khác nhau. Redis chuyển tin giữa các máy, còn PostgreSQL giữ bản chính.
 ```
 
+Bấm qua từng bước để theo một tin nhắn đi từ An tới Bình, kể cả khi có thứ bị hỏng:
+
+```simulation
+chat
+```
+
 Máy kết nối chỉ giữ WebSocket và chuyển tin, không chứa quy tắc nghiệp vụ. Nhờ vậy phần nghiệp vụ được cập nhật thường xuyên mà không làm 500.000 người rớt mạng.
 
 ## Gửi một tin

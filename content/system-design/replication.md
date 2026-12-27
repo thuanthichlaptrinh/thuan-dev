@@ -37,6 +37,12 @@ caption: Ghi đi vào một nơi duy nhất, rồi được chép sang các bả
 
 Chỉ một nơi nhận ghi nên không có chuyện hai máy cùng sửa một ghế theo hai cách khác nhau.
 
+Bấm qua từng bước để xem replica giải quyết được gì và gây ra chuyện gì mới:
+
+```simulation
+replication
+```
+
 ## Chép bằng cách nào
 
 Mọi database quan hệ phổ biến đều ghi nhật ký thay đổi trước khi sửa dữ liệu thật. PostgreSQL gọi nhật ký này là **WAL**. Replica nhận dòng nhật ký đó và làm lại đúng những thay đổi ấy, theo đúng thứ tự.

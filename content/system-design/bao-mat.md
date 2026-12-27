@@ -25,6 +25,12 @@ Mỗi request phải qua hai câu hỏi, theo đúng thứ tự:
 
 Nguyên tắc chung: **không tin bất cứ thứ gì gửi từ phía người dùng**. Ẩn nút "Hủy" trên giao diện không ngăn được ai gửi thẳng request bằng `curl`.
 
+Bấm qua từng bước để xem máy chủ quên hỏi điều gì, và mỗi cách bảo vệ có giá thế nào:
+
+```simulation
+bao-mat
+```
+
 ## Kiểm tra quyền trên từng dữ liệu
 
 Vai trò (`USER`, `ADMIN`) là chưa đủ. An và Bình cùng vai trò, nhưng An không được đụng vào đơn của Bình.
