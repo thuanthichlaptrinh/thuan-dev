@@ -120,6 +120,38 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
     lastInSequence: 90,
     problems: { slug: 'loi-hay-gap', heading: 'Tìm bài theo lỗi' },
   },
+  'co-so-du-lieu': {
+    id: 'co-so-du-lieu',
+    title: 'Cơ sở dữ liệu',
+    catalog: {
+      heading: 'Học cơ sở dữ liệu từ số 0: SQL, thiết kế, tối ưu',
+      description: 'Lộ trình cơ sở dữ liệu bằng tiếng Việt với PostgreSQL: SQL, chuẩn hóa, index, transaction, sao lưu và NoSQL. Mọi câu SQL đều có kết quả chạy thật.',
+      intro: 'Từ câu SELECT đầu tiên tới index, transaction và NoSQL. Ví dụ dùng PostgreSQL và một cửa hàng mẫu.',
+      guides: [
+        { slug: 'loi-hay-gap', label: 'Tra lỗi hay gặp' },
+        { slug: 'on-tap', label: 'Tự kiểm tra kiến thức' },
+      ],
+    },
+    outline: {
+      heading: 'Học cơ sở dữ liệu từ số 0',
+      text: 'Bảy giai đoạn với PostgreSQL. Mỗi giai đoạn có một mốc để biết mình đã đạt chưa.',
+      start: { slug: 'co-so-du-lieu-la-gi', label: 'Bắt đầu với Cơ sở dữ liệu là gì' },
+    },
+    allLabel: 'Tất cả bài',
+    stages: [
+      { title: 'Nền tảng và SQL cơ bản', note: 'Truy vấn được dữ liệu.' },
+      { title: 'Thiết kế CSDL', note: 'Biến nghiệp vụ thành bảng.' },
+      { title: 'SQL nâng cao', note: 'Phân tích, báo cáo.' },
+      { title: 'Index và tối ưu', note: 'Hiểu vì sao truy vấn chậm.' },
+      { title: 'Transaction và đồng thời', note: 'Dữ liệu đúng khi nhiều người dùng.' },
+      { title: 'Vận hành và bảo mật', note: 'Chạy được trong thực tế.' },
+      { title: 'NoSQL và phân tán', note: 'Mở rộng, chọn đúng công cụ.' },
+      { title: 'Tổng hợp', note: 'Tra lỗi và ôn tập.' },
+    ],
+    groups: ['query', 'modeling', 'performance', 'concurrency', 'administration', 'nosql'],
+    lastInSequence: 43,
+    problems: { slug: 'loi-hay-gap', heading: 'Tìm bài theo lỗi' },
+  },
 };
 
 export const TOPIC_IDS = Object.keys(TOPIC_CONFIGS) as TopicId[];

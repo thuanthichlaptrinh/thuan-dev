@@ -1,6 +1,7 @@
 import type { TopicId } from '@/lib/types';
 import { type Box, sortBoxes } from './iso';
 import { BACKEND_SPECS } from './backend-models';
+import { DATABASE_SPECS } from './database-models';
 import { SYSTEM_SPECS } from './system-models';
 
 export type Spec = [x: number, y: number, z: number, w: number, d: number, h: number, accent?: 1];
@@ -93,6 +94,7 @@ const MODELS: Record<TopicId, Record<string, Box[]>> = {
   'design-pattern': build(PATTERN_SPECS),
   'system-design': build(SYSTEM_SPECS),
   backend: build(BACKEND_SPECS),
+  'co-so-du-lieu': build(DATABASE_SPECS),
 };
 
 /** Mô hình của một bài. Bài chưa có mô hình riêng dùng chung một mẫu. */

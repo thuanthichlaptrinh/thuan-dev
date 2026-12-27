@@ -10,6 +10,7 @@ export function SiteFooter() {
           <Link href="/design-pattern" className="py-2 hover:text-ink">Design Pattern</Link>
           <Link href="/system-design" className="py-2 hover:text-ink">System Design</Link>
           <Link href="/backend" className="py-2 hover:text-ink">Backend</Link>
+          <Link href="/co-so-du-lieu" className="py-2 hover:text-ink">Cơ sở dữ liệu</Link>
           <Link href="/#chu-de" className="py-2 hover:text-ink">Các chủ đề</Link>
         </nav>
       </div>

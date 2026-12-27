@@ -27,6 +27,12 @@ const COLORS: Record<Group, string> = {
   case: '#9a7dd6',
   application: '#d99a30',
   operations: '#d2606f',
+  query: '#4d8bd8',
+  modeling: '#d99a30',
+  performance: '#46988a',
+  concurrency: '#d2606f',
+  administration: '#d99a30',
+  nosql: '#9a7dd6',
   guide: '#46988a',
 };
 export const BRAND = '#e1462a';
@@ -59,6 +65,7 @@ const FEATURED: Record<TopicId, string[]> = {
   'design-pattern': ['strategy', 'singleton', 'bridge', 'builder', 'composite', 'observer', 'memento', 'adapter', 'prototype'],
   'system-design': ['load-balancer', 'cache', 'message-queue', 'database-va-index', 'sharding', 'replication', 'slo-va-giam-sat', 'dat-ve', 'chat'],
   backend: ['server-khong-framework', 'thiet-ke-bang', 'to-chuc-code', 'cookie-va-cors', 'orm-va-n-cong-1', 'kiem-tra-dau-vao', 'dang-nhap-va-phan-quyen', 'test-voi-database-that', 'dua-len-may-chu'],
+  'co-so-du-lieu': ['co-so-du-lieu-la-gi', 'mo-hinh-erd', 'index-b-tree', 'join', 'lock-va-deadlock', 'window-function', 'replication', 'luu-tren-dia', 'nosql-la-gi'],
 };
 
 /** Tối đa chín mô hình xếp lưới, dùng cho trang không gắn với một bài cụ thể. */

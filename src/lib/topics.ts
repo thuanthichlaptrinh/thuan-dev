@@ -63,6 +63,16 @@ export const AREAS: Area[] = [
           { topic: 'backend', slug: 'to-chuc-code', group: 'application' },
         ],
       },
+      {
+        title: 'Cơ sở dữ liệu',
+        summary: 'SQL, index, transaction, NoSQL',
+        href: '/co-so-du-lieu',
+        art: [
+          { topic: 'co-so-du-lieu', slug: 'co-so-du-lieu-la-gi', group: 'query' },
+          { topic: 'co-so-du-lieu', slug: 'mo-hinh-quan-he', group: 'modeling' },
+          { topic: 'co-so-du-lieu', slug: 'index-b-tree', group: 'performance' },
+        ],
+      },
       { title: 'Web' },
       { title: 'App' },
       { title: 'Framework' },

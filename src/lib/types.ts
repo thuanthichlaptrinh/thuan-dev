@@ -1,7 +1,7 @@
 import type { Language } from './languages';
 
 /** Tên thư mục trong `content/`, cũng là phần đầu của đường dẫn. */
-export type TopicId = 'design-pattern' | 'system-design' | 'backend';
+export type TopicId = 'design-pattern' | 'system-design' | 'backend' | 'co-so-du-lieu';
 
 /** Nhóm bài, quyết định màu. `guide` là các trang hướng dẫn, tổng hợp, ôn tập, lộ trình. */
 export type Group =
@@ -15,6 +15,12 @@ export type Group =
   | 'case'
   | 'application'
   | 'operations'
+  | 'query'
+  | 'modeling'
+  | 'performance'
+  | 'concurrency'
+  | 'administration'
+  | 'nosql'
   | 'guide';
 
 export interface LessonMeta {

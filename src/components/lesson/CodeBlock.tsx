@@ -12,6 +12,9 @@ const LABELS: Record<string, string> = {
   json: 'JSON',
   nginx: 'Nginx',
   javascript: 'JavaScript',
+  js: 'mongosh',
+  cql: 'CQL',
+  cypher: 'Cypher',
 };
 
 export interface CodeVariant {
