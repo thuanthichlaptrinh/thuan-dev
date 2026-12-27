@@ -13,5 +13,7 @@ Cách cài đặt và chạy dự án nằm ở [README gốc](../README.md).
 
 ## Chưa làm
 
+- Viết thêm bài Backend. Các mục chưa có link trong `content/backend/lo-trinh.md` là chưa có bài.
+- Mở chủ đề Spring Boot, thuộc phần Framework. Đã viết sẵn bốn bài trong `content/spring-boot/`, chưa hiện trên web. Khi mở, làm theo [Thêm chủ đề](them-chu-de.md) và khai báo nhóm bài `spring`.
 - Khai báo trang với Google Search Console. Xem [Triển khai](trien-khai.md).
 - Đưa ba bài thực hành `p01`–`p03` từ repo `design-pattern` lên web. Cần thêm cách hiển thị code trước và sau.

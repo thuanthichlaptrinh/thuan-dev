@@ -2,7 +2,7 @@
 
 Tài liệu tiếng Việt cho dev: https://thuan-dev-note.vercel.app
 
-Hiện có chủ đề Design Pattern: 23 pattern của GoF với ví dụ Java, TypeScript, Python và PHP, và chủ đề System Design với sơ đồ, bài thiết kế thực tế.
+Hiện có chủ đề Design Pattern: 23 pattern của GoF với ví dụ Java, TypeScript, Python và PHP, chủ đề System Design với sơ đồ, bài thiết kế thực tế, và chủ đề Backend từ nền tảng, không phụ thuộc framework.
 
 **Công nghệ:** Next.js, TypeScript, Tailwind CSS. Bài viết là file Markdown, mọi trang được dựng tĩnh khi build.
 
