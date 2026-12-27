@@ -2,33 +2,25 @@
 
 import Link from 'next/link';
 import { type KeyboardEvent, useRef, useState } from 'react';
-import { AREAS, OPEN_TOPICS, type Topic, UPCOMING_AREAS } from '@/lib/topics';
+import { type Area, AREAS, OPEN_TECHS, OPEN_TOPICS, type Topic } from '@/lib/topics';
+import { MenuHeading, TechCard } from './TechCard';
 import { TopicCard } from './TopicCard';
 
 /** Rê chuột lướt ngang qua một nhóm thì chưa đổi, dừng lại mới đổi. */
 const HOVER_DELAY = 90;
 
-const TABS = [
-  { title: 'Đang có', summary: 'Mọi chủ đề đã có bài. Chưa biết bắt đầu từ đâu thì xem lộ trình.', topics: OPEN_TOPICS },
+const TABS: Area[] = [
+  { title: 'Đang có', summary: 'Mọi thứ đọc được ngay. Chưa biết bắt đầu từ đâu thì chọn một lộ trình.', techs: OPEN_TECHS, topics: OPEN_TOPICS },
   ...AREAS,
 ];
 
-const upcoming = UPCOMING_AREAS.flatMap((area) => area.topics.map(({ title }) => title.replaceAll(' ', '\u00a0'))).join(', ');
-
-export interface StageLink {
-  title: string;
-  href: string;
-}
-
 interface Props {
-  /** Các giai đoạn của nhóm chỉ có một chủ đề, khóa là tên nhóm. */
-  stages: Record<string, StageLink[]>;
   current?: Topic;
   onNavigate: () => void;
 }
 
-/** Bảng chủ đề ở header: cột trái chọn nhóm, cột phải là các chủ đề của nhóm. */
-export function TopicPanel({ stages, current, onNavigate }: Props) {
+/** Bảng chủ đề ở header: cột trái chọn nhóm, cột phải là các công nghệ và lộ trình của nhóm. */
+export function TopicPanel({ current, onNavigate }: Props) {
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -73,7 +65,7 @@ export function TopicPanel({ stages, current, onNavigate }: Props) {
 
         {/* Các nhóm nằm chồng lên nhau trong một ô, nên bảng cao bằng nhóm dài nhất và không nhảy khi đổi nhóm */}
         <div className="grid">
-          {TABS.map(({ title, summary, topics }, index) => (
+          {TABS.map(({ title, summary, techs, topics }, index) => (
             <div
               key={title}
               role="tabpanel"
@@ -83,31 +75,24 @@ export function TopicPanel({ stages, current, onNavigate }: Props) {
             >
               <p className="font-display text-xl font-bold">{title}</p>
               <p className="mt-0.5 text-sm text-muted">{summary}</p>
-              <ul className="mt-4 grid grid-cols-2 gap-3">
-                {topics.map((topic) => (
-                  <TopicCard key={topic.title} topic={topic} current={topic === current} onNavigate={onNavigate} />
-                ))}
-              </ul>
-              {stages[title] && (
-                <>
-                  <p className="mt-5 text-sm font-semibold">Học theo giai đoạn</p>
-                  <ol className="mt-1.5 grid grid-cols-2 gap-x-3">
-                    {stages[title].map((stage, position) => (
-                      <li key={stage.href}>
-                        <Link href={stage.href} onClick={onNavigate} className="flex gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-sunken hover:text-accent">
-                          <span className="tabular-nums text-muted">{position + 1}.</span>
-                          {stage.title}
-                        </Link>
-                      </li>
+              {techs && (
+                <section className="mt-5">
+                  <MenuHeading>Công nghệ</MenuHeading>
+                  <ul className="grid grid-cols-3 gap-2">
+                    {techs.map((tech) => (
+                      <TechCard key={tech.title} tech={tech} onNavigate={onNavigate} />
                     ))}
-                  </ol>
-                </>
+                  </ul>
+                </section>
               )}
-              {index === 0 && (
-                <p className="mt-5 text-sm leading-relaxed text-muted">
-                  <span className="font-semibold text-ink">Sắp mở:</span> {upcoming}
-                </p>
-              )}
+              <section className="mt-6">
+                <MenuHeading>Lộ trình học</MenuHeading>
+                <ul className="grid grid-cols-2 gap-2">
+                  {topics.map((topic) => (
+                    <TopicCard key={topic.title} topic={topic} current={topic === current} onNavigate={onNavigate} />
+                  ))}
+                </ul>
+              </section>
             </div>
           ))}
         </div>

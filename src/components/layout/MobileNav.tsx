@@ -8,6 +8,7 @@ import { TOPIC_CONFIGS, topicOf } from '@/lib/topic-config';
 import type { NavLesson, TopicId } from '@/lib/types';
 import { LessonNav } from './LessonNav';
 import { SectionNav } from './SectionNav';
+import { MenuHeading, TechCard } from './TechCard';
 import { TopicCard } from './TopicCard';
 
 export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }) {
@@ -49,14 +50,26 @@ export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }
           <div className={topic ? 'mt-8 border-t border-line pt-6' : ''}>
             {topic && <p className="mb-2 px-3 font-display text-lg font-bold">Chủ đề</p>}
             {AREAS.map((area) => {
-              const upcoming = area.topics.filter(({ href }) => !href);
+              const techs = area.techs?.filter(({ href }) => href) ?? [];
+              const upcoming = [...area.topics, ...(area.techs ?? [])].filter(({ href }) => !href);
               return (
-                <section key={area.title} className="mb-6">
-                  <h2 className="mb-2 px-3 text-sm font-semibold text-muted">{area.title}</h2>
+                <section key={area.title} className="mb-8 px-3">
+                  <h2 className="mb-2 font-display text-base font-bold">{area.title}</h2>
+                  {techs.length > 0 && (
+                    <div className="mb-4">
+                      <MenuHeading>Công nghệ</MenuHeading>
+                      <ul className="grid grid-cols-2 gap-2">
+                        {techs.map((tech) => (
+                          <TechCard key={tech.title} tech={tech} onNavigate={close} />
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {techs.length > 0 && area.topics.some(({ href }) => href) && <MenuHeading>Lộ trình học</MenuHeading>}
                   <ul className="grid gap-2">
                     {area.topics.map((item) => item.href && <TopicCard key={item.title} topic={item} current={item === current} onNavigate={close} detail="summary" />)}
                   </ul>
-                  {upcoming.length > 0 && <p className="mt-2 px-3 text-sm text-muted">Sắp mở: {upcoming.map(({ title }) => title).join(', ')}</p>}
+                  {upcoming.length > 0 && <p className="mt-2 text-sm text-muted">Sắp mở: {upcoming.map(({ title }) => title).join(', ')}</p>}
                 </section>
               );
             })}
