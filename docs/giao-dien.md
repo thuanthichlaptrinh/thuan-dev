@@ -71,17 +71,18 @@ Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `global
 
 Danh sách chủ đề và nhóm nằm ở `src/lib/topics.ts`. Ba nơi dùng chung danh sách này:
 
-- **Header:** `TopicPanel.tsx`, cột trái chọn nhóm, cột phải là các thẻ. Mục "Đang có" gom mọi chủ đề đã mở. Nhóm chỉ có một chủ đề thì hiện thêm các giai đoạn của chủ đề đó.
+- **Header:** `TopicPanel.tsx`, cột trái chọn nhóm. Cột phải chia hai phần: **Công nghệ** (`techs`, thẻ nhỏ `TechCard.tsx`) ở trên, **Lộ trình học** (`topics`, thẻ lớn `TopicCard.tsx`) ở dưới. Mục "Đang có" gom mọi thứ đã có bài.
 - **Menu điện thoại:** `MobileNav.tsx`, dùng cùng thẻ `TopicCard.tsx` nhưng hiện câu mô tả thay cho link nhanh.
 - **Trang chủ:** `TopicList.tsx`, thẻ lớn có hình khối.
 
-Hai link nhanh trên thẻ trỏ tới `lo-trinh` và `on-tap`, nên chủ đề đã mở phải có hai bài này.
+Công nghệ không có thư mục bài riêng, `href` trỏ tới bài có sẵn, ví dụ Redis mở `/co-so-du-lieu/redis`. Chưa có bài thì bỏ `href`, thẻ tự ghi "Sắp mở".
 
-Biểu tượng nằm ở `public/topics/`:
+Hai link nhanh trên thẻ lộ trình trỏ tới `lo-trinh` và `on-tap`, nên chủ đề đã mở phải có hai bài này.
 
-- Logo công nghệ lấy từ [Devicon](https://devicon.dev) (giấy phép MIT). Tên và logo thuộc về chủ của từng công nghệ.
-- `design-pattern`, `system-design`, `rag` lấy từ [Fluent UI System Color Icons](https://github.com/microsoft/fluentui-system-icons) của Microsoft (giấy phép MIT).
-- `backend` tự vẽ.
+Biểu tượng:
+
+- `public/tech/`: logo công nghệ, lấy từ [Devicon](https://devicon.dev) (giấy phép MIT), riêng `hugging-face` và `linux` lấy từ [SVG Logos](https://github.com/gilbarbara/logos) (CC0). `neo4j` và `rust` đã đổi phần màu đen để thấy được trên nền tối. Tên và logo thuộc về chủ của từng công nghệ.
+- `public/topics/`: biểu tượng lộ trình, lấy từ [Fluent UI System Color Icons](https://github.com/microsoft/fluentui-system-icons) và [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) của Microsoft (giấy phép MIT). `backend` và `frontend` tự vẽ.
 
 ## Khóa học, Blog và các phần khác
 
