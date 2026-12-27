@@ -13,7 +13,8 @@
     "start": "next start",
     "typecheck": "next typegen && tsc",
     "check:content": "node --no-warnings scripts/check-content.ts",
-    "check:examples": "node --no-warnings scripts/check-examples.ts"
+    "check:examples": "node --no-warnings scripts/check-examples.ts",
+    "check:sql": "node --no-warnings scripts/check-sql.ts"
   },
   "dependencies": {
     "github-slugger": "^2.0.0",
