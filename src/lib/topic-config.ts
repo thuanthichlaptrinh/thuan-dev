@@ -85,6 +85,41 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
     lastInSequence: 32,
     problems: { slug: 'chon-giai-phap', heading: 'Chọn giải pháp theo vấn đề' },
   },
+  backend: {
+    id: 'backend',
+    title: 'Backend',
+    catalog: {
+      heading: 'Học backend từ nền tảng: HTTP, SQL, API',
+      description: 'Lộ trình backend bằng tiếng Việt, không phụ thuộc framework: HTTP, SQL, migration, ORM, tổ chức code và test. Ví dụ Java, TypeScript, Python, PHP.',
+      intro: 'Những thứ dùng được với mọi framework: HTTP, dữ liệu, tổ chức code và test.',
+      guides: [
+        { slug: 'lo-trinh-php', label: 'Lộ trình PHP và Laravel' },
+        { slug: 'loi-hay-gap', label: 'Tra lỗi hay gặp' },
+        { slug: 'on-tap', label: 'Tự kiểm tra kiến thức' },
+      ],
+    },
+    outline: {
+      heading: 'Học backend từ nền tảng',
+      text: 'Bắt đầu từ backend là gì, không cần biết lập trình. Rồi tới database, API, bảo mật và đưa lên máy chủ.',
+      start: { slug: 'backend-lam-gi', label: 'Bắt đầu với Backend là gì' },
+    },
+    allLabel: 'Tất cả bài',
+    stages: [
+      { title: 'Nền tảng lập trình', note: 'Khái niệm cho người mới, chưa có code.' },
+      { title: 'Database', note: 'Lưu không sai, tìm lại nhanh.' },
+      { title: 'Xây dựng API', note: 'Nhận dữ liệu, đăng nhập, phân quyền, test.' },
+      { title: 'Cache và queue', note: 'Giảm tải database, chạy việc chậm ở nền.' },
+      { title: 'Bảo mật', note: 'Chặn những cách tấn công hay gặp.' },
+      { title: 'Kiến trúc và clean code', note: 'Sửa một chỗ không làm hỏng chỗ khác.' },
+      { title: 'DevOps cơ bản', note: 'Đưa lên máy chủ và biết nó còn sống.' },
+      { title: 'Tối ưu hiệu năng', note: 'Đo trước, sửa sau.' },
+      { title: 'System design nâng cao', note: 'Thiết kế cả hệ thống.' },
+      { title: 'Tổng hợp', note: 'Tra lỗi và ôn tập.' },
+    ],
+    groups: ['foundation', 'data', 'application', 'operations'],
+    lastInSequence: 90,
+    problems: { slug: 'loi-hay-gap', heading: 'Tìm bài theo lỗi' },
+  },
 };
 
 export const TOPIC_IDS = Object.keys(TOPIC_CONFIGS) as TopicId[];

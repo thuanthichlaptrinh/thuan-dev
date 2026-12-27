@@ -1,5 +1,6 @@
 import type { TopicId } from '@/lib/types';
 import { type Box, sortBoxes } from './iso';
+import { BACKEND_SPECS } from './backend-models';
 import { SYSTEM_SPECS } from './system-models';
 
 export type Spec = [x: number, y: number, z: number, w: number, d: number, h: number, accent?: 1];
@@ -91,6 +92,7 @@ function build(specs: Record<string, Spec[]>): Record<string, Box[]> {
 const MODELS: Record<TopicId, Record<string, Box[]>> = {
   'design-pattern': build(PATTERN_SPECS),
   'system-design': build(SYSTEM_SPECS),
+  backend: build(BACKEND_SPECS),
 };
 
 /** Mô hình của một bài. Bài chưa có mô hình riêng dùng chung một mẫu. */

@@ -53,6 +53,16 @@ export const AREAS: Area[] = [
   {
     title: 'Web và App',
     topics: [
+      {
+        title: 'Backend',
+        summary: 'HTTP, SQL, API và vận hành',
+        href: '/backend',
+        art: [
+          { topic: 'backend', slug: 'server-khong-framework', group: 'foundation' },
+          { topic: 'backend', slug: 'migration', group: 'data' },
+          { topic: 'backend', slug: 'to-chuc-code', group: 'application' },
+        ],
+      },
       { title: 'Web' },
       { title: 'App' },
       { title: 'Framework' },

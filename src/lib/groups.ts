@@ -10,5 +10,7 @@ export const GROUPS: Record<Group, { label: string; summary: string }> = {
   scaling: { label: 'Mở rộng', summary: 'Phục vụ nhiều người hơn với chi phí hợp lý' },
   reliability: { label: 'Phân tán và tin cậy', summary: 'Vẫn đúng khi một phần hệ thống hỏng' },
   case: { label: 'Bài thiết kế', summary: 'Áp dụng vào hệ thống cụ thể' },
+  application: { label: 'Xây ứng dụng', summary: 'Ghép thành một ứng dụng có tổ chức, có test' },
+  operations: { label: 'Vận hành', summary: 'Đưa lên máy chủ và biết nó còn sống' },
   guide: { label: 'Hướng dẫn', summary: 'Tổng hợp và ôn tập' },
 };
