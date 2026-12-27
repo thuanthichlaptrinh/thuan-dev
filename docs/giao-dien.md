@@ -83,6 +83,10 @@ Biểu tượng nằm ở `public/topics/`:
 - `design-pattern`, `system-design`, `rag` lấy từ [Fluent UI System Color Icons](https://github.com/microsoft/fluentui-system-icons) của Microsoft (giấy phép MIT).
 - `backend` tự vẽ.
 
+## Khóa học, Blog và các phần khác
+
+Khai báo ở `src/lib/sections.ts`, hiện cạnh nút Chủ đề và cuối menu điện thoại. Phần chưa có `href` hiện chữ mờ kèm nhãn "Sắp mở" và không bấm được. Làm xong trang thì thêm `href`, nhãn tự mất. Màn hình dưới 1280px chỉ đủ chỗ cho hai mục đầu.
+
 ## Danh sách bài bên trái
 
 Code ở `src/components/layout/LessonNav.tsx`, dùng chung cho máy tính và menu điện thoại. Mỗi giai đoạn đóng mở được.
