@@ -44,10 +44,10 @@ export function MobileNav({ lessons }: { lessons: Record<TopicId, NavLesson[]> }
               <X aria-hidden className="size-5" />
             </button>
           </div>
-          {topic && <LessonNav topic={topic} lessons={lessons[topic]} onNavigate={close} />}
+          {topic && <LessonNav key={topic} topic={topic} lessons={lessons[topic]} onNavigate={close} />}
           <div className={topic ? 'mt-8 border-t border-line pt-6' : ''}>
             {topic && <p className="mb-2 px-3 font-display text-lg font-bold">Chủ đề</p>}
-            <TopicList current={current} onNavigate={close} />
+            <TopicList layout="stack" current={current} onNavigate={close} />
           </div>
         </div>
       </dialog>

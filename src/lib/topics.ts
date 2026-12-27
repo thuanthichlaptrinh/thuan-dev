@@ -1,9 +1,13 @@
+import type { Group, TopicId } from './types';
+
 export interface Topic {
   title: string;
   /** Đường dẫn trang chính. Có `href` nghĩa là chủ đề đã mở, chưa có thì nằm ở phần "Sắp mở". */
   href?: string;
   /** Một dòng mô tả, chỉ hiện khi chủ đề đã mở. */
   summary?: string;
+  /** Ba mô hình khối làm hình của chủ đề. Nền lấy màu nhạt của nhóm đầu tiên. */
+  art?: { topic: TopicId; slug: string; group: Group }[];
 }
 
 export interface Area {
@@ -16,8 +20,26 @@ export const AREAS: Area[] = [
   {
     title: 'Thiết kế phần mềm',
     topics: [
-      { title: 'Design Pattern', summary: '23 pattern, ví dụ Java, TypeScript, Python, PHP', href: '/design-pattern' },
-      { title: 'System Design', summary: 'Cache, queue, sharding và bài thiết kế thực tế', href: '/system-design' },
+      {
+        title: 'Design Pattern',
+        summary: '23 pattern, bốn ngôn ngữ code',
+        href: '/design-pattern',
+        art: [
+          { topic: 'design-pattern', slug: 'decorator', group: 'structural' },
+          { topic: 'design-pattern', slug: 'strategy', group: 'behavioral' },
+          { topic: 'design-pattern', slug: 'builder', group: 'creational' },
+        ],
+      },
+      {
+        title: 'System Design',
+        summary: 'Mô phỏng và bài thiết kế thật',
+        href: '/system-design',
+        art: [
+          { topic: 'system-design', slug: 'load-balancer', group: 'scaling' },
+          { topic: 'system-design', slug: 'database-va-index', group: 'data' },
+          { topic: 'system-design', slug: 'dat-ve', group: 'case' },
+        ],
+      },
     ],
   },
   {

@@ -60,7 +60,7 @@ export function TopicMenu() {
       <div
         id="bang-chu-de"
         hidden={!open}
-        className="absolute left-0 top-full mt-2 w-[31rem] rounded-lg border border-line bg-surface p-3 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.25)]"
+        className="absolute left-0 top-full mt-2 w-[38rem] rounded-xl border border-line bg-surface p-4 shadow-[0_20px_48px_-16px_rgb(0_0_0/0.45)]"
       >
         <TopicList current={current} onNavigate={() => setOpen(false)} />
       </div>
