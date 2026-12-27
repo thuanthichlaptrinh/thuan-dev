@@ -9,7 +9,8 @@ import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
-import { codeToHast } from 'shiki';
+import { codeToHast, type ThemeRegistration } from 'shiki';
+import karito from '@/assets/themes/karito-dracula-author.json';
 import { unified } from 'unified';
 import { SKIP, visit } from 'unist-util-visit';
 import { FlowDiagram } from '@/components/diagram/FlowDiagram';
@@ -118,8 +119,7 @@ function rehypeCodeBlocks({ languages }: { languages: Language[] }) {
           variants.map(({ lang, code }) =>
             codeToHast(splitFilename(code).shown, {
               lang,
-              themes: { light: 'github-light-default', dark: 'github-dark-default' },
-              defaultColor: false,
+              theme: karito as ThemeRegistration,
             }),
           ),
         ).then((highlighted) => {

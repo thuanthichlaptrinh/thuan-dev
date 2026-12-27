@@ -20,7 +20,8 @@
   --accent-soft: #fbe6e1;
   --brand: #e1462a;
   --brand-fill: #d03c21;
-  --code-bg: #ffffff;
+  /* SF Mono không được phép phát hành trên web, nên chỉ dùng khi máy người xem có sẵn */
+  --code-font: 'SF Mono', ui-monospace, var(--font-code), monospace;
 
   --creational: #cf8a17;
   --creational-deep: #7d4e05;
@@ -50,7 +51,6 @@
   --line: #2e2e2c;
   --accent: #f4664b;
   --accent-soft: #34201b;
-  --code-bg: #121212;
 
   --creational: #d99a30;
   --creational-deep: #f0c474;
@@ -93,7 +93,7 @@
   --color-g-soft: var(--g-soft);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
-  --font-mono: var(--font-code);
+  --font-mono: var(--code-font);
 }
 
 @layer base {

@@ -70,7 +70,7 @@
     padding: 0.12em 0.36em;
     border-radius: 4px;
     background: var(--sunken);
-    font-family: var(--font-code), ui-monospace, monospace;
+    font-family: var(--code-font);
     font-size: 0.875em;
     overflow-wrap: anywhere;
   }
@@ -104,12 +104,24 @@
     list-style: none;
   }
   .prose summary::-webkit-details-marker { display: none; }
-  .prose summary::after { content: '+'; color: var(--muted); font-family: var(--font-code), monospace; font-weight: 400; }
+  .prose summary::after { content: '+'; color: var(--muted); font-family: var(--code-font); font-weight: 400; }
   .prose details[open] > summary::after { content: '−'; }
   .prose summary:hover { color: var(--accent); }
   .prose details > p { margin-block: 0 1rem; }
 
+  /* Theme Karito Dracula Author chỉ có bản tối, nên khối code giữ nền tối ở cả hai giao diện.
+     Đổi các biến màu tại đây để nút và danh sách ngôn ngữ bên trong đổi theo. */
   .code-block {
+    --code-bg: #282a36;
+    --code-bar: #21222c;
+    --surface: #343746;
+    --sunken: #44475a;
+    --line: #44475a;
+    --ink: #f8f8f2;
+    --muted: #aeb4cf;
+    --accent: #f4664b;
+    color-scheme: dark;
+    color: var(--ink);
     margin-block: 1.5em;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -124,6 +136,7 @@
     min-height: 2.75rem;
     padding: 0.3rem 0.4rem 0.3rem 1rem;
     border-bottom: 1px solid var(--line);
+    background: var(--code-bar);
     color: var(--muted);
     font-size: 0.8125rem;
   }
@@ -195,7 +208,7 @@
   .language-list li[data-active] { background: var(--sunken); }
   .language-list li[aria-selected='true'] { font-weight: 600; }
 
-  .code-filename { overflow: hidden; color: var(--ink); font-family: var(--font-code), monospace; text-overflow: ellipsis; }
+  .code-filename { overflow: hidden; color: var(--ink); font-family: var(--code-font); text-overflow: ellipsis; }
   .copy-button {
     display: inline-flex;
     flex: none;
@@ -211,17 +224,15 @@
   .code-block pre {
     padding: 0.95rem 1rem;
     overflow-x: auto;
-    font-family: var(--font-code), ui-monospace, monospace;
+    font-family: var(--code-font);
     font-size: 0.875rem;
     line-height: 1.65;
     tab-size: 4;
   }
   .code-block pre:focus-visible { outline-offset: -3px; }
   .code-block pre code, .code-block samp { font-family: inherit; }
-  .code-block .shiki, .code-block .shiki span { color: var(--shiki-light); }
-  [data-theme='dark'] .code-block .shiki, [data-theme='dark'] .code-block .shiki span { color: var(--shiki-dark); }
 
-  .code-output { border-top: 1px solid var(--line); background: var(--sunken); }
+  .code-output { border-top: 1px solid var(--line); background: var(--code-bar); }
   .code-output p { margin: 0; padding: 0.6rem 1rem 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; }
   .code-output pre { padding-top: 0.35rem; }
 
