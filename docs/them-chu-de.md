@@ -18,7 +18,7 @@ Chủ đề không có `href` nằm ở phần "Sắp mở" của menu.
 
 1. **Viết bài** vào `content/<chủ-đề>/`. Phần đầu file như ở [Viết bài](viet-bai.md). Cần có ba trang: `lo-trinh`, `on-tap`, và một trang chứa bảng "vấn đề → bài".
 2. **Khai báo tên** trong `TopicId` ở `src/lib/types.ts`. Có nhóm bài mới thì thêm vào `Group` ở cùng file.
-3. **Cấu hình** trong `src/lib/topic-config.ts`: tên, mô tả, các giai đoạn (giai đoạn chưa có bài tự ẩn), các nhóm, bài cuối trong chuỗi, bảng vấn đề, và `home` là thẻ ở trang chủ: dành cho ai, học được gì, bắt đầu từ bài nào.
+3. **Cấu hình** trong `src/lib/topic-config.ts`: tên, mô tả, các giai đoạn (giai đoạn chưa có bài tự ẩn), các nhóm, bài cuối trong chuỗi, bảng vấn đề, và `home` là thẻ ở trang chủ: học được gì, bắt đầu từ bài nào.
 4. **Nhóm bài mới** cần tên trong `src/lib/groups.ts`, màu trong `src/app/globals.css` (theo `data-group`) và trong `COLORS` ở `src/lib/og.tsx`.
 5. **Mô hình khối** cho từng bài: tạo file như `src/components/home/city/system-models.ts`, rồi thêm vào `MODELS` trong `models.ts`. Bài chưa có mô hình dùng mẫu chung.
 6. **Ảnh chia sẻ:** thêm tối đa chín bài tiêu biểu vào `FEATURED` ở `src/lib/og.tsx`.
