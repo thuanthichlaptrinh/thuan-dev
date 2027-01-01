@@ -2,7 +2,6 @@ import type { Group, TopicId } from './types';
 
 interface Stage {
   title: string;
-  note: string;
 }
 
 export interface TopicConfig {
@@ -10,8 +9,8 @@ export interface TopicConfig {
   title: string;
   /** Trang danh mục. `heading` và `description` dùng cho Google. */
   catalog: { heading: string; description: string; intro: string; guides: { slug: string; label: string }[] };
-  /** Phần giới thiệu lộ trình ở trang chủ. */
-  outline: { heading: string; text: string; start: { slug: string; label: string } };
+  /** Thẻ của chủ đề ở trang chủ: thứ tự, dành cho ai, học được gì, và bài đầu tiên nên đọc. */
+  home: { order: number; audience: string; text: string; start: string };
   /** Chữ của link về trang danh mục trong sidebar. */
   allLabel: string;
   /** Các giai đoạn, theo đúng số `stage` ghi trong bài. */
@@ -38,18 +37,19 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
         { slug: 'on-tap', label: 'Tự kiểm tra kiến thức' },
       ],
     },
-    outline: {
-      heading: 'Học design pattern theo thứ tự',
-      text: 'Các bài đi từ pattern hay dùng tới ít gặp. Bắt đầu với phần nền tảng nếu bạn chưa quen SOLID.',
-      start: { slug: 'nen-tang', label: 'Bắt đầu với Nền tảng' },
+    home: {
+      order: 3,
+      audience: 'Dành cho người đã biết lập trình hướng đối tượng',
+      text: '23 cách tổ chức code hay dùng để sửa một chỗ không làm hỏng chỗ khác. Ví dụ bằng Java, TypeScript, Python và PHP.',
+      start: 'nen-tang',
     },
     allLabel: 'Tất cả pattern',
     stages: [
-      { title: 'Nền tảng', note: 'OOP, SOLID và cách đọc sơ đồ.' },
-      { title: 'Pattern dùng hằng ngày', note: 'Quan trọng nhất, đừng học vội.' },
-      { title: 'Pattern thường gặp', note: 'Phân biệt được các cặp trông giống nhau.' },
-      { title: 'Pattern ít gặp hơn', note: 'Hiểu ý tưởng, không cần thuộc lòng.' },
-      { title: 'Tổng hợp', note: 'Chọn pattern, làm bài cuối khóa và ôn tập.' },
+      { title: 'Nền tảng' },
+      { title: 'Pattern dùng hằng ngày' },
+      { title: 'Pattern thường gặp' },
+      { title: 'Pattern ít gặp hơn' },
+      { title: 'Tổng hợp' },
     ],
     groups: ['creational', 'structural', 'behavioral'],
     lastInSequence: 24,
@@ -67,19 +67,20 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
         { slug: 'on-tap', label: 'Tự kiểm tra kiến thức' },
       ],
     },
-    outline: {
-      heading: 'Học system design từ nền tảng',
-      text: 'Một hệ thống đặt vé làm ví dụ xuyên suốt, thêm từng thành phần khi có vấn đề cần tới nó.',
-      start: { slug: 'system-design-la-gi', label: 'Bắt đầu với System design là gì' },
+    home: {
+      order: 4,
+      audience: 'Dành cho người đã làm vài dự án',
+      text: 'Giữ cho hệ thống nhanh và đúng khi có nhiều người dùng. Có mô phỏng chạy từng bước và các bài thiết kế như chat, đặt vé.',
+      start: 'system-design-la-gi',
     },
     allLabel: 'Tất cả bài',
     stages: [
-      { title: 'Nền tảng', note: 'Mạng, API, bảo mật và cách ước lượng tải.' },
-      { title: 'Dữ liệu', note: 'Từ index tới replication và sharding.' },
-      { title: 'Mở rộng', note: 'Chịu được nhiều người dùng hơn.' },
-      { title: 'Phân tán và tin cậy', note: 'Vẫn đúng khi mạng chậm và máy hỏng.' },
-      { title: 'Bài thiết kế', note: 'Ghép mọi thứ lại thành hệ thống thật.' },
-      { title: 'Tổng hợp', note: 'Chọn giải pháp và ôn tập.' },
+      { title: 'Nền tảng' },
+      { title: 'Dữ liệu' },
+      { title: 'Mở rộng' },
+      { title: 'Phân tán và tin cậy' },
+      { title: 'Bài thiết kế' },
+      { title: 'Tổng hợp' },
     ],
     groups: ['foundation', 'data', 'scaling', 'reliability', 'case'],
     lastInSequence: 32,
@@ -98,23 +99,24 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
         { slug: 'on-tap', label: 'Tự kiểm tra kiến thức' },
       ],
     },
-    outline: {
-      heading: 'Học backend từ nền tảng',
-      text: 'Bắt đầu từ backend là gì, không cần biết lập trình. Rồi tới database, API, bảo mật và đưa lên máy chủ.',
-      start: { slug: 'backend-lam-gi', label: 'Bắt đầu với Backend là gì' },
+    home: {
+      order: 1,
+      audience: 'Dành cho người mới, chưa cần biết lập trình',
+      text: 'Phần chạy trên máy chủ của một trang web. Đi từ HTTP và API tới đăng nhập, bảo mật, rồi đưa ứng dụng lên mạng.',
+      start: 'backend-lam-gi',
     },
     allLabel: 'Tất cả bài',
     stages: [
-      { title: 'Nền tảng lập trình', note: 'Khái niệm cho người mới, chưa có code.' },
-      { title: 'Database', note: 'Lưu không sai, tìm lại nhanh.' },
-      { title: 'Xây dựng API', note: 'Nhận dữ liệu, đăng nhập, phân quyền, test.' },
-      { title: 'Cache và queue', note: 'Giảm tải database, chạy việc chậm ở nền.' },
-      { title: 'Bảo mật', note: 'Chặn những cách tấn công hay gặp.' },
-      { title: 'Kiến trúc và clean code', note: 'Sửa một chỗ không làm hỏng chỗ khác.' },
-      { title: 'DevOps cơ bản', note: 'Đưa lên máy chủ và biết nó còn sống.' },
-      { title: 'Tối ưu hiệu năng', note: 'Đo trước, sửa sau.' },
-      { title: 'System design nâng cao', note: 'Thiết kế cả hệ thống.' },
-      { title: 'Tổng hợp', note: 'Tra lỗi và ôn tập.' },
+      { title: 'Nền tảng lập trình' },
+      { title: 'Database' },
+      { title: 'Xây dựng API' },
+      { title: 'Cache và queue' },
+      { title: 'Bảo mật' },
+      { title: 'Kiến trúc và clean code' },
+      { title: 'DevOps cơ bản' },
+      { title: 'Tối ưu hiệu năng' },
+      { title: 'System design nâng cao' },
+      { title: 'Tổng hợp' },
     ],
     groups: ['foundation', 'data', 'application', 'operations'],
     lastInSequence: 90,
@@ -132,21 +134,22 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
         { slug: 'on-tap', label: 'Tự kiểm tra kiến thức' },
       ],
     },
-    outline: {
-      heading: 'Học cơ sở dữ liệu từ số 0',
-      text: 'Bảy giai đoạn với PostgreSQL. Mỗi giai đoạn có một mốc để biết mình đã đạt chưa.',
-      start: { slug: 'co-so-du-lieu-la-gi', label: 'Bắt đầu với Cơ sở dữ liệu là gì' },
+    home: {
+      order: 2,
+      audience: 'Dành cho người mới, và người viết SQL chưa vững',
+      text: 'Lưu dữ liệu không sai và tìm lại nhanh. Đi từ câu SELECT đầu tiên tới index, transaction và NoSQL.',
+      start: 'co-so-du-lieu-la-gi',
     },
     allLabel: 'Tất cả bài',
     stages: [
-      { title: 'Nền tảng và SQL cơ bản', note: 'Truy vấn được dữ liệu.' },
-      { title: 'Thiết kế CSDL', note: 'Biến nghiệp vụ thành bảng.' },
-      { title: 'SQL nâng cao', note: 'Phân tích, báo cáo.' },
-      { title: 'Index và tối ưu', note: 'Hiểu vì sao truy vấn chậm.' },
-      { title: 'Transaction và đồng thời', note: 'Dữ liệu đúng khi nhiều người dùng.' },
-      { title: 'Vận hành và bảo mật', note: 'Chạy được trong thực tế.' },
-      { title: 'NoSQL và phân tán', note: 'Mở rộng, chọn đúng công cụ.' },
-      { title: 'Tổng hợp', note: 'Tra lỗi và ôn tập.' },
+      { title: 'Nền tảng và SQL cơ bản' },
+      { title: 'Thiết kế CSDL' },
+      { title: 'SQL nâng cao' },
+      { title: 'Index và tối ưu' },
+      { title: 'Transaction và đồng thời' },
+      { title: 'Vận hành và bảo mật' },
+      { title: 'NoSQL và phân tán' },
+      { title: 'Tổng hợp' },
     ],
     groups: ['query', 'modeling', 'performance', 'concurrency', 'administration', 'nosql'],
     lastInSequence: 43,
