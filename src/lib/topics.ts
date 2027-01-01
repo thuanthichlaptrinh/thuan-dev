@@ -148,8 +148,11 @@ export const AREAS: Area[] = [
 /** Các chủ đề đã có bài. */
 export const OPEN_TOPICS = AREAS.flatMap((area) => area.topics).filter((topic) => topic.href);
 
+/** Mọi công nghệ, mỗi tên một lần vì có tên nằm ở hai nhóm. */
+export const TECHS = AREAS.flatMap((area) => area.techs ?? []).filter(({ title }, index, all) => all.findIndex((tech) => tech.title === title) === index);
+
 /** Các công nghệ đã có bài. Hai công nghệ cùng mở một bài thì chỉ lấy cái đầu, ví dụ PHP và Laravel. */
-export const OPEN_TECHS = AREAS.flatMap((area) => area.techs ?? []).filter(({ href }, index, all) => href && all.findIndex((other) => other.href === href) === index);
+export const OPEN_TECHS = TECHS.filter(({ href }, index, all) => href && all.findIndex((other) => other.href === href) === index);
 
 /** Các chủ đề chưa có bài, theo nhóm. */
 export const UPCOMING_AREAS = AREAS.map((area) => ({ ...area, topics: area.topics.filter((topic) => !topic.href) })).filter(({ topics }) => topics.length > 0);

@@ -92,7 +92,7 @@ async function check(lesson: string): Promise<string[]> {
 }
 
 const requested = process.argv.slice(2);
-const lessons = requested.length > 0 ? requested : readdirSync(CONTENT).flatMap((topic) => readdirSync(path.join(CONTENT, topic)).map((file) => `${topic}/${path.basename(file, '.md')}`));
+const lessons = requested.length > 0 ? requested : readdirSync(CONTENT, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.md')).map((file) => file.slice(0, -'.md'.length));
 let total = 0;
 for (const lesson of lessons) {
   for (const problem of await check(lesson)) {

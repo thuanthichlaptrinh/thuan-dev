@@ -291,7 +291,3 @@
 .prose .diagram-legend li {
   margin: 0;
 }
-
-/* Mũi tên trong sơ đồ ở đầu trang chủ. */
-.map-wire { display: block; }
-.map-wire path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

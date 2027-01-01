@@ -2,18 +2,6 @@ import Image from 'next/image';
 import portrait from '@/assets/author.webp';
 import { AUTHOR, SITE } from '@/lib/site';
 
-/** Dòng ngắn ở đầu trang chủ, dẫn xuống phần giới thiệu. */
-export function Byline() {
-  return (
-    <a href="#nguoi-viet" className="group mt-5 inline-flex min-h-11 items-center gap-3 text-[15px]">
-      <Image src={portrait} alt="" width={40} height={40} className="size-10 rounded-full object-cover object-[50%_30%]" />
-      <span className="text-muted">
-        Viết bởi <span className="font-semibold text-ink group-hover:underline">{AUTHOR.name}</span>
-      </span>
-    </a>
-  );
-}
-
 export function AuthorSection() {
   return (
     <section id="nguoi-viet" className="border-t border-line bg-surface">

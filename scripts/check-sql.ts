@@ -72,7 +72,7 @@ function check(lesson: string, write: boolean): string[] {
 const args = process.argv.slice(2);
 const write = args.includes('--write');
 const requested = args.filter((arg) => !arg.startsWith('--'));
-const lessons = requested.length > 0 ? requested : readdirSync(CONTENT).map((file) => path.basename(file, '.md'));
+const lessons = requested.length > 0 ? requested : readdirSync(CONTENT).filter((file) => file.endsWith('.md')).map((file) => path.basename(file, '.md'));
 let total = 0;
 for (const lesson of lessons) {
   for (const problem of check(lesson, write)) {

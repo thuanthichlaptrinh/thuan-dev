@@ -66,17 +66,17 @@ Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `global
 - `src/styles/prose.css`: nội dung bài viết, vì HTML sinh ra từ Markdown.
 - `src/styles/diagram.css`: sơ đồ class.
 - `src/styles/city.css`: mô hình khối của các bài.
+- `src/styles/belt.css`: dải logo chạy ở trang chủ.
 
 ## Trang chủ
 
-Bốn phần, theo thứ tự người đọc cần biết. Code ở `src/components/home/`:
+Ráp trong `src/app/page.tsx`, các phần ở `src/components/home/`. Giữ trang gọn và yên: chỉ dải logo là chuyển động.
 
-1. `Hero.tsx`: web này là gì, nút cho người mới và nút cho người đang gặp lỗi.
-2. `TopicOverview.tsx`: mỗi chủ đề một thẻ. Nội dung lấy từ `home` trong `src/lib/topic-config.ts`.
-3. `ProblemFinder.tsx`: ô tìm bài theo vấn đề, có neo `#tim-bai` để menu dẫn tới.
-4. `Author.tsx`: người viết.
-
-`AppMap.tsx` là sơ đồ ứng dụng web ở đầu trang, mỗi phần dẫn tới chủ đề dạy về phần đó. Chủ đề mới không khớp với phần nào của một ứng dụng web thì không cần thêm vào đây.
+1. **Ô tìm** (`HomeSearch.tsx`): tìm trong bảng vấn đề của mọi chủ đề và tên các bài. Dữ liệu ở `search-entries.ts`, cách xếp kết quả ở `src/lib/find.ts`. Neo `#tim-bai` để menu dẫn tới.
+2. **Lộ trình học**: mỗi chủ đề một thẻ, chữ lấy từ `home` trong `src/lib/topic-config.ts`.
+3. **Công nghệ** (`LogoBelt.tsx`, `src/styles/belt.css`): logo các công nghệ đã có bài, chạy ngang trong khung trang. Dừng khi rê chuột vào, khi đi bằng phím Tab, khi ra khỏi màn hình và khi bấm **Dừng**. Nút này dùng chung thiết lập với nút Dừng của các sơ đồ trong bài.
+4. **Sắp mở**: các chủ đề và công nghệ chưa có `href` trong `src/lib/topics.ts`.
+5. **Người viết** (`Author.tsx`).
 
 ## Menu chủ đề
 
@@ -84,7 +84,7 @@ Danh sách chủ đề và nhóm nằm ở `src/lib/topics.ts`. Ba nơi dùng ch
 
 - **Header:** `TopicPanel.tsx`, cột trái chọn nhóm. Cột phải chia hai phần: **Công nghệ** (`techs`, thẻ nhỏ `TechCard.tsx`) ở trên, **Lộ trình học** (`topics`, thẻ lớn `TopicCard.tsx`) ở dưới. Mục "Đang có" gom mọi thứ đã có bài.
 - **Menu điện thoại:** `MobileNav.tsx`, dùng cùng thẻ `TopicCard.tsx` nhưng hiện câu mô tả thay cho link nhanh.
-- **Trang chủ:** `TopicOverview.tsx`, thẻ lớn có các giai đoạn và bài nên đọc đầu tiên. Chủ đề chưa mở nằm ở dòng "Sắp mở".
+- **Trang chủ:** xem [Trang chủ](#trang-chủ).
 
 Công nghệ không có thư mục bài riêng, `href` trỏ tới bài có sẵn, ví dụ Redis mở `/co-so-du-lieu/redis`. Chưa có bài thì bỏ `href`, thẻ tự ghi "Sắp mở".
 
