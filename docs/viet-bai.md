@@ -20,7 +20,7 @@ stage: 1
 | `title` | Tên bài. Không viết lại bằng `#` trong nội dung |
 | `seoTitle` | Không bắt buộc. Tiêu đề hiện trên Google và tab trình duyệt. Bỏ trống thì bài pattern tự thành "<tên> pattern là gì? Ví dụ Java, TypeScript..." theo các ngôn ngữ bài có |
 | `description` | Một câu, hiện dưới tên bài, trong danh mục và trên Google |
-| `hint` | Vài chữ, hiện trong lộ trình ở trang chủ |
+| `hint` | Vài chữ giúp tìm ra bài ở ô tìm của trang chủ, ví dụ cách gọi khác của chủ đề |
 | `group` | Nhóm của bài, quyết định màu. Design Pattern: `creational`, `structural`, `behavioral`. System Design: `foundation`, `data`, `scaling`, `reliability`, `case`. Backend: `foundation`, `data`, `application`, `operations`. Cơ sở dữ liệu: `query`, `modeling`, `performance`, `concurrency`, `administration`, `nosql`. Trang hướng dẫn: `guide` |
 | `order` | Thứ tự học, quyết định bài trước và bài sau |
 | `stage` | Giai đoạn trong lộ trình, theo `stages` ở `src/lib/topic-config.ts` |
@@ -219,7 +219,7 @@ Khối chỉ chứa tên file dữ liệu trong `src/components/simulation/data/
 ## Thêm một pattern ngoài 23 pattern GoF
 
 1. Tạo file trong `content/design-pattern/` theo khung ở trên.
-2. Thêm sơ đồ, hoa văn và mô hình khối, xem [Giao diện](giao-dien.md). Bỏ qua bước này thì bài không có sơ đồ, dùng hoa văn mặc định và không hiện trong mô hình ở trang chủ.
+2. Thêm sơ đồ, hoa văn và mô hình khối, xem [Giao diện](giao-dien.md). Bỏ qua bước này thì bài không có sơ đồ, và dùng hoa văn mặc định.
 3. Thêm một dòng vào bảng trong `tong-hop.md` để tìm được từ trang chủ, và một dòng vào `lo-trinh.md`.
 4. Con số 24 đang được ghi thẳng trong code. Nếu `order` của bài mới lớn hơn 24, sửa `lastInSequence` ở `src/lib/topic-config.ts`.
 

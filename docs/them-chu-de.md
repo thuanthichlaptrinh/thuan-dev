@@ -18,16 +18,16 @@ Chủ đề không có `href` nằm ở phần "Sắp mở" của menu.
 
 1. **Viết bài** vào `content/<chủ-đề>/`. Phần đầu file như ở [Viết bài](viet-bai.md). Cần có ba trang: `lo-trinh`, `on-tap`, và một trang chứa bảng "vấn đề → bài".
 2. **Khai báo tên** trong `TopicId` ở `src/lib/types.ts`. Có nhóm bài mới thì thêm vào `Group` ở cùng file.
-3. **Cấu hình** trong `src/lib/topic-config.ts`: tên, mô tả, các giai đoạn (giai đoạn chưa có bài tự ẩn), các nhóm, bài cuối trong chuỗi, bảng vấn đề.
+3. **Cấu hình** trong `src/lib/topic-config.ts`: tên, mô tả, các giai đoạn (giai đoạn chưa có bài tự ẩn), các nhóm, bài cuối trong chuỗi, bảng vấn đề, và `home` là thẻ ở trang chủ: dành cho ai, học được gì, bắt đầu từ bài nào.
 4. **Nhóm bài mới** cần tên trong `src/lib/groups.ts`, màu trong `src/app/globals.css` (theo `data-group`) và trong `COLORS` ở `src/lib/og.tsx`.
 5. **Mô hình khối** cho từng bài: tạo file như `src/components/home/city/system-models.ts`, rồi thêm vào `MODELS` trong `models.ts`. Bài chưa có mô hình dùng mẫu chung.
 6. **Ảnh chia sẻ:** thêm tối đa chín bài tiêu biểu vào `FEATURED` ở `src/lib/og.tsx`.
 7. **Header:** thêm danh sách bài vào `MobileNav` trong `src/components/layout/SiteHeader.tsx`.
-8. **Mở chủ đề:** thêm `href`, `summary` và `art` trong `src/lib/topics.ts`. `summary` nên dưới 30 ký tự để nằm gọn một dòng. `art` là ba bài lấy mô hình khối làm hình cho thẻ chủ đề, nền thẻ theo màu nhóm của bài đầu tiên.
+8. **Mở chủ đề:** thêm `href` và `summary` trong `src/lib/topics.ts`. `summary` nên dưới 30 ký tự để nằm gọn một dòng ở menu điện thoại.
 
 `pnpm typecheck` báo lỗi nếu quên các bước 3, 5, 6 và 7.
 
-Trang chủ tự thêm lộ trình rút gọn và đưa bảng vấn đề của chủ đề mới vào ô tìm. Khu đất trong mô hình khối (AI Engineer, Web và App) thì phải nối link bằng tay, làm như `SystemIsland` trong `src/components/home/city/Scenery.tsx`.
+Trang chủ tự thêm thẻ của chủ đề mới và đưa bảng vấn đề của nó vào ô tìm.
 
 ## Nguồn bài có sẵn
 
