@@ -65,7 +65,18 @@ Dự án dùng Tailwind 4, cấu hình nằm trong khối `@theme` của `global
 
 - `src/styles/prose.css`: nội dung bài viết, vì HTML sinh ra từ Markdown.
 - `src/styles/diagram.css`: sơ đồ class.
-- `src/styles/city.css`: mô hình khối ở trang chủ.
+- `src/styles/city.css`: mô hình khối của các bài.
+
+## Trang chủ
+
+Bốn phần, theo thứ tự người đọc cần biết. Code ở `src/components/home/`:
+
+1. `Hero.tsx`: web này là gì, nút cho người mới và nút cho người đang gặp lỗi.
+2. `TopicOverview.tsx`: mỗi chủ đề một thẻ. Nội dung lấy từ `home` trong `src/lib/topic-config.ts`.
+3. `ProblemFinder.tsx`: ô tìm bài theo vấn đề, có neo `#tim-bai` để menu dẫn tới.
+4. `Author.tsx`: người viết.
+
+`AppMap.tsx` là sơ đồ ứng dụng web ở đầu trang, mỗi phần dẫn tới chủ đề dạy về phần đó. Chủ đề mới không khớp với phần nào của một ứng dụng web thì không cần thêm vào đây.
 
 ## Menu chủ đề
 
@@ -73,7 +84,7 @@ Danh sách chủ đề và nhóm nằm ở `src/lib/topics.ts`. Ba nơi dùng ch
 
 - **Header:** `TopicPanel.tsx`, cột trái chọn nhóm. Cột phải chia hai phần: **Công nghệ** (`techs`, thẻ nhỏ `TechCard.tsx`) ở trên, **Lộ trình học** (`topics`, thẻ lớn `TopicCard.tsx`) ở dưới. Mục "Đang có" gom mọi thứ đã có bài.
 - **Menu điện thoại:** `MobileNav.tsx`, dùng cùng thẻ `TopicCard.tsx` nhưng hiện câu mô tả thay cho link nhanh.
-- **Trang chủ:** `TopicList.tsx`, thẻ lớn có hình khối.
+- **Trang chủ:** `TopicOverview.tsx`, thẻ lớn có các giai đoạn và bài nên đọc đầu tiên. Chủ đề chưa mở nằm ở dòng "Sắp mở".
 
 Công nghệ không có thư mục bài riêng, `href` trỏ tới bài có sẵn, ví dụ Redis mở `/co-so-du-lieu/redis`. Chưa có bài thì bỏ `href`, thẻ tự ghi "Sắp mở".
 
@@ -109,13 +120,11 @@ Sơ đồ class không có chuyển động, vì mũi tên ở đó là quan h�
 
 ## Mô hình khối
 
-Dùng ở trang chủ, ảnh chia sẻ, và làm hình của các bài System Design và Backend. Mỗi bài là một công trình nhỏ ghép từ các khối hộp. Khối trung tính, chỉ phần quan trọng nhất của pattern có màu nhóm. Code nằm ở `src/components/home/city/`:
+Dùng làm hình của các bài System Design, Backend, Cơ sở dữ liệu, và ảnh chia sẻ. Mỗi bài là một công trình nhỏ ghép từ các khối hộp. Khối trung tính, chỉ phần quan trọng nhất của pattern có màu nhóm. Code nằm ở `src/components/home/city/`:
 
 - `models.ts`, `system-models.ts`, `backend-models.ts`, `database-models.ts`: hình của từng bài, khóa là slug. Mỗi khối ghi `[x, y, z, rộng, sâu, cao]` trên đế 10 × 10, thêm số `1` ở cuối nếu là phần có màu. Trục x đi xuống bên phải, trục y đi xuống bên trái. Các khối không được giao nhau.
-- `Scenery.tsx`: ba khu System Design (có link), Web và App, AI Engineer phía sau.
+- `Scenery.tsx`: khối hộp và khối trụ, mô phỏng cũng dùng.
 - `iso.ts`: phép chiếu 3D và thứ tự vẽ.
-
-Lưới có 25 ô (5 × 5) và đang dùng hết. Thêm bài thứ 26 thì tăng `GRID` trong `PatternCity.tsx`, rồi chỉnh kích thước nền và `viewBox`.
 
 ## Ảnh người viết
 

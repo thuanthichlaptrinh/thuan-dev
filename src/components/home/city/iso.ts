@@ -38,16 +38,6 @@ export function faces({ x, y, z, w, d, h }: Box) {
   };
 }
 
-/** Ma trận để đặt chữ nằm trên mặt đất, chạy dọc trục x. */
-export function groundText(at: Point): string {
-  const [tx, ty] = project(at);
-  return `matrix(${round3(COS30)} 0.5 ${round3(-COS30)} 0.5 ${tx} ${ty})`;
-}
-
-function round3(value: number) {
-  return Math.round(value * 1000) / 1000;
-}
-
 const EPSILON = 1e-6;
 
 /** `a` nằm hẳn phía sau `b` nên phải vẽ trước. */

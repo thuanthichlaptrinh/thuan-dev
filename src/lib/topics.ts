@@ -1,5 +1,3 @@
-import type { Group, TopicId } from './types';
-
 export interface Topic {
   title: string;
   /** Tên file trong `public/topics/`, không gồm đuôi `.svg`. */
@@ -8,8 +6,6 @@ export interface Topic {
   href?: string;
   /** Một dòng mô tả, chỉ hiện khi chủ đề đã mở. */
   summary?: string;
-  /** Ba mô hình khối làm hình của chủ đề ở trang chủ. Nền lấy màu nhạt của nhóm đầu tiên. */
-  art?: { topic: TopicId; slug: string; group: Group }[];
 }
 
 /** Một công nghệ cụ thể. Có `href` nghĩa là đã có bài riêng. */
@@ -57,22 +53,12 @@ export const AREAS: Area[] = [
         icon: 'design-pattern',
         summary: '23 pattern, bốn ngôn ngữ code',
         href: '/design-pattern',
-        art: [
-          { topic: 'design-pattern', slug: 'decorator', group: 'structural' },
-          { topic: 'design-pattern', slug: 'strategy', group: 'behavioral' },
-          { topic: 'design-pattern', slug: 'builder', group: 'creational' },
-        ],
       },
       {
         title: 'System Design',
         icon: 'system-design',
         summary: 'Mô phỏng và bài thiết kế thật',
         href: '/system-design',
-        art: [
-          { topic: 'system-design', slug: 'load-balancer', group: 'scaling' },
-          { topic: 'system-design', slug: 'database-va-index', group: 'data' },
-          { topic: 'system-design', slug: 'dat-ve', group: 'case' },
-        ],
       },
     ],
   },
@@ -95,11 +81,6 @@ export const AREAS: Area[] = [
         icon: 'backend',
         summary: 'HTTP, SQL, API và vận hành',
         href: '/backend',
-        art: [
-          { topic: 'backend', slug: 'server-khong-framework', group: 'foundation' },
-          { topic: 'backend', slug: 'migration', group: 'data' },
-          { topic: 'backend', slug: 'to-chuc-code', group: 'application' },
-        ],
       },
       { title: 'Frontend', icon: 'frontend' },
     ],
@@ -130,11 +111,6 @@ export const AREAS: Area[] = [
         icon: 'co-so-du-lieu',
         summary: 'SQL, index, transaction, NoSQL',
         href: '/co-so-du-lieu',
-        art: [
-          { topic: 'co-so-du-lieu', slug: 'co-so-du-lieu-la-gi', group: 'query' },
-          { topic: 'co-so-du-lieu', slug: 'mo-hinh-quan-he', group: 'modeling' },
-          { topic: 'co-so-du-lieu', slug: 'index-b-tree', group: 'performance' },
-        ],
       },
     ],
   },

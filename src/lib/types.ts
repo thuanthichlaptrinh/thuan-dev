@@ -48,9 +48,6 @@ export interface LessonMeta {
 
 export type NavLesson = Pick<LessonMeta, 'slug' | 'title' | 'group' | 'stage' | 'href'>;
 
-/** Thông tin bài mà trang chủ cần. */
-export type LessonCard = Pick<LessonMeta, 'topic' | 'slug' | 'href' | 'title' | 'description' | 'hint' | 'group' | 'order'>;
-
 export interface Lesson extends LessonMeta {
   /** Markdown, không gồm frontmatter và tiêu đề h1. */
   body: string;

@@ -99,7 +99,7 @@ export function TopicPanel({ current, onNavigate }: Props) {
       </div>
       <p className="border-t border-line bg-sunken px-6 py-3.5 text-sm">
         Đang vướng một lỗi cụ thể?{' '}
-        <Link href="/" onClick={onNavigate} className="font-semibold text-accent underline underline-offset-4">
+        <Link href="/#tim-bai" onClick={onNavigate} className="font-semibold text-accent underline underline-offset-4">
           Tìm bài theo vấn đề
         </Link>
       </p>
