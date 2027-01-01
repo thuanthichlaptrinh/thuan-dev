@@ -79,7 +79,7 @@ async function typecheck(files: string[]): Promise<string | undefined> {
 }
 
 const requested = process.argv.slice(2);
-const all = readdirSync(CONTENT).flatMap((topic) => readdirSync(path.join(CONTENT, topic)).map((file) => `${topic}/${path.basename(file, '.md')}`));
+const all = readdirSync(CONTENT, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.md')).map((file) => file.slice(0, -'.md'.length));
 const lessons = requested.length > 0 ? all.filter((lesson) => requested.some((name) => lesson === name || lesson.endsWith(`/${name}`))) : all;
 const workDir = mkdtempSync(path.join(tmpdir(), 'check-examples-'));
 
