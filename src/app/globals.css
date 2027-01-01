@@ -3,6 +3,7 @@
 @import '../styles/diagram.css';
 @import '../styles/city.css';
 @import '../styles/simulation.css';
+@import '../styles/belt.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 

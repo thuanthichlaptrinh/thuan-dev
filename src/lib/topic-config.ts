@@ -9,8 +9,8 @@ export interface TopicConfig {
   title: string;
   /** Trang danh mục. `heading` và `description` dùng cho Google. */
   catalog: { heading: string; description: string; intro: string; guides: { slug: string; label: string }[] };
-  /** Thẻ của chủ đề ở trang chủ: thứ tự, dành cho ai, học được gì, và bài đầu tiên nên đọc. */
-  home: { order: number; audience: string; text: string; start: string };
+  /** Thẻ của chủ đề ở trang chủ: thứ tự, học được gì, và bài đầu tiên nên đọc. */
+  home: { order: number; text: string; start: string };
   /** Chữ của link về trang danh mục trong sidebar. */
   allLabel: string;
   /** Các giai đoạn, theo đúng số `stage` ghi trong bài. */
@@ -39,7 +39,6 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
     },
     home: {
       order: 3,
-      audience: 'Dành cho người đã biết lập trình hướng đối tượng',
       text: '23 cách tổ chức code hay dùng để sửa một chỗ không làm hỏng chỗ khác. Ví dụ bằng Java, TypeScript, Python và PHP.',
       start: 'nen-tang',
     },
@@ -69,7 +68,6 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
     },
     home: {
       order: 4,
-      audience: 'Dành cho người đã làm vài dự án',
       text: 'Giữ cho hệ thống nhanh và đúng khi có nhiều người dùng. Có mô phỏng chạy từng bước và các bài thiết kế như chat, đặt vé.',
       start: 'system-design-la-gi',
     },
@@ -101,7 +99,6 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
     },
     home: {
       order: 1,
-      audience: 'Dành cho người mới, chưa cần biết lập trình',
       text: 'Phần chạy trên máy chủ của một trang web. Đi từ HTTP và API tới đăng nhập, bảo mật, rồi đưa ứng dụng lên mạng.',
       start: 'backend-lam-gi',
     },
@@ -136,7 +133,6 @@ export const TOPIC_CONFIGS: Record<TopicId, TopicConfig> = {
     },
     home: {
       order: 2,
-      audience: 'Dành cho người mới, và người viết SQL chưa vững',
       text: 'Lưu dữ liệu không sai và tìm lại nhanh. Đi từ câu SELECT đầu tiên tới index, transaction và NoSQL.',
       start: 'co-so-du-lieu-la-gi',
     },
